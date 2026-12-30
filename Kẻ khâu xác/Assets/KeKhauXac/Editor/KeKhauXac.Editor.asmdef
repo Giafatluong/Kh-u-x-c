@@ -1,0 +1,11 @@
+{
+    "name": "KeKhauXac.Editor",
+    "rootNamespace": "KeKhauXac.EditorTools",
+    "references": [
+        "KeKhauXac.Game"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": false
+}
