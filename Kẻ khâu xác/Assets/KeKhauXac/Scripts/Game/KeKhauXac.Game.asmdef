@@ -1,0 +1,10 @@
+{
+    "name": "KeKhauXac.Game",
+    "rootNamespace": "KeKhauXac.Game",
+    "references": [
+        "KeKhauXac.Core",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": true
+}
