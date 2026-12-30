@@ -1,0 +1,7 @@
+{
+    "name": "KeKhauXac.Core",
+    "rootNamespace": "KeKhauXac.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}
