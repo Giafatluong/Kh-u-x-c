@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="Segoe UI, Arial, sans-serif" font-weight="600" role="img" aria-label="Khung màn hình Bàn khâu">
+<rect width="1920" height="1080" fill="#1f1b1a"/>
+<rect x="21" y="3" width="148" height="42" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="95" y="31.0" font-size="20" fill="#eee4cf" text-anchor="middle">Tên màn hình</text>
+<rect x="177" y="7" width="126" height="34" fill="#403834" stroke="#7fb4dc" stroke-width="4"/>
+<text x="240" y="31.6" font-size="21.599999999999998" fill="#eee4cf" text-anchor="middle">Âm thanh</text>
+<rect x="313" y="7" width="126" height="34" fill="#403834" stroke="#7fb4dc" stroke-width="4"/>
+<text x="376" y="31.6" font-size="21.599999999999998" fill="#eee4cf" text-anchor="middle">Về menu</text>
+<rect x="1471" y="3" width="438" height="42" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="1690" y="32.4" font-size="24" fill="#eee4cf" text-anchor="middle">Địch: Đám dân thường</text>
+<rect x="21" y="77" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="120" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
+<rect x="21" y="293" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="120" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
+<rect x="21" y="509" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="120" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
+<rect x="233" y="77" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="332" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
+<rect x="233" y="293" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="332" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
+<rect x="233" y="509" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="332" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
+<rect x="1485" y="77" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1584" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
+<rect x="1485" y="293" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1584" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
+<rect x="1485" y="509" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1584" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
+<rect x="1697" y="77" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1796" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
+<rect x="1697" y="293" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1796" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
+<rect x="1697" y="509" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1796" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
+<rect x="461" y="3" width="998" height="42" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="960" y="32.4" font-size="24" fill="#eee4cf" text-anchor="middle">Trận 5/12     Trùm: Xe bọc thép     Thua 1/3</text>
+<rect x="461" y="47" width="998" height="24" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="960" y="65.3" font-size="18" fill="#eee4cf" text-anchor="middle">Có thể rơi: ...</text>
+<rect x="461" y="77" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="550" y="134.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="461" y="185" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="550" y="242.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="461" y="293" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="550" y="350.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="461" y="401" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="550" y="458.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="461" y="509" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="550" y="566.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="651" y="77" width="618" height="528" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="667" y="131" width="128" height="88" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="731" y="183.4" font-size="24" fill="#2a201c" text-anchor="middle">Não</text>
+<rect x="851" y="131" width="218" height="88" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="960" y="183.4" font-size="24" fill="#2a201c" text-anchor="middle">Đầu</text>
+<rect x="1125" y="131" width="128" height="88" fill="#c98b5a" stroke="#7fb4dc" stroke-width="4"/>
+<text x="1189" y="183.4" font-size="24" fill="#2a201c" text-anchor="middle">Não 2</text>
+<rect x="674" y="245" width="178" height="114" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="763" y="310.4" font-size="24" fill="#2a201c" text-anchor="middle">Tay 2</text>
+<rect x="866" y="233" width="188" height="138" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="960" y="310.4" font-size="24" fill="#2a201c" text-anchor="middle">Thân</text>
+<rect x="1068" y="245" width="178" height="114" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1157" y="310.4" font-size="24" fill="#2a201c" text-anchor="middle">Tay</text>
+<rect x="667" y="399" width="158" height="58" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="746" y="436.4" font-size="24" fill="#2a201c" text-anchor="middle">Gen</text>
+<rect x="1095" y="399" width="158" height="58" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1174" y="436.4" font-size="24" fill="#2a201c" text-anchor="middle">Gen</text>
+<rect x="846" y="385" width="228" height="88" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="960" y="437.4" font-size="24" fill="#2a201c" text-anchor="middle">Chân</text>
+<rect x="661" y="485" width="598" height="112" fill="none" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="960" y="549.4" font-size="24" fill="#2a201c" text-anchor="middle">Máu 8. Khi đồng đội chết, ném bom...</text>
+<rect x="1281" y="77" width="178" height="98" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1370" y="134.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hệ 2/3</text>
+<rect x="1281" y="185" width="178" height="98" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1370" y="242.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hệ 2/3</text>
+<rect x="1281" y="293" width="178" height="98" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1370" y="350.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hệ 2/3</text>
+<rect x="1281" y="401" width="178" height="98" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1370" y="458.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hệ 2/3</text>
+<rect x="461" y="629" width="338" height="62" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="630" y="668.4" font-size="24" fill="#eee4cf" text-anchor="middle">Lách đi</text>
+<rect x="821" y="629" width="278" height="62" fill="#6b2a25" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="960" y="668.4" font-size="24" fill="#eee4cf" text-anchor="middle">Vào trận</text>
+<rect x="1121" y="629" width="338" height="62" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1290" y="668.4" font-size="24" fill="#eee4cf" text-anchor="middle">Nhịp đập</text>
+<rect x="461" y="695" width="998" height="24" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="960" y="713.3" font-size="18" fill="#eee4cf" text-anchor="middle">Lý do chưa vào trận được, hoặc cách khâu</text>
+<rect x="11" y="737" width="1898" height="118" fill="#3a2c22" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="25" y="745" width="164" height="102" fill="none" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="107" y="785.2" font-size="40" fill="#eee4cf" text-anchor="middle">Thịt</text>
+<text x="107" y="834.8" font-size="40" fill="#eee4cf" text-anchor="middle">10</text>
+<rect x="201" y="745" width="208" height="102" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="305" y="804.4" font-size="24" fill="#2a201c" text-anchor="middle">Món: 3 Thịt</text>
+<rect x="419" y="745" width="208" height="102" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="523" y="804.4" font-size="24" fill="#2a201c" text-anchor="middle">Món: 3 Thịt</text>
+<rect x="637" y="745" width="208" height="102" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="741" y="804.4" font-size="24" fill="#2a201c" text-anchor="middle">Món: 3 Thịt</text>
+<rect x="855" y="745" width="208" height="102" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="959" y="804.4" font-size="24" fill="#2a201c" text-anchor="middle">Món: 3 Thịt</text>
+<rect x="1073" y="745" width="208" height="102" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1177" y="804.4" font-size="24" fill="#2a201c" text-anchor="middle">Món: 3 Thịt</text>
+<rect x="1311" y="745" width="278" height="102" fill="#6b2a25" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1450" y="804.4" font-size="24" fill="#eee4cf" text-anchor="middle">Zombie cơ bản</text>
+<rect x="1611" y="745" width="278" height="102" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1750" y="804.4" font-size="24" fill="#eee4cf" text-anchor="middle">Đổi hàng</text>
+<rect x="11" y="865" width="1898" height="210" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="21" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="101.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="192" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="272.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="363" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="443.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="534" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="614.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="705" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="785.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="876" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="956.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1047" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1127.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1218" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1298.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1389" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1469.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1560" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1640.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1731" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1811.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="21" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="101.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="192" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="272.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="363" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="443.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="534" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="614.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="705" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="785.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="876" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="956.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1047" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1127.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1218" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1298.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1389" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1469.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1560" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1640.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+<rect x="1731" y="975" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1811.5" y="1029.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="Segoe UI, Arial, sans-serif" font-weight="600" role="img" aria-label="Khung màn hình Bãi xác: chọn cơ thể">
+<rect width="1920" height="1080" fill="#1f1b1a"/>
+<rect x="21" y="21" width="198" height="54" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="120" y="56.4" font-size="24" fill="#eee4cf" text-anchor="middle">Về menu</text>
+<rect x="1" y="51" width="1918" height="98" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="960" y="125.2" font-size="72" fill="#eee4cf" text-anchor="middle">KẺ KHÂU XÁC</text>
+<rect x="1" y="156" width="1918" height="38" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="960" y="183.4" font-size="24" fill="#eee4cf" text-anchor="middle">Bạn tỉnh dậy. Chọn một cơ thể để khâu mình vào.</text>
+<rect x="411" y="241" width="518" height="328" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="670" y="413.4" font-size="24" fill="#2a201c" text-anchor="middle">Tên, đồ mang sẵn, luật riêng</text>
+<rect x="991" y="241" width="518" height="328" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1250" y="413.4" font-size="24" fill="#2a201c" text-anchor="middle">Tên, đồ mang sẵn, luật riêng</text>
+<rect x="261" y="651" width="678" height="298" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="600" y="808.4" font-size="24" fill="#eee4cf" text-anchor="middle">Phần cơ thể của bạn</text>
+<rect x="981" y="651" width="678" height="298" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="1320" y="808.4" font-size="24" fill="#eee4cf" text-anchor="middle">Cơ thể khởi đầu</text>
+<rect x="1" y="1001" width="1918" height="32" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="960" y="1024.1" font-size="20.4" fill="#eee4cf" text-anchor="middle">Đã đi 12 run, thắng 3</text>
+</svg>

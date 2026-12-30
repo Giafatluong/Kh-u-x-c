@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="Segoe UI, Arial, sans-serif" font-weight="600" role="img" aria-label="Khung màn hình Trận đấu">
+<rect width="1920" height="1080" fill="#1f1b1a"/>
+<rect x="21" y="3" width="148" height="42" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="95" y="31.0" font-size="20" fill="#eee4cf" text-anchor="middle">Tên màn hình</text>
+<rect x="177" y="7" width="126" height="34" fill="#403834" stroke="#7fb4dc" stroke-width="4"/>
+<text x="240" y="31.6" font-size="21.599999999999998" fill="#eee4cf" text-anchor="middle">Âm thanh</text>
+<rect x="313" y="7" width="126" height="34" fill="#403834" stroke="#7fb4dc" stroke-width="4"/>
+<text x="376" y="31.6" font-size="21.599999999999998" fill="#eee4cf" text-anchor="middle">Về menu</text>
+<rect x="1471" y="3" width="438" height="42" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="1690" y="32.4" font-size="24" fill="#eee4cf" text-anchor="middle">Địch: Đám dân thường</text>
+<rect x="21" y="77" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="120" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
+<rect x="21" y="293" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="120" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
+<rect x="21" y="509" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="120" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
+<rect x="233" y="77" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="332" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
+<rect x="233" y="293" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="332" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
+<rect x="233" y="509" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="332" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
+<rect x="1485" y="77" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1584" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
+<rect x="1485" y="293" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1584" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
+<rect x="1485" y="509" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1584" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
+<rect x="1697" y="77" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1796" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
+<rect x="1697" y="293" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1796" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
+<rect x="1697" y="509" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1796" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
+<rect x="461" y="77" width="998" height="42" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="960" y="108.5" font-size="30" fill="#eee4cf" text-anchor="middle">Vòng 3</text>
+<rect x="501" y="137" width="918" height="438" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="960" y="364.4" font-size="24" fill="#eee4cf" text-anchor="middle">Nhật ký, 13 dòng cuối</text>
+<rect x="631" y="617" width="198" height="54" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="730" y="652.4" font-size="24" fill="#eee4cf" text-anchor="middle">Tạm dừng</text>
+<rect x="861" y="617" width="198" height="54" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="960" y="652.4" font-size="24" fill="#eee4cf" text-anchor="middle">Tốc độ 1x</text>
+<rect x="1091" y="617" width="198" height="54" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1190" y="652.4" font-size="24" fill="#eee4cf" text-anchor="middle">Bỏ qua</text>
+<rect x="495" y="717" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="584" y="774.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="683" y="717" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="772" y="774.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="871" y="717" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="960" y="774.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="1059" y="717" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1148" y="774.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="1247" y="717" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1336" y="774.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
+<rect x="21" y="861" width="1878" height="198" fill="#2c2624" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="960" y="968.4" font-size="24" fill="#eee4cf" text-anchor="middle">Soi lá bài: bấm một con để xem đủ bộ phận, độ bền và câu mô tả</text>
+</svg>

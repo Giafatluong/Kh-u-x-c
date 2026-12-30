@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="Segoe UI, Arial, sans-serif" font-weight="600" role="img" aria-label="Khung màn hình Menu chính">
+<rect width="1920" height="1080" fill="#1f1b1a"/>
+<rect x="141" y="131" width="898" height="108" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="148" y="215.8" font-size="88" fill="#eee4cf" text-anchor="start">KẺ KHÂU XÁC</text>
+<rect x="145" y="251" width="638" height="10" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<rect x="141" y="275" width="898" height="38" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="148" y="302.4" font-size="24" fill="#eee4cf" text-anchor="start">Họ ghi hai chữ “thất bại”. Bạn tự khâu mình lại.</text>
+<rect x="141" y="381" width="418" height="74" fill="#6b2a25" stroke="#7fb4dc" stroke-width="4"/>
+<text x="350" y="426.4" font-size="24" fill="#eee4cf" text-anchor="middle">Chơi tiếp</text>
+<rect x="141" y="473" width="418" height="74" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="350" y="518.4" font-size="24" fill="#eee4cf" text-anchor="middle">Run mới</text>
+<rect x="141" y="565" width="418" height="74" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="350" y="610.4" font-size="24" fill="#eee4cf" text-anchor="middle">Sổ khâu xác</text>
+<rect x="141" y="657" width="418" height="74" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="350" y="702.4" font-size="24" fill="#eee4cf" text-anchor="middle">Thoát</text>
+<rect x="1081" y="111" width="698" height="838" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="1346" y="197" width="168" height="178" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1430" y="294.4" font-size="24" fill="#2a201c" text-anchor="middle">Đầu</text>
+<rect x="1316" y="391" width="228" height="268" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="1356" y="531" width="148" height="98" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1430" y="588.4" font-size="24" fill="#2a201c" text-anchor="middle">Trái tim</text>
+<rect x="1121" y="411" width="178" height="198" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1210" y="518.4" font-size="24" fill="#2a201c" text-anchor="middle">Tay phải</text>
+<rect x="1561" y="411" width="178" height="198" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1650" y="518.4" font-size="24" fill="#2a201c" text-anchor="middle">Tay trái</text>
+<rect x="1271" y="681" width="148" height="218" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1345" y="798.4" font-size="24" fill="#2a201c" text-anchor="middle">Chân phải</text>
+<rect x="1441" y="681" width="148" height="218" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1515" y="798.4" font-size="24" fill="#2a201c" text-anchor="middle">Chân trái</text>
+<rect x="141" y="1001" width="1198" height="32" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="148" y="1024.1" font-size="20.4" fill="#eee4cf" text-anchor="start">Đã đi 12 run, thắng 3</text>
+</svg>

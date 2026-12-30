@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="Segoe UI, Arial, sans-serif" font-weight="600" role="img" aria-label="Khung màn hình Sổ khâu xác">
+<rect width="1920" height="1080" fill="#1f1b1a"/>
+<rect x="21" y="21" width="198" height="54" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="120" y="56.4" font-size="24" fill="#eee4cf" text-anchor="middle">Về menu</text>
+<rect x="1" y="17" width="1918" height="62" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="960" y="63.4" font-size="44" fill="#eee4cf" text-anchor="middle">Sổ khâu xác</text>
+<rect x="21" y="111" width="268" height="70" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="155" y="154.4" font-size="24" fill="#eee4cf" text-anchor="middle">Mảnh ẩn 2/5</text>
+<rect x="21" y="195" width="268" height="70" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="155" y="238.4" font-size="24" fill="#eee4cf" text-anchor="middle">Đầu 4/5</text>
+<rect x="21" y="279" width="268" height="70" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="155" y="322.4" font-size="24" fill="#eee4cf" text-anchor="middle">Thân</text>
+<rect x="21" y="363" width="268" height="70" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="155" y="406.4" font-size="24" fill="#eee4cf" text-anchor="middle">Tay</text>
+<rect x="21" y="447" width="268" height="70" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="155" y="490.4" font-size="24" fill="#eee4cf" text-anchor="middle">Chân</text>
+<rect x="21" y="531" width="268" height="70" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="155" y="574.4" font-size="24" fill="#eee4cf" text-anchor="middle">Não</text>
+<rect x="21" y="615" width="268" height="70" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="155" y="658.4" font-size="24" fill="#eee4cf" text-anchor="middle">Gen</text>
+<rect x="311" y="111" width="1048" height="898" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="316" y="119" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="414" y="221.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="524.5" y="119" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="622.5" y="221.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="733" y="119" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="831" y="221.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="941.5" y="119" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1039.5" y="221.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="1150" y="119" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1248" y="221.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="316" y="324" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="414" y="426.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="524.5" y="324" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="622.5" y="426.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="733" y="324" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="831" y="426.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="941.5" y="324" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1039.5" y="426.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="1150" y="324" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1248" y="426.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="316" y="529" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="414" y="631.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="524.5" y="529" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="622.5" y="631.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="733" y="529" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="831" y="631.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="941.5" y="529" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1039.5" y="631.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="1150" y="529" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1248" y="631.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="316" y="734" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="414" y="836.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="524.5" y="734" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="622.5" y="836.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="733" y="734" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="831" y="836.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="941.5" y="734" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1039.5" y="836.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="1150" y="734" width="196" height="188" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1248" y="836.4" font-size="24" fill="#2a201c" text-anchor="middle">Món</text>
+<rect x="1381" y="15" width="518" height="38" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="1640" y="44.5" font-size="30" fill="#eee4cf" text-anchor="middle">Bạn có 12 ADN</text>
+<rect x="1381" y="57" width="518" height="28" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
+<text x="1640" y="77.3" font-size="18" fill="#eee4cf" text-anchor="middle">Thắng 1 trận được 1 ADN, hạ trùm được 3</text>
+<rect x="1381" y="111" width="518" height="898" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1640" y="568.4" font-size="24" fill="#2a201c" text-anchor="middle">Hình lớn, tên, tác dụng, chỗ kiếm</text>
+<rect x="1466" y="923" width="348" height="62" fill="#6b2a25" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1640" y="962.4" font-size="24" fill="#eee4cf" text-anchor="middle">Mở khóa: 4 ADN</text>
+</svg>

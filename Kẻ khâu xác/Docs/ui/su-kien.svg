@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="Segoe UI, Arial, sans-serif" font-weight="600" role="img" aria-label="Khung màn hình Trận sự kiện">
+<rect width="1920" height="1080" fill="#1f1b1a"/>
+<rect x="461" y="21" width="998" height="58" fill="none" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="960" y="64.0" font-size="40" fill="#eee4cf" text-anchor="middle">Tên sự kiện</text>
+<rect x="21" y="7" width="126" height="34" fill="#403834" stroke="#7fb4dc" stroke-width="4"/>
+<text x="84" y="31.6" font-size="21.599999999999998" fill="#eee4cf" text-anchor="middle">Âm thanh</text>
+<rect x="157" y="7" width="126" height="34" fill="#403834" stroke="#7fb4dc" stroke-width="4"/>
+<text x="220" y="31.6" font-size="21.599999999999998" fill="#eee4cf" text-anchor="middle">Về menu</text>
+<rect x="161" y="131" width="758" height="558" fill="#2c2624" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="540" y="418.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hình và 2 tới 3 câu kể</text>
+<rect x="961" y="131" width="798" height="170" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="1360" y="224.4" font-size="24" fill="#2a201c" text-anchor="middle">Được gì, mất gì</text>
+<rect x="961" y="325" width="798" height="170" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="1360" y="418.4" font-size="24" fill="#2a201c" text-anchor="middle">Được gì, mất gì</text>
+<rect x="961" y="519" width="798" height="170" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="1360" y="612.4" font-size="24" fill="#2a201c" text-anchor="middle">Được gì, mất gì</text>
+<rect x="1" y="737" width="1918" height="28" fill="none" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="960" y="757.3" font-size="18" fill="#eee4cf" text-anchor="middle">Bầy của bạn</text>
+<rect x="325" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="424" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="537" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="636" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="749" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="848" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="961" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="1060" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="1173" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="1272" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="1385" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="1484" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+</svg>
