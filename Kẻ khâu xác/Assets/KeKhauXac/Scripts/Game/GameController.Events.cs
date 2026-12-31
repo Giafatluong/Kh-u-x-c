@@ -20,7 +20,7 @@ namespace KeKhauXac.Game
             DrawCorner(20);
             Ui.Label(root, gameEvent.Name, 460, 20, 1000, 60, 44, Ui.Light, style: FontStyle.Bold);
 
-            var page = Ui.Panel("Story", root, 160, 130, 760, 560, Ui.Paper).ZombieCard().transform;
+            var page = Ui.Panel("Story", root, 160, 130, 760, 560, Ui.Paper).Page().transform;
             Ui.Label(page, gameEvent.Story, 70, 60, 620, done ? 200 : 380, 28, Ui.Ink);
             if (done)
             {
@@ -48,6 +48,7 @@ namespace KeKhauXac.Game
             string price = open ? choice.Price + "." : choice.Meat > run.Meat ? $"{choice.Price}. Bạn chỉ có {run.Meat} Thịt." : "Bầy phải có ít nhất 2 zombie hoàn chỉnh.";
             Ui.Label(card.transform, price, 24, 64, 752, 94, 22, open ? Ui.Paper : Ui.Muted, TextAnchor.UpperLeft);
             if (!open) return;
+            Feel.Sheet(card);
             card.gameObject.AddComponent<DragSource>().Clicked = () =>
             {
                 Sounds.Play(Sound.Click);
@@ -72,7 +73,9 @@ namespace KeKhauXac.Game
                 return;
             }
             var card = CardView.Create(root, x, 770, build, run.Abilities, index);
-            if (pickable) card.gameObject.AddComponent<DragSource>().Clicked = () => TakeChoice(waiting, index);
+            if (!pickable) return;
+            Feel.Card(card);
+            card.gameObject.AddComponent<DragSource>().Clicked = () => TakeChoice(waiting, index);
         }
 
         void TakeChoice(EventChoice choice, int zombie)

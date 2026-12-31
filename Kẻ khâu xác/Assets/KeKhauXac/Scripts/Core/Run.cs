@@ -39,11 +39,14 @@ namespace KeKhauXac.Core
         /// <summary>Máu cộng thêm cho Nhà khoa học, hai đệ và địch được gọi thêm ở trận cuối.</summary>
         public const int FinalBonusHp = 30;
         /// <summary>Máu cộng thêm cho địch thường ở chặng 1, 2, 3. GDD không có, thêm vì địch cuối run quá yếu.</summary>
+        public const int FinalBonusDamage = 2;
+        static readonly int[] BonusDamage = { 0, 0, 1 };
         static readonly int[] BonusHp = { 0, 5, 14 };
 
         /// <summary>Trận 13 vẫn tính là chặng 3.</summary>
         public static int StageOf(int fightNumber) => Math.Min(StageCount, (fightNumber - 1) / FightsPerStage + 1);
 
+        public static int BonusDamageAt(int fightNumber) => BonusDamage[StageOf(fightNumber) - 1];
         public static int BonusHpAt(int fightNumber) => BonusHp[StageOf(fightNumber) - 1];
 
         public static bool IsBossFight(int fightNumber) => fightNumber % FightsPerStage == 0;
@@ -411,7 +414,7 @@ namespace KeKhauXac.Core
 
         public BattleOptions BattleOptions => new BattleOptions
         {
-            Abilities = Abilities, TopFrontExtraTurn = Body.TopFrontExtraTurn, HeartSlot = HeartSlot, EnemyBonusHp = Encounter?.BonusHp ?? 0, MaxZombies = Body.MaxZombies
+            Abilities = Abilities, TopFrontExtraTurn = Body.TopFrontExtraTurn, HeartSlot = HeartSlot, EnemyBonusHp = Encounter?.BonusHp ?? 0, EnemyBonusDamage = Encounter?.BonusDamage ?? 0, MaxZombies = Body.MaxZombies
         };
 
         /// <summary>Các khả năng vừa tiến hóa ở đầu trận vừa đánh.</summary>

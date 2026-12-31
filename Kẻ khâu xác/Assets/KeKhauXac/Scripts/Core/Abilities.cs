@@ -44,7 +44,7 @@ namespace KeKhauXac.Core
                 case AbilityEffect.ToxicGas: return build.Arms.Any(a => a.Strike.Target == StrikeTarget.FrontRow);
                 case AbilityEffect.DirtyClaws: return build.Arms.Any(a => a.Strike.IsClaw);
                 case AbilityEffect.Hunger: return build[SewSlot.Torso].Base == PartCatalog.TorsoThin && build.Heads.Any(h => h.Trigger == Trigger.OnTurn);
-                case AbilityEffect.TwoFaced: return build[SewSlot.Torso].Family != Family.None;
+                case AbilityEffect.TwoFaced: return build.Combos.Count > 0;
                 case AbilityEffect.NerveLink: return build.Heads.Any(h => h.Trigger != Trigger.OnTurn);
                 default: return true;
             }
@@ -84,9 +84,9 @@ namespace KeKhauXac.Core
         {
             EvolvesWith = PartCatalog.HeadNurse, EvolvedName = "Nghĩa địa bất tử", EvolvedText = "Hai zombie đầu tiên chết trong trận sống lại với đầy máu"
         };
-        /// <summary>Amount là số bộ phận được tính thêm.</summary>
-        public static readonly AbilityDef TwoFaced = new AbilityDef("Xác hai lòng", AbilityTier.Rare, AbilityEffect.TwoFaced, 1, 2,
-            "Mỗi zombie được tính thêm 1 bộ phận thuộc hệ của Thân", "Mỗi zombie được tính thêm 2 bộ phận thuộc hệ của Thân");
+        /// <summary>Amount là máu thêm cho mỗi zombie đang có combo.</summary>
+        public static readonly AbilityDef TwoFaced = new AbilityDef("Xác hai lòng", AbilityTier.Rare, AbilityEffect.TwoFaced, 3, 6,
+            "Zombie đang có combo thêm 3 máu", "Zombie đang có combo thêm 6 máu");
         /// <summary>Amount là số lần mỗi vòng.</summary>
         public static readonly AbilityDef NerveLink = new AbilityDef("Thần kinh chung", AbilityTier.Epic, AbilityEffect.NerveLink, 1, 2,
             "Một lần mỗi vòng, khi một đầu có điều kiện ra đòn thì zombie ô bên cạnh cũng ra đòn", "Hai lần mỗi vòng, khi một đầu có điều kiện ra đòn thì zombie ô bên cạnh cũng ra đòn");
@@ -160,6 +160,7 @@ namespace KeKhauXac.Core
         {
             if (build.MaxHp == 0) return 0;
             int hp = build.MaxHp + AmountOf(AbilityCatalog.ThickSkin) + (slot == 0 ? AmountOf(AbilityCatalog.SpareThread) : 0);
+            if (LevelOf(AbilityCatalog.TwoFaced) > 0 && build.Combos.Count > 0) hp += AmountOf(AbilityCatalog.TwoFaced);
             return System.Math.Max(1, hp - HpPenalty);
         }
 

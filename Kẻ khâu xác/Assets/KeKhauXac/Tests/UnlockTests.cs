@@ -8,6 +8,17 @@ namespace KeKhauXac.Tests
     public class UnlockTests
     {
         [Test]
+        public void RemovedGene_GivesItsDnaBackOnce()
+        {
+            var profile = new Profile { HasDna = true, Dna = 2 };
+            profile.UnlockedParts.Add("gene_four_legs");
+            profile.UnlockedParts.Add(PartCatalog.HeadWolf.Id);
+            Assert.AreEqual(2 + Unlocks.GenePrice, profile.Prepare().Dna);
+            Assert.AreEqual(2 + Unlocks.GenePrice, profile.Prepare().Dna);
+            CollectionAssert.AreEqual(new[] { PartCatalog.HeadWolf.Id }, profile.UnlockedParts);
+        }
+
+        [Test]
         public void NewPlayer_NeverMeetsLockedParts()
         {
             var profile = new Profile().Prepare();

@@ -13,8 +13,6 @@ namespace KeKhauXac.Game
         public static readonly Color PanelColor = new Color32(0x2c, 0x26, 0x24, 0xff);
         public static readonly Color Paper = new Color32(0xd9, 0xc9, 0xa3, 0xff);
         public static readonly Color EnemyPaper = new Color32(0xb4, 0xb9, 0xb8, 0xff);
-        public static readonly Color MutantPaper = new Color32(0xc3, 0xa6, 0xc9, 0xff);
-        public static readonly Color BossPaper = new Color32(0xd6, 0xa8, 0x72, 0xff);
         public static readonly Color Ink = new Color32(0x2a, 0x20, 0x1c, 0xff);
         public static readonly Color Light = new Color32(0xee, 0xe4, 0xcf, 0xff);
         public static readonly Color Muted = new Color32(0xa0, 0x94, 0x82, 0xff);
@@ -47,17 +45,6 @@ namespace KeKhauXac.Game
                 case PartKind.Leg: return new Color32(0x7e, 0x9d, 0xb5, 0xff);
                 case PartKind.Brain: return new Color32(0xd8, 0xa0, 0xa8, 0xff);
                 default: return new Color32(0xa2, 0x84, 0xb8, 0xff);
-            }
-        }
-
-        public static Color ColorOf(Family family)
-        {
-            switch (family)
-            {
-                case Family.Rot: return new Color32(0x7f, 0x9b, 0x3c, 0xff);
-                case Family.Army: return new Color32(0x5b, 0x74, 0x9e, 0xff);
-                case Family.Medic: return new Color32(0xe8, 0xe8, 0xe8, 0xff);
-                default: return new Color32(0xc0, 0x62, 0x2a, 0xff);
             }
         }
 
@@ -132,6 +119,7 @@ namespace KeKhauXac.Game
                 onClick();
             });
             Label(image.transform, text, 0, 0, w, h, size, Light, style: FontStyle.Bold);
+            Feel.Button(button);
             return button;
         }
 
@@ -143,6 +131,23 @@ namespace KeKhauXac.Game
             stitches.Vertical = vertical;
             stitches.color = Thread;
             stitches.raycastTarget = false;
+        }
+
+        /// <summary>Sợi chỉ đỏ đứt nét nối hai bộ phận đặt rời nhau. Stagger lớn hơn 0 thì từng mũi hiện ra cách nhau bấy nhiêu giây.</summary>
+        public static void Dashes(Transform parent, Vector2 from, Vector2 to, float stagger = 0)
+        {
+            const float dash = 12, step = 20, thickness = 4;
+            var way = to - from;
+            float angle = -Mathf.Atan2(way.y, way.x) * Mathf.Rad2Deg;
+            int count = Mathf.Max(1, Mathf.RoundToInt((way.magnitude + step - dash) / step));
+            for (int i = 0; i < count; i++)
+            {
+                var center = from + way * ((i + 0.5f) / count);
+                var piece = Panel("Stitches", parent, center.x - dash / 2, center.y - thickness / 2, dash, thickness, Thread);
+                piece.raycastTarget = false;
+                piece.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);
+                if (stagger > 0) piece.gameObject.AddComponent<AppearLater>().Delay = stagger * (i + 1);
+            }
         }
 
         public static void Clear(Transform parent)
@@ -205,12 +210,16 @@ namespace KeKhauXac.Game
         {
             if (Payload == null) return;
             var canvas = GetComponentInParent<Canvas>().rootCanvas;
-            var image = Ui.Panel("Ghost", canvas.transform, 0, 0, 190, 64, GhostColor).Scrap();
+            const float width = 250, height = 100;
+            var image = Ui.Panel("Ghost", canvas.transform, 0, 0, width, height, GhostColor).Scrap();
             image.raycastTarget = false;
-            float textX = GhostPicture == null ? 0 : 64;
-            if (GhostPicture != null) Art.Picture(image.transform, GhostPicture, 4, 2, 60, 60);
-            Ui.Label(image.transform, GhostText, textX, 0, 190 - textX, 64, 20, Ui.Ink, style: FontStyle.Bold);
+            float textX = GhostPicture == null ? 8 : 104;
+            if (GhostPicture != null) Art.Picture(image.transform, GhostPicture, 6, 4, 96, 92);
+            Ui.Label(image.transform, GhostText, textX, 0, width - textX - 10, height, 24, Ui.Ink, style: FontStyle.Bold).Shrink(14);
+            image.gameObject.AddComponent<GhostSway>();
             ghost = image.rectTransform;
+            // Treo dưới con trỏ, để không che ô đang nhắm tới, và đung đưa quanh chỗ đang cầm.
+            ghost.pivot = new Vector2(0.08f, 0.95f);
             Move(data);
             Began?.Invoke(this);
         }
@@ -244,14 +253,53 @@ namespace KeKhauXac.Game
         }
     }
 
+    /// <summary>Rê chuột vào lá bài địch thì hiện tờ giấy nhỏ ghi nó làm gì.</summary>
+    sealed class HoverTip : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    {
+        const float Width = 400, Pad = 20;
+
+        public string Text;
+        RectTransform tip;
+
+        public void OnPointerEnter(PointerEventData data)
+        {
+            if (data.dragging || tip != null) return;
+            var card = (RectTransform)transform;
+            var parent = card.parent;
+            var paper = Ui.Panel("Tip", parent, 0, 0, Width, 100, Color.white);
+            paper.raycastTarget = false;
+            var label = Ui.Label(paper.transform, Text, Pad, Pad, Width - Pad * 2, 60, 20, Ui.Ink, TextAnchor.UpperLeft);
+            float height = Mathf.Ceil(label.preferredHeight) + Pad * 2;
+            tip = paper.rectTransform;
+            tip.sizeDelta = new Vector2(Width, height);
+            paper.Page();
+            // Địch đứng bên phải màn hình nên giấy hiện ra bên trái lá bài.
+            float side = (card.sizeDelta.x * card.localScale.x + Width) / 2 + 8;
+            tip.anchoredPosition = card.anchoredPosition + new Vector2(-side, 0);
+        }
+
+        public void OnPointerExit(PointerEventData data) => Close();
+        void OnDisable() => Close();
+
+        void Close()
+        {
+            if (tip != null) Destroy(tip.gameObject);
+            tip = null;
+        }
+    }
+
     sealed class DropZone : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
     {
         public Action<object> Dropped;
+        /// <summary>Thả vào đây có được không. Chỉ để ô sáng lên, luật vẫn do Dropped xét.</summary>
+        public Func<object, bool> Accepts;
         public Action<object> HoverStart;
         public Action HoverEnd;
 
         static object PayloadOf(PointerEventData data) =>
             data.pointerDrag != null && data.pointerDrag.TryGetComponent<DragSource>(out var source) ? source.Payload : null;
+
+        public bool CanTake(PointerEventData data) => Accepts != null && PayloadOf(data) is object payload && Accepts(payload);
 
         public void OnDrop(PointerEventData data)
         {

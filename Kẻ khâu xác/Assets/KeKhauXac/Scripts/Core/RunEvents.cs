@@ -92,10 +92,12 @@ namespace KeKhauXac.Core
                 (run, i) => run.Electrify(i)) { NeedsZombie = true },
             new EventChoice("Tháo dây đồng làm chỉ khâu", "Vá miễn phí 2 độ bền trước trận này", (run, _) => run.GainRepairs(2)));
 
+        public static readonly PartDef[] MedicalParts = { PartCatalog.HeadNurse, PartCatalog.HeadDoctor, PartCatalog.TorsoMedic, PartCatalog.ArmSyringe };
+
         public static readonly EventDef Ambulance = new EventDef("ambulance", "Xe cứu thương lật",
             "Đèn xe vẫn quay. Thùng xe bật mở, đồ y tế văng khắp đường. Có tiếng chân chạy tới từ xa.",
-            new EventChoice("Lục hết xe", "Nhận 2 bộ phận hệ Y tế. Địch trận này thêm 3 máu", (run, _) =>
-                run.FindPart(Family.Medic) + " " + run.FindPart(Family.Medic) + " " + run.AlertEnemies(3)),
+            new EventChoice("Lục hết xe", "Nhận 2 bộ phận y tế. Địch trận này thêm 3 máu", (run, _) =>
+                run.FindPart(MedicalParts) + " " + run.FindPart(MedicalParts) + " " + run.AlertEnemies(3)),
             new EventChoice("Chộp một món rồi chạy", "Nhận 1 bộ phận ngẫu nhiên", (run, _) => run.FindPart(null)));
 
         public static readonly EventDef Survivor = new EventDef("survivor", "Người còn sống",
@@ -207,9 +209,9 @@ namespace KeKhauXac.Core
             return $"{name} không dậy nữa. Trên bàn còn lại {picked.Name}, chắc hơn trước.";
         }
 
-        internal string FindPart(Family? family)
+        internal string FindPart(PartDef[] wanted)
         {
-            var goods = ShopPool().Where(p => family == null || p.Family == family).ToList();
+            var goods = ShopPool().Where(p => wanted == null || wanted.Contains(p.Base)).ToList();
             var part = goods[random.Next(goods.Count)];
             AddToStash(new Piece(part));
             return $"Bạn nhặt được {part.Name}.";

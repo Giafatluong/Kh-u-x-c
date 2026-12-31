@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using KeKhauXac.Game;
 using UnityEditor;
 using UnityEngine;
@@ -8,89 +10,44 @@ using UnityEngine;
 namespace KeKhauXac.EditorTools
 {
     /// <summary>
-    /// Nhập hình trong thư mục Art. File PNG gốc giữ nguyên, chỉ bản Unity nhập vào mới được xử lý:
-    /// bỏ nền giấy, giữ nét mực và cắt sát hình. Sau đó ghi danh sách hình vào Resources/ArtLibrary.asset.
+    /// Nhập hình pixel trong thư mục Art: giữ nguyên màu, cỡ và viền, không làm mịn.
+    /// Sau đó ghi danh sách hình cùng các điểm nối trong bo-phan.json vào Resources/ArtLibrary.asset.
     /// </summary>
     sealed class ArtImporter : AssetPostprocessor
     {
         const string ArtFolder = "Assets/KeKhauXac/Art";
-        const string PaperFolder = ArtFolder + "/Cards/";
+        const string JointsFile = ArtFolder + "/bo-phan.json";
+        const string ScrapPaper = ArtFolder + "/Cards/part_scrap_paper.png";
         const string ResourcesFolder = "Assets/KeKhauXac/Resources";
         const string LibraryPath = ResourcesFolder + "/" + ArtLibrary.ResourceName + ".asset";
 
-        // Tối hơn InkDark là mực đặc, sáng hơn PaperLight là giấy, ở giữa thì mờ dần.
-        const float InkDark = 0.28f, PaperLight = 0.52f;
-        const float Margin = 1.04f;
-        static readonly Color32 Ink = new Color32(0x2a, 0x20, 0x1c, 0xff);
-
         /// <summary>Tăng số này mỗi khi đổi cách xử lý, để Unity nhập lại mọi hình.</summary>
-        public override uint GetVersion() => 1;
-
-        bool IsArt => assetPath.StartsWith(ArtFolder + "/", StringComparison.Ordinal);
-        bool IsPaper => assetPath.StartsWith(PaperFolder, StringComparison.Ordinal);
+        public override uint GetVersion() => 2;
 
         void OnPreprocessTexture()
         {
-            if (!IsArt) return;
+            if (!assetPath.StartsWith(ArtFolder + "/", StringComparison.Ordinal)) return;
             var importer = (TextureImporter)assetImporter;
+            importer.textureType = TextureImporterType.Sprite;
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
+            settings.spriteMode = (int)SpriteImportMode.Single;
             settings.spriteMeshType = SpriteMeshType.FullRect;
             settings.spriteGenerateFallbackPhysicsShape = false;
+            settings.spritePixelsPerUnit = 100;
+            // Mảnh giấy kéo dài được mà mép rách không bị méo.
+            settings.spriteBorder = assetPath == ScrapPaper ? new Vector4(6, 6, 6, 6) : Vector4.zero;
             importer.SetTextureSettings(settings);
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
-            importer.mipmapEnabled = true;
+            importer.alphaSource = TextureImporterAlphaSource.FromInput;
+            importer.alphaIsTransparency = true;
+            importer.npotScale = TextureImporterNPOTScale.None;
+            importer.mipmapEnabled = false;
             importer.wrapMode = TextureWrapMode.Clamp;
-            importer.filterMode = FilterMode.Trilinear;
-            importer.textureCompression = TextureImporterCompression.CompressedHQ;
-            importer.maxTextureSize = IsPaper ? 2048 : 512;
-            // Lấy alpha từ độ sáng để chắc chắn có kênh alpha, rồi tính lại ở bước sau.
-            if (!IsPaper) importer.alphaSource = TextureImporterAlphaSource.FromGrayScale;
-        }
-
-        void OnPostprocessTexture(Texture2D texture)
-        {
-            if (!IsArt || IsPaper) return;
-            int width = texture.width, height = texture.height;
-            var ink = texture.GetPixels32().Select(p =>
-            {
-                float light = (0.299f * p.r + 0.587f * p.g + 0.114f * p.b) / 255f;
-                return Mathf.SmoothStep(1, 0, Mathf.InverseLerp(InkDark, PaperLight, light));
-            }).ToArray();
-
-            var frame = FrameOf(ink, width, height);
-            var result = new Color32[ink.Length];
-            for (int y = 0; y < height; y++)
-                for (int x = 0; x < width; x++)
-                {
-                    var color = Ink;
-                    color.a = (byte)Mathf.RoundToInt(255 * Sample(ink, width, height,
-                        frame.x + (x + 0.5f) / width * frame.width - 0.5f, frame.y + (y + 0.5f) / height * frame.height - 0.5f));
-                    result[y * width + x] = color;
-                }
-            texture.SetPixels32(result);
-            texture.Apply(true);
-        }
-
-        /// <summary>Khung vuông ôm sát hình vẽ. Hàng hay cột chỉ có vài chấm lẻ thì coi là giấy.</summary>
-        static Rect FrameOf(float[] ink, int width, int height)
-        {
-            const int minDots = 3;
-            var columns = Enumerable.Range(0, width).Where(x => Enumerable.Range(0, height).Count(y => ink[y * width + x] > 0.5f) >= minDots).ToList();
-            var rows = Enumerable.Range(0, height).Where(y => Enumerable.Range(0, width).Count(x => ink[y * width + x] > 0.5f) >= minDots).ToList();
-            if (columns.Count == 0 || rows.Count == 0) return new Rect(0, 0, width, height);
-            float size = Mathf.Max(columns.Last() - columns[0], rows.Last() - rows[0]) * Margin;
-            return new Rect((columns[0] + columns.Last() - size) / 2, (rows[0] + rows.Last() - size) / 2, size, size);
-        }
-
-        static float Sample(float[] ink, int width, int height, float x, float y)
-        {
-            int left = Mathf.FloorToInt(x), bottom = Mathf.FloorToInt(y);
-            float At(int px, int py) => px < 0 || py < 0 || px >= width || py >= height ? 0 : ink[py * width + px];
-            return Mathf.Lerp(
-                Mathf.Lerp(At(left, bottom), At(left + 1, bottom), x - left),
-                Mathf.Lerp(At(left, bottom + 1), At(left + 1, bottom + 1), x - left), y - bottom);
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.maxTextureSize = 2048;
+            // Game đọc điểm ảnh để xoay tay, nghiêng đầu, dựng trang giấy lớn và tìm chỗ khâu chỉ.
+            importer.isReadable = true;
         }
 
         // ---------- Danh sách hình ----------
@@ -123,6 +80,7 @@ namespace KeKhauXac.EditorTools
             var sprites = AssetDatabase.FindAssets("t:Sprite", new[] { ArtFolder })
                 .Select(AssetDatabase.GUIDToAssetPath).Distinct().OrderBy(p => p, StringComparer.Ordinal)
                 .Select(AssetDatabase.LoadAssetAtPath<Sprite>).Where(s => s != null).ToArray();
+            ReadJoints(out var joints, out var bodies);
 
             var library = AssetDatabase.LoadAssetAtPath<ArtLibrary>(LibraryPath);
             if (library == null)
@@ -132,13 +90,43 @@ namespace KeKhauXac.EditorTools
                 if (!AssetDatabase.IsValidFolder(ResourcesFolder)) AssetDatabase.CreateFolder("Assets/KeKhauXac", "Resources");
                 library = ScriptableObject.CreateInstance<ArtLibrary>();
                 library.Sprites = sprites;
+                library.Joints = joints;
+                library.Bodies = bodies;
                 AssetDatabase.CreateAsset(library, LibraryPath);
                 return;
             }
-            if (library.Sprites.SequenceEqual(sprites)) return;
+            if (library.Sprites.SequenceEqual(sprites) && library.Joints.SequenceEqual(joints) && library.Bodies.SequenceEqual(bodies)) return;
             library.Sprites = sprites;
+            library.Joints = joints;
+            library.Bodies = bodies;
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssetIfDirty(library);
+        }
+
+        // ---------- Điểm nối ----------
+
+        static readonly Regex JointsOfImage = new Regex(@"""(\w+)""\s*:\s*\{(?:[^{}]*?)""joints""\s*:\s*\{([^{}]*)\}");
+        static readonly Regex Point = new Regex(@"""(\w+)""\s*:\s*\[\s*(-?\d+)\s*,\s*(-?\d+)\s*\]");
+        static readonly Regex Recipe = new Regex(@"""(\w+)""\s*:\s*\{([^{}]*""torso""[^{}]*)\}");
+        static readonly Regex Entry = new Regex(@"""(\w+)""\s*:\s*""([^""]*)""");
+
+        /// <summary>JsonUtility không đọc được bảng có tên tùy ý, nên lấy thẳng hai mục cần dùng: images và enemies.</summary>
+        static void ReadJoints(out ArtJoint[] joints, out ArtBody[] bodies)
+        {
+            var json = File.Exists(JointsFile) ? File.ReadAllText(JointsFile) : "";
+            joints = (from Match image in JointsOfImage.Matches(json)
+                      from Match point in Point.Matches(image.Groups[2].Value)
+                      select new ArtJoint { Image = image.Groups[1].Value, Name = point.Groups[1].Value, X = int.Parse(point.Groups[2].Value), Y = int.Parse(point.Groups[3].Value) }).ToArray();
+            bodies = (from Match recipe in Recipe.Matches(json) select BodyOf(recipe)).ToArray();
+            if (joints.Length == 0 || bodies.Length == 0) Debug.LogWarning($"Không đọc được điểm nối trong {JointsFile}, zombie và địch sẽ không ghép được hình.");
+        }
+
+        static ArtBody BodyOf(Match recipe)
+        {
+            var parts = new Dictionary<string, string>();
+            foreach (Match entry in Entry.Matches(recipe.Groups[2].Value)) parts[entry.Groups[1].Value] = entry.Groups[2].Value;
+            string Get(string name) => parts.TryGetValue(name, out var file) ? file : "";
+            return new ArtBody { Enemy = recipe.Groups[1].Value, Head = Get("head"), Torso = Get("torso"), ArmLeft = Get("arm_left"), ArmRight = Get("arm_right"), Leg = Get("leg") };
         }
     }
 }

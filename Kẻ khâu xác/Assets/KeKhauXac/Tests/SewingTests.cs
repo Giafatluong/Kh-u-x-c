@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace KeKhauXac.Tests
 {
-    /// <summary>Độ bền, Não, hệ và ghép cấp.</summary>
+    /// <summary>Độ bền, Não, combo và ghép cấp.</summary>
     public class SewingTests
     {
         static ZombieBuild Build(PartDef head, PartDef torso, PartDef arm, params PartDef[] extra)
@@ -91,9 +91,10 @@ namespace KeKhauXac.Tests
             Assert.AreEqual(1, run.Squad[0].DurabilityOf(slot));
 
             Assert.IsFalse(run.Repair(0, slot), "đang chọn đường thì chưa vá được");
-            run.Go(0);
+            run.Go(Enumerable.Range(0, run.Paths.Count).First(i => run.Paths[i].Event == null));
+            int meat = run.Meat;
             Assert.IsTrue(run.Repair(0, slot));
-            Assert.AreEqual(9, run.Meat);
+            Assert.AreEqual(meat - 1, run.Meat);
             Assert.IsFalse(run.Repair(0, slot), "đã lành");
         }
 
@@ -253,50 +254,74 @@ namespace KeKhauXac.Tests
             CollectionAssert.Contains(EnemyCatalog.Sawyer.Drops, PartCatalog.ArmSaw);
         }
 
-        // ---------- Hệ ----------
+        // ---------- Combo ----------
+
+        static ZombieBuild Whole(ComboDef combo) => Build(combo.Parts[0], combo.Parts[1], combo.Parts[2]);
 
         [Test]
-        public void Families_CountWorkingPartsOfTheWholeSquad()
+        public void Combos_EachUsesOneHeadTorsoArm_AndNoPartTwice()
         {
-            var one = Build(PartCatalog.HeadCrushed, PartCatalog.TorsoFat, PartCatalog.ArmClaw);
-            var two = Build(PartCatalog.HeadCrushed, PartCatalog.TorsoNormal, PartCatalog.ArmClaw);
-            Assert.AreEqual(3, Families.Count(new[] { one, two, new ZombieBuild() }, Family.Rot));
-            Assert.IsTrue(Families.ActiveIn(new[] { one, two }).Contains(Family.Rot));
-            two.Wear(SewSlot.Head, 2);
-            Assert.IsFalse(Families.ActiveIn(new[] { one, two }).Contains(Family.Rot));
+            foreach (var combo in ComboCatalog.All)
+            {
+                CollectionAssert.AreEqual(new[] { PartKind.Head, PartKind.Torso, PartKind.Arm }, combo.Parts.Select(p => p.Kind), combo.Name);
+                CollectionAssert.AreEqual(new[] { combo }, Whole(combo).Combos);
+            }
+            CollectionAssert.AllItemsAreUnique(ComboCatalog.All.SelectMany(c => c.Parts));
         }
 
         [Test]
-        public void RotFamily_DrainsEveryEnemyEachRound()
+        public void Combo_NeedsAllThreePartsWorking_LevelTwoCounts()
         {
-            var rot = Build(PartCatalog.HeadCrushed, PartCatalog.TorsoFat, PartCatalog.ArmClaw);
-            var report = Battle.Run(new[] { rot, rot.Clone() }, new[] { Dummy(), Dummy() }, 1);
-            Assert.AreEqual(2, Of(report, BattleEventType.Fatigue).Count(e => e.Round == 1 && e.Target.Side == Side.Enemy && e.Amount == 1));
+            var build = Build(PartCatalog.HeadCrushed.Upgraded, PartCatalog.TorsoFat, PartCatalog.ArmClaw);
+            CollectionAssert.Contains(build.Combos, ComboCatalog.SpikedFlesh);
+            StringAssert.Contains("Combo Gai thịt", build.Sentence);
+            build.Wear(SewSlot.Arm, 9);
+            Assert.IsEmpty(build.Combos);
+            Assert.IsEmpty(Build(PartCatalog.HeadCrushed, PartCatalog.TorsoThin, PartCatalog.ArmClaw).Combos);
         }
 
         [Test]
-        public void ArmyFamily_BlocksTheFirstHitOnEachZombie()
+        public void Combo_HelpsOnlyTheZombieWearingIt()
         {
-            var soldier = Build(PartCatalog.HeadSoldier, PartCatalog.TorsoPolice, PartCatalog.ArmBomb);
-            var report = Battle.Run(new[] { soldier, Basic() }, new[] { Dummy(50, 3) }, 1);
-            Assert.AreEqual(1, Of(report, BattleEventType.Block).First().Round);
-            Assert.AreEqual(1, Of(report, BattleEventType.Block).Count(e => e.Target.Slot == 0));
+            var report = Battle.Run(new[] { Whole(ComboCatalog.Sharpshooter), Build(PartCatalog.HeadNormal, PartCatalog.TorsoFat, PartCatalog.ArmGun) }, new[] { Dummy(50) }, 1);
+            var hits = Of(report, BattleEventType.Hit).Where(e => e.Round == 1 && e.Actor.Side == Side.Player).ToList();
+            Assert.AreEqual(4, hits.Single(e => e.Actor.StartSlot == 0).Amount);
+            Assert.AreEqual(3, hits.Single(e => e.Actor.StartSlot == 1).Amount);
+            var told = Of(report, BattleEventType.Combo).Single();
+            Assert.AreEqual(0, told.Target.StartSlot);
+            Assert.AreEqual(ComboCatalog.Sharpshooter, told.Combo);
         }
 
         [Test]
-        public void MedicFamily_HealsOneMore()
+        public void MadDog_StrikesTwiceWhenTheBattleStarts()
         {
-            var medic = Build(PartCatalog.HeadNurse, PartCatalog.TorsoMedic, PartCatalog.ArmSyringe);
-            var report = Battle.Run(new[] { medic }, new[] { Dummy(50, 3) }, 1);
-            Assert.AreEqual(2, Of(report, BattleEventType.Heal).First().Amount, "thân y tế hồi 1, thêm 1");
+            var report = Battle.Run(new[] { Whole(ComboCatalog.MadDog), Basic() }, new[] { Dummy() }, 1);
+            Assert.AreEqual(2, Of(report, BattleEventType.Activate).Count(e => e.Trigger == Trigger.OnBattleStart));
         }
 
         [Test]
-        public void BeastFamily_RunsBattleStartEffectsTwice()
+        public void Breachers_BlockTheFirstTwoHits()
         {
-            var beast = Build(PartCatalog.HeadDog, PartCatalog.TorsoNormal, PartCatalog.ArmTalon);
-            var report = Battle.Run(new[] { beast, beast.Clone() }, new[] { Dummy() }, 1);
-            Assert.AreEqual(4, Of(report, BattleEventType.Activate).Count(e => e.Trigger == Trigger.OnBattleStart));
+            var report = Battle.Run(new[] { Whole(ComboCatalog.Breachers) }, new[] { Dummy(50, 3) }, 1);
+            CollectionAssert.AreEqual(new[] { 1, 2 }, Of(report, BattleEventType.Block).Select(e => e.Round));
+        }
+
+        [Test]
+        public void LastShift_HealsTwoMore()
+        {
+            var report = Battle.Run(new[] { Whole(ComboCatalog.LastShift) }, new[] { Dummy(50, 3) }, 1);
+            Assert.AreEqual(3, Of(report, BattleEventType.Heal).First().Amount, "thân y tế hồi 1, thêm 2");
+        }
+
+        [Test]
+        public void PlagueNest_BleedsTwoMore() => Assert.AreEqual(3, Whole(ComboCatalog.PlagueNest).StrikesWith(AbilitySet.None).Single().Bleed);
+
+        [Test]
+        public void Surgery_HealsByTheDamageDealt()
+        {
+            var surgeon = Build(PartCatalog.HeadDoctor, PartCatalog.TorsoSoldier, PartCatalog.ArmSaw, PartCatalog.GeneTwoHeads, PartCatalog.HeadNormal);
+            var report = Battle.Run(new[] { surgeon }, new[] { Dummy(50, 3) }, 1);
+            Assert.IsTrue(Of(report, BattleEventType.Heal).Any(e => e.Actor == e.Target && e.Amount > 0));
         }
 
         // ---------- Ghép cấp ----------

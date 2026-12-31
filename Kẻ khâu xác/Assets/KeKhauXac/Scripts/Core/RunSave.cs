@@ -62,6 +62,7 @@ namespace KeKhauXac.Core
         public string Name = "";
         public List<string> Slots = new List<string>();
         public int BonusHp;
+        public int BonusDamage;
         public bool IsHard;
         public int BossStage;
         public bool IsFinal;
@@ -165,10 +166,10 @@ namespace KeKhauXac.Core
                 Body = Need(BodyCatalog.Find(save.Body), save.Body),
                 Powers = save.Powers.Select(ParseEnum<HiddenPart>).ToList(),
                 FinalUnlocked = save.FinalUnlocked,
-                Locked = save.Locked.ToList()
+                Locked = save.Locked.Where(id => !PartCatalog.IsRemoved(id)).ToList()
             };
             bosses = save.Bosses.Select(k => Need(EnemyCatalog.Find(k), k)).ToArray();
-            shop = save.Shop.Select(id => id == "" ? null : PartOf(id)).ToArray();
+            shop = save.Shop.Select(id => id == "" || PartCatalog.IsRemoved(id) ? null : PartOf(id)).ToArray();
             if (bosses.Length != RunRules.StageCount || shop.Length != Body.ShopSize || save.Squad.Count != Squad.Length) throw new FormatException("Run lưu thiếu dữ liệu");
 
             Phase = ParseEnum<RunPhase>(save.Phase);
@@ -190,9 +191,9 @@ namespace KeKhauXac.Core
             EventResult = save.EventResult ?? "";
             if (Phase == RunPhase.Event && Encounter.Event == null) throw new FormatException("Run lưu thiếu sự kiện");
             lootParts.AddRange(save.LootParts.Select(PartOf));
-            lootGenes.AddRange(save.LootGenes.Select(PartOf));
+            lootGenes.AddRange(save.LootGenes.Where(id => !PartCatalog.IsRemoved(id)).Select(PartOf));
             PartPicksLeft = save.PartPicks;
-            GenePicksLeft = save.GenePicks;
+            GenePicksLeft = Math.Min(save.GenePicks, lootGenes.Count);
 
             Abilities.HpPenalty = Body.HpPenalty;
             foreach (var saved in save.Abilities)
@@ -204,11 +205,18 @@ namespace KeKhauXac.Core
             abilityOptions.AddRange(save.AbilityOptions.Select(n => Need(AbilityCatalog.Find(n), n)));
             AbilityRerollsLeft = save.AbilityRerolls;
 
-            foreach (var piece in save.Stash) stash[new Piece(PartOf(piece.Part), piece.Durability)] = piece.Count;
+            foreach (var piece in save.Stash.Where(p => !PartCatalog.IsRemoved(p.Part))) stash[new Piece(PartOf(piece.Part), piece.Durability)] = piece.Count;
             for (int i = 0; i < Squad.Length; i++)
             {
                 Squad[i] = EmptyZombie();
-                foreach (var piece in save.Squad[i].Pieces) Squad[i].Restore(ParseEnum<SewSlot>(piece.Slot), new Piece(PartOf(piece.Part), piece.Durability));
+                foreach (var saved in save.Squad[i].Pieces)
+                {
+                    if (PartCatalog.IsRemoved(saved.Part)) continue;
+                    var piece = new Piece(PartOf(saved.Part), saved.Durability);
+                    // Ô Chân thứ hai mất theo gen Bốn chân, nên cái chân ở đó về kho.
+                    if (saved.Slot == "Leg2") AddToStash(piece);
+                    else Squad[i].Restore(ParseEnum<SewSlot>(saved.Slot), piece);
+                }
             }
             if (save.HeartSlot >= 0 && save.HeartSlot < Squad.Length) heartZombie = Squad[save.HeartSlot];
         }

@@ -126,7 +126,7 @@ namespace KeKhauXac.Tests
             int bonus = run.Encounter.BonusHp;
             Assert.IsTrue(run.Choose(EventCatalog.Ambulance.Choices[0]));
             Assert.AreEqual(bonus + 3, run.Encounter.BonusHp);
-            Assert.IsTrue(run.Stash.Count(p => p.Part.Family == Family.Medic) > 0);
+            Assert.IsTrue(run.Stash.Count(p => EventCatalog.MedicalParts.Contains(p.Part.Base)) > 0);
             run.LeaveEvent();
             var expected = run.Encounter.Slots.Where(e => e != null).Select(e => e.Hp + bonus + 3).OrderBy(x => x).ToList();
             var actual = run.Fight().Fighters.Where(f => f.Side == Side.Enemy && !f.Summoned).Select(f => f.MaxHp).OrderBy(x => x).ToList();

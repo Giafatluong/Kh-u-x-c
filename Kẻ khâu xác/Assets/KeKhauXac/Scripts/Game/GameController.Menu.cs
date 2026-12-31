@@ -78,7 +78,7 @@ namespace KeKhauXac.Game
         /// <summary>Cơ thể thật của bạn: mảnh đã tìm được thì khâu vào, chưa thì để trống. Bấm vào mảnh để mở sổ.</summary>
         void DrawOwnBody()
         {
-            var card = Ui.Panel("OwnBody", root, 1080, 110, 700, 840, Ui.Paper).ZombieCard().transform;
+            var card = Ui.Panel("OwnBody", root, 1080, 110, 700, 840, Ui.Paper).Page().transform;
             Ui.Label(card, "Cơ thể của bạn", 0, 22, 700, 50, 32, Ui.Ink, style: FontStyle.Bold);
             DrawBodyScrap(card, PartCatalog.HeadNormal, new Rect(265, 86, 170, 180));
             DrawBodyScrap(card, PartCatalog.TorsoNormal, new Rect(235, 280, 230, 270));
@@ -91,6 +91,7 @@ namespace KeKhauXac.Game
                 bool found = IsFound(id);
                 var piece = Ui.Panel("Own " + id, card, r.x, r.y, r.width, r.height, found ? Ui.Thread : Ui.EmptySlot).Scrap();
                 Ui.Label(piece.transform, found ? name : name + "\n?", 6, 0, r.width - 12, r.height, 24, Ui.Light, style: FontStyle.Bold);
+                Feel.Tile(piece);
                 piece.gameObject.AddComponent<DragSource>().Clicked = () => ShowCodex(HiddenPage, index);
                 if (!found || id == "Heart") continue;
                 bool leg = id.EndsWith("Leg");
@@ -143,7 +144,8 @@ namespace KeKhauXac.Game
         CodexEntry PartEntry(PartDef part)
         {
             var lines = new List<string> { part.Description + "." };
-            if (part.Family != Family.None) lines.Add($"Hệ {Families.NameOf(part.Family)}. Đủ {Families.Needed} bộ phận cùng hệ: {Families.BonusOf(part.Family).ToLowerInvariant()}.");
+            if (ComboCatalog.Of(part) is ComboDef combo)
+                lines.Add($"Combo {combo.Name}: đủ {string.Join(", ", combo.Parts.Select(p => p.Name))} trên cùng một zombie. {combo.Description}.");
             if (part.Durability > 0) lines.Add($"Độ bền {part.Durability}.");
             if (part.Upgraded != null) lines.Add($"Cấp 2: {part.Upgraded.Description}.");
             return new CodexEntry
@@ -201,6 +203,7 @@ namespace KeKhauXac.Game
                 else Ui.Label(tile.transform, "?", 0, 12, width, 126, 64, Ui.Muted, style: FontStyle.Bold);
                 Ui.Label(tile.transform, entry.Open ? entry.Name : entry.LockedName, 8, 140, width - 16, 44, 19, entry.Open ? Ui.Ink : Ui.Muted, style: FontStyle.Bold).Shrink(12);
             }
+            Feel.Tile(tile);
             return tile.gameObject.AddComponent<DragSource>();
         }
 
@@ -216,7 +219,7 @@ namespace KeKhauXac.Game
 
         void DrawCodexDetail(CodexEntry entry, Action refresh)
         {
-            var card = Ui.Panel("Detail", root, 1380, 110, 520, 900, Ui.Paper).ZombieCard().transform;
+            var card = Ui.Panel("Detail", root, 1380, 110, 520, 900, Ui.Paper).Page().transform;
             var picture = Ui.Panel("Frame", card, 110, 40, 300, 280, entry.Open ? entry.Color : Ui.EmptySlot).Scrap().transform;
             if (entry.Picture != null) DrawCodexPicture(picture, entry, 20, 15, 260, 250);
             else Ui.Label(picture, entry.Open ? entry.Name : "?", 10, 0, 280, 280, entry.Open ? 44 : 120, InkOn(entry), style: FontStyle.Bold);

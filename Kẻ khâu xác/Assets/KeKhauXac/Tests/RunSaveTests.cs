@@ -56,7 +56,7 @@ namespace KeKhauXac.Tests
         public void ReloadingAfterEveryStep_ChangesNothing()
         {
             int steps = 0, late = 0, events = 0;
-            for (int seed = 1; seed <= 40; seed++)
+            for (int seed = 1; seed <= 80; seed++)
             {
                 var setup = new RunSetup
                 {
@@ -110,6 +110,35 @@ namespace KeKhauXac.Tests
             save = new Run(1).Save();
             save.Version++;
             Assert.IsNull(Run.Load(save));
+        }
+
+        [Test]
+        public void OldSaveWithTheRemovedGene_KeepsEverythingElse()
+        {
+            const string gone = "gene_four_legs";
+            Assert.IsNull(PartCatalog.Find(gone));
+            var run = new Run(1);
+            run.Go(0);
+            var save = run.Save();
+            save.Shop[0] = gone;
+            save.Locked.Add(gone);
+            save.Stash.Add(new PieceSave { Part = gone, Count = 1 });
+            save.LootGenes.Add(gone);
+            save.GenePicks = 1;
+            save.Squad[0].Pieces.Add(new PieceSave { Slot = "Gene1", Part = gone });
+            save.Squad[0].Pieces.Add(new PieceSave { Slot = "Leg", Part = "leg_dog", Durability = 2 });
+            save.Squad[0].Pieces.Add(new PieceSave { Slot = "Leg2", Part = "leg_pillar", Durability = 1 });
+
+            var back = Reload(JsonUtility.ToJson(save));
+            Assert.IsNotNull(back);
+            Assert.IsNull(back.Shop[0]);
+            Assert.AreEqual(0, back.GenePicksLeft);
+            Assert.IsNull(back.Squad[0][SewSlot.Gene1]);
+            Assert.AreEqual(PartCatalog.LegDog, back.Squad[0][SewSlot.Leg]);
+            Assert.AreEqual(1, back.CountOf(new Piece(PartCatalog.LegPillar, 1)), "chân thứ hai về kho");
+            Assert.AreEqual(run.Squad[0].Name, back.Squad[0].Name);
+            StringAssert.DoesNotContain(gone, Json(back));
+            Assert.IsTrue(back.Fight().Rounds > 0);
         }
 
         [Test]

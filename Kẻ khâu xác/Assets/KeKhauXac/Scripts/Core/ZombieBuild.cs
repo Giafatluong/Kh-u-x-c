@@ -5,7 +5,7 @@ using System.Linq;
 namespace KeKhauXac.Core
 {
     /// <summary>Các ô trên lá bài. Các ô có số 2, trừ Gene2, chỉ mở khi có gen tương ứng.</summary>
-    public enum SewSlot { Head, Torso, Arm, Leg, Gene1, Gene2, Head2, Arm2, Brain, Torso2, Leg2, Brain2 }
+    public enum SewSlot { Head, Torso, Arm, Leg, Gene1, Gene2, Head2, Arm2, Brain, Torso2, Brain2 }
 
     /// <summary>Một bộ phận cụ thể: loại gì và còn bao nhiêu độ bền.</summary>
     public readonly struct Piece : IEquatable<Piece>
@@ -68,15 +68,20 @@ namespace KeKhauXac.Core
         {
             int lost = Math.Min(DurabilityOf(slot), amount);
             durability[(int)slot] -= lost;
+            combos = null;
             return lost;
         }
 
         public void Repair(SewSlot slot, int amount)
         {
+            combos = null;
             if (this[slot] != null) durability[(int)slot] = Math.Min(this[slot].Durability, DurabilityOf(slot) + amount);
         }
 
-        public int CountOf(Family family) => AllSlots.Count(s => Works(s) && this[s].Family == family) + (HasGene(GeneEffect.Hybrid) ? 1 : 0);
+        /// <summary>Các combo đang có tác dụng trên con này.</summary>
+        public IReadOnlyList<ComboDef> Combos => combos ??= ComboCatalog.All.Where(c => c.IsOn(this)).ToList();
+        // Nhớ lại vì trận đấu hỏi liên tục. Chỗ nào đổi bộ phận hay độ bền thì xóa.
+        IReadOnlyList<ComboDef> combos;
 
         /// <summary>Gen Hai thân: chiếm cả ô trước và ô sau.</summary>
         public bool IsWide => HasGene(GeneEffect.TwoTorsos);
@@ -98,8 +103,7 @@ namespace KeKhauXac.Core
                 case SewSlot.Torso2: return PartKind.Torso;
                 case SewSlot.Arm:
                 case SewSlot.Arm2: return PartKind.Arm;
-                case SewSlot.Leg:
-                case SewSlot.Leg2: return PartKind.Leg;
+                case SewSlot.Leg: return PartKind.Leg;
                 case SewSlot.Brain:
                 case SewSlot.Brain2: return PartKind.Brain;
                 default: return PartKind.Gene;
@@ -113,13 +117,12 @@ namespace KeKhauXac.Core
                 case SewSlot.Head2: return HasGene(GeneEffect.TwoHeads);
                 case SewSlot.Arm2: return NaturalSecondArm || HasGene(GeneEffect.ExtraArm);
                 case SewSlot.Torso2: return HasGene(GeneEffect.TwoTorsos);
-                case SewSlot.Leg2: return HasGene(GeneEffect.FourLegs);
                 case SewSlot.Brain2: return HasGene(GeneEffect.TwoBrains);
                 default: return true;
             }
         }
 
-        static readonly SewSlot[] ExtraSlots = { SewSlot.Head2, SewSlot.Arm2, SewSlot.Torso2, SewSlot.Leg2, SewSlot.Brain2 };
+        static readonly SewSlot[] ExtraSlots = { SewSlot.Head2, SewSlot.Arm2, SewSlot.Torso2, SewSlot.Brain2 };
 
         public bool CanSew(SewSlot slot, PartDef part)
         {
@@ -167,6 +170,7 @@ namespace KeKhauXac.Core
 
         void Put(SewSlot slot, Piece piece)
         {
+            combos = null;
             parts[(int)slot] = piece.Part;
             durability[(int)slot] = piece.Durability;
         }
@@ -178,7 +182,11 @@ namespace KeKhauXac.Core
         }
 
         /// <summary>Gen Bất ổn: đổi Đầu trong trận mà giữ nguyên độ bền.</summary>
-        internal void ReplaceHead(PartDef head) => parts[(int)SewSlot.Head] = head;
+        internal void ReplaceHead(PartDef head)
+        {
+            combos = null;
+            parts[(int)SewSlot.Head] = head;
+        }
 
         /// <summary>Đặt lại đúng bộ phận và độ bền khi mở run đã lưu.</summary>
         internal void Restore(SewSlot slot, Piece piece) => Put(slot, piece);
@@ -186,13 +194,14 @@ namespace KeKhauXac.Core
         void Take(SewSlot slot, List<Piece> removed)
         {
             if (this[slot] != null) removed.Add(new Piece(this[slot], DurabilityOf(slot)));
+            combos = null;
             parts[(int)slot] = null;
             durability[(int)slot] = 0;
         }
 
         public ZombieBuild Clone()
         {
-            var copy = new ZombieBuild { NaturalSecondArm = NaturalSecondArm, isBait = isBait };
+            var copy = new ZombieBuild { NaturalSecondArm = NaturalSecondArm, isBait = isBait, combos = combos };
             Array.Copy(parts, copy.parts, parts.Length);
             Array.Copy(durability, copy.durability, durability.Length);
             return copy;
@@ -209,7 +218,7 @@ namespace KeKhauXac.Core
         public IEnumerable<PartDef> WorkingHeads => new[] { SewSlot.Head, SewSlot.Head2 }.Where(Works).Select(s => this[s]);
         public bool HeadLost => !WorkingHeads.Any();
         public IEnumerable<PartDef> Torsos => Present(SewSlot.Torso, SewSlot.Torso2);
-        public IEnumerable<PartDef> WorkingLegs => new[] { SewSlot.Leg, SewSlot.Leg2 }.Where(Works).Select(s => this[s]);
+        public IEnumerable<PartDef> WorkingLegs => new[] { SewSlot.Leg }.Where(Works).Select(s => this[s]);
         public BrainEffect[] Brains => new[] { SewSlot.Brain, SewSlot.Brain2 }.Where(Works).Select(s => this[s].Brain).Distinct().ToArray();
 
         public IEnumerable<Trigger> Triggers => HeadLost ? new[] { Trigger.OnTurn } : WorkingHeads.Select(h => h.Trigger).Distinct();
@@ -220,6 +229,8 @@ namespace KeKhauXac.Core
             var strikes = new[] { SewSlot.Arm, SewSlot.Arm2 }.Where(Works).Select(s => abilities.Boost(this[s].Strike, this))
                 .Select(s => s.IsAttack ? s.With(s.Amount + Torsos.Sum(t => t.ArmBonus), s.Hits) : s).ToList();
             if (strikes.Count == 0) strikes.Add(new Strike(StrikeTarget.FrontOne, 1));
+            int damage = ComboCatalog.AmountOn(this, ComboEffect.Damage), bleed = ComboCatalog.AmountOn(this, ComboEffect.Bleed);
+            if (damage + bleed > 0) strikes = strikes.Select(s => s.IsAttack ? s.With(s.Amount + damage, s.Hits, bleed) : s).ToList();
 
             int change = (HasGene(GeneEffect.Unstable) ? 2 : 0) - (HasGene(GeneEffect.Split) ? 1 : 0) - (HasGene(GeneEffect.TwoBrains) ? 1 : 0);
             return change == 0 ? strikes : strikes.Select(s => s.IsAttack ? s.With(Math.Max(1, s.Amount + change), s.Hits) : s).ToList();
@@ -238,16 +249,13 @@ namespace KeKhauXac.Core
             }
         }
 
-        /// <summary>Tật của Khổng lồ thắng Chân chó: đã khổng lồ thì luôn đi cuối. Bốn chân có cả chân nhanh lẫn chân chậm thì đi như thường.</summary>
+        /// <summary>Tật của Khổng lồ thắng Chân chó: đã khổng lồ thì luôn đi cuối.</summary>
         public TurnOrder Order
         {
             get
             {
-                var orders = WorkingLegs.Select(l => l.Order).ToList();
-                bool allLost = orders.Count == 0 && (this[SewSlot.Leg] != null || this[SewSlot.Leg2] != null);
-                if (HasGene(GeneEffect.Giant) || allLost) return TurnOrder.Last;
-                bool first = orders.Contains(TurnOrder.First), last = orders.Contains(TurnOrder.Last);
-                return first == last ? TurnOrder.Normal : first ? TurnOrder.First : TurnOrder.Last;
+                if (HasGene(GeneEffect.Giant) || IsBroken(SewSlot.Leg)) return TurnOrder.Last;
+                return this[SewSlot.Leg]?.Order ?? TurnOrder.Normal;
             }
         }
 
@@ -277,6 +285,7 @@ namespace KeKhauXac.Core
             var brains = HeadLost ? new BrainEffect[0] : Brains;
             var what = string.Join(", rồi ", StrikesWith(abilities).Select(s => s.Describe(brains)));
             var text = $"{TextUtil.Capitalize(when)}, {what}.";
+            foreach (var combo in Combos) text += $" Combo {combo.Name}: {TextUtil.Uncapitalize(combo.Description)}.";
             var broken = AllSlots.Where(IsBroken).Select(s => this[s].Name).ToList();
             if (broken.Count > 0) text = $"Hỏng {string.Join(", ", broken)}. {text}";
             if (HeadLost) text += " Đánh ngẫu nhiên vì mất Đầu.";
@@ -294,7 +303,6 @@ namespace KeKhauXac.Core
             if (HasGene(GeneEffect.Parasite)) text += " Hút máu khi đánh, mất 1 máu cuối vòng.";
             if (HasGene(GeneEffect.Hybrid)) text += " Không hồi máu được.";
             if (HasGene(GeneEffect.Unstable)) text += " Vào trận thì đổi Đầu ngẫu nhiên.";
-            if (HasGene(GeneEffect.FourLegs)) text += " Đòn cả hàng đau thêm 1.";
             if (Order == TurnOrder.First) text += " Hành động trước.";
             if (Order == TurnOrder.Last) text += " Hành động cuối vòng.";
             if (HasGene(GeneEffect.TwoHeads)) text += " Đòn đầu mỗi vòng đánh ngẫu nhiên.";
@@ -311,7 +319,6 @@ namespace KeKhauXac.Core
                 case SewSlot.Leg: return "Chân";
                 case SewSlot.Brain: return "Não";
                 case SewSlot.Torso2: return "Thân thứ hai";
-                case SewSlot.Leg2: return "Chân thứ hai";
                 case SewSlot.Brain2: return "Não thứ hai";
                 case SewSlot.Head2: return "Đầu thứ hai";
                 case SewSlot.Arm2: return "Tay thứ hai";

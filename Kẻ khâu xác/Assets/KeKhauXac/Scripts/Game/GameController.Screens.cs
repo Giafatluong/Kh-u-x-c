@@ -25,11 +25,12 @@ namespace KeKhauXac.Game
             float x = (ScreenWidth - bodies.Count * width - (bodies.Count - 1) * gap) / 2;
             foreach (var body in bodies)
             {
-                var card = Ui.Panel("Body " + body.Name, root, x, 240, width, height, Ui.Paper).ZombieCard();
+                var card = Ui.Panel("Body " + body.Name, root, x, 240, width, height, Ui.Paper).Page();
                 Ui.Label(card.transform, body.Name, 10, 24, width - 20, 60, 40, Ui.Ink, style: FontStyle.Bold);
                 Ui.Label(card.transform, body.StartPart == null ? "Không mang gì theo" : $"Mang sẵn 1 {body.StartPart.Name}", 20, 100, width - 40, 40, 24, Ui.Thread);
                 Ui.Label(card.transform, body.Rule, 30, 150, width - 60, 100, 22, Ui.Ink);
                 Ui.Label(card.transform, "Bấm để bắt đầu", 20, 270, width - 40, 36, 18, Ui.Ink);
+                Feel.Sheet(card);
                 card.gameObject.AddComponent<DragSource>().Clicked = () => StartRun(body);
                 x += width + gap;
             }
@@ -87,22 +88,30 @@ namespace KeKhauXac.Game
 
             var boss = run.StageBoss;
             Ui.Label(root, $"Trùm cuối chặng này: {boss.Name}", 0, 860, ScreenWidth, 44, 30, Ui.Warning, style: FontStyle.Bold);
-            Ui.Label(root, $"{boss.Story}.\n{boss.Hp} máu. {boss.CardText}. {boss.Note}.", 0, 908, ScreenWidth, 70, 21, Ui.Light);
+            Ui.Label(root, $"{boss.Story}.\n{boss.Hp} máu. {boss.CardText(RunRules.BonusDamageAt(run.FightNumber))}. {boss.Note}.", 0, 908, ScreenWidth, 70, 21, Ui.Light);
         }
 
-        static void DrawPathEnemy(Transform card, Encounter path, int slot)
+        void DrawPathEnemy(Transform card, Encounter path, int slot)
         {
             var enemy = path.Slots[slot];
             float x = slot < Battle.RowSize ? 15 : 285, y = 124 + slot % Battle.RowSize * 118;
-            var tile = Ui.Panel("Enemy", card, x, y, 260, 108, enemy == null ? Ui.EmptySlot : CardView.PaperOf(enemy));
+            var tile = Ui.Panel("Enemy", card, x, y, 260, 108, enemy == null ? Ui.EmptySlot : Ui.EnemyPaper);
             tile.raycastTarget = false;
             if (enemy == null) return;
-            tile.EnemyCard();
-            var portrait = Art.Of(enemy);
-            float textX = portrait == null ? 10 : 88;
-            if (portrait != null) Art.Picture(tile.transform, portrait, 8, 30, 76, 74);
-            Ui.Label(tile.transform, $"{enemy.Name}, {path.MaxHpOf(enemy)} máu", 6, 4, 248, 28, 19, Ui.Ink, style: FontStyle.Bold);
-            Ui.Label(tile.transform, enemy.CardText, textX, 34, 250 - textX, 68, 16, Ui.Ink).Shrink(12);
+            tile.Page(enemy);
+            float textX = 14;
+            var figure = Figure.Of(enemy, FaceOf(path, slot));
+            if (!figure.IsEmpty)
+            {
+                // Chỉ thấy đầu và vai, để vẫn giữ được cỡ hình.
+                textX = 92;
+                var window = Ui.Rect("Portrait", tile.transform, 8, 6, 84, 94);
+                window.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
+                if (figure.IsWhole) figure.Draw(window, 42, 88, 1);
+                else figure.DrawFromTop(window, 42, 2);
+            }
+            Ui.Label(tile.transform, $"{enemy.Name}, {path.MaxHpOf(enemy)} máu", textX, 8, 244 - textX, 28, 17, Ui.Ink, style: FontStyle.Bold).Shrink(11);
+            Ui.Label(tile.transform, enemy.CardText(path.BonusDamage), textX, 36, 250 - textX, 62, 16, Ui.Ink).Shrink(12);
         }
 
         // ---------- Hai kết thúc ----------
@@ -126,6 +135,7 @@ namespace KeKhauXac.Game
                 var card = CardView.Create(root, x, 400, build, run.Abilities, System.Array.IndexOf(squad, build));
                 x += ColumnWidth;
                 bool opened = false;
+                Feel.Card(card);
                 card.gameObject.AddComponent<DragSource>().Clicked = () =>
                 {
                     if (opened) return;
@@ -177,7 +187,7 @@ namespace KeKhauXac.Game
             float x = (ScreenWidth - survivors.Count * ColumnWidth) / 2;
             foreach (var build in survivors)
             {
-                CardView.Create(root, x, 380, build, run.Abilities, System.Array.IndexOf(squad, build));
+                CardView.Create(root, x, 380, build, run.Abilities, System.Array.IndexOf(squad, build), 0.8f);
                 x += ColumnWidth;
             }
 

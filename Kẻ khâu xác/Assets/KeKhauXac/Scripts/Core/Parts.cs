@@ -8,18 +8,16 @@ namespace KeKhauXac.Core
     /// <summary>Khi nào một con ra đòn.</summary>
     public enum Trigger { OnTurn, OnBattleStart, OnAllyDeath, OnHit, OnDeath, OnEnemyDeath, OnAllyHealed }
 
-    public enum StrikeTarget { FrontOne, FrontRow, BackOne, WeakestAlly, Healthiest, MostGenes, EmptySlot }
+    public enum StrikeTarget { FrontOne, FrontRow, BackOne, WeakestAlly, Healthiest, MostGenes, EmptySlot, BackRow, Weakest }
 
     /// <summary>Thứ tự hành động trong một vòng.</summary>
     public enum TurnOrder { First, Normal, Last }
 
-    public enum GeneEffect { None, TwoHeads, ExtraArm, Giant, Split, Parasite, Hybrid, Unstable, TwoBrains, TwoTorsos, FourLegs }
+    public enum GeneEffect { None, TwoHeads, ExtraArm, Giant, Split, Parasite, Hybrid, Unstable, TwoBrains, TwoTorsos }
 
     /// <summary>Não chọn mục tiêu thay cho Tay.</summary>
     public enum BrainEffect { None, Hound, Butcher, Hunter, Soldier, Avenger }
 
-    /// <summary>Hệ của Đầu, Thân, Tay. Đủ 3 bộ phận cùng hệ trên sân thì được thưởng, xem Families.</summary>
-    public enum Family { None, Rot, Army, Medic, Beast }
 
     /// <summary>Một kiểu ra đòn, dùng chung cho Tay của zombie và đòn của địch.</summary>
     public sealed class Strike
@@ -89,6 +87,8 @@ namespace KeKhauXac.Core
                 case StrikeTarget.MostGenes: return $"gây {Amount} sát thương lên con nhiều gen nhất";
                 case StrikeTarget.FrontRow: return $"gây {Amount} sát thương lên cả hàng trước";
                 case StrikeTarget.BackOne: return $"gây {Amount} sát thương lên một địch hàng sau";
+                case StrikeTarget.BackRow: return $"gây {Amount} sát thương lên cả hàng sau";
+                case StrikeTarget.Weakest: return $"gây {Amount} sát thương lên con ít máu nhất";
                 case StrikeTarget.Healthiest: return $"gây {Amount} sát thương lên con nhiều máu nhất";
                 case StrikeTarget.WeakestAlly: return $"hồi {Amount} máu cho đồng đội ít máu nhất";
                 default:
@@ -142,7 +142,6 @@ namespace KeKhauXac.Core
 
         /// <summary>Độ bền lúc còn mới. 0 là không mòn, như Thân và Gen.</summary>
         public int Durability;
-        public Family Family;
         /// <summary>Chỉ rơi ra từ địch, cửa hàng không bán.</summary>
         public bool NotSold;
 
@@ -163,47 +162,47 @@ namespace KeKhauXac.Core
     {
         // Đầu
         public static readonly PartDef HeadNormal = Head("head_normal", "Đầu thường", "Zombie", Trigger.OnTurn, "Ra đòn khi đến lượt", durability: 3);
-        public static readonly PartDef HeadDog = Head("head_dog", "Đầu chó", "Chó", Trigger.OnBattleStart, "Ra đòn khi vào trận", Family.Beast);
-        public static readonly PartDef HeadNurse = Head("head_nurse", "Đầu y tá", "Y tá", Trigger.OnAllyDeath, "Ra đòn khi một đồng đội chết", Family.Medic);
-        public static readonly PartDef HeadSoldier = Head("head_soldier", "Đầu lính", "Lính", Trigger.OnTurn, "Ra đòn khi đến lượt, lượt đầu ra đòn 2 lần", Family.Army, true);
-        public static readonly PartDef HeadCrushed = Head("head_crushed", "Đầu nát", "Xác nát", Trigger.OnHit, "Ra đòn khi bị đánh trúng", Family.Rot);
-        public static readonly PartDef HeadHooded = Head("head_hooded", "Đầu trùm đầu", "Trùm đầu", Trigger.OnDeath, "Ra đòn khi chính nó chết", Family.Rot);
-        public static readonly PartDef HeadWolf = Head("head_wolf", "Đầu sói", "Sói", Trigger.OnEnemyDeath, "Ra đòn khi một kẻ địch chết", Family.Beast);
-        public static readonly PartDef HeadDoctor = Head("head_doctor", "Đầu bác sĩ", "Bác sĩ", Trigger.OnAllyHealed, "Ra đòn khi một đồng đội được hồi máu", Family.Medic);
+        public static readonly PartDef HeadDog = Head("head_dog", "Đầu chó", "Chó", Trigger.OnBattleStart, "Ra đòn khi vào trận");
+        public static readonly PartDef HeadNurse = Head("head_nurse", "Đầu y tá", "Y tá", Trigger.OnAllyDeath, "Ra đòn khi một đồng đội chết");
+        public static readonly PartDef HeadSoldier = Head("head_soldier", "Đầu lính", "Lính", Trigger.OnTurn, "Ra đòn khi đến lượt, lượt đầu ra đòn 2 lần", true);
+        public static readonly PartDef HeadCrushed = Head("head_crushed", "Đầu nát", "Xác nát", Trigger.OnHit, "Ra đòn khi bị đánh trúng");
+        public static readonly PartDef HeadHooded = Head("head_hooded", "Đầu trùm đầu", "Trùm đầu", Trigger.OnDeath, "Ra đòn khi chính nó chết");
+        public static readonly PartDef HeadWolf = Head("head_wolf", "Đầu sói", "Sói", Trigger.OnEnemyDeath, "Ra đòn khi một kẻ địch chết");
+        public static readonly PartDef HeadDoctor = Head("head_doctor", "Đầu bác sĩ", "Bác sĩ", Trigger.OnAllyHealed, "Ra đòn khi một đồng đội được hồi máu");
 
         // Thân
         public static readonly PartDef TorsoThin = Torso("torso_thin", "Thân gầy", 2, "2 máu");
         public static readonly PartDef TorsoNormal = Torso("torso_normal", "Thân thường", 4, "4 máu");
-        public static readonly PartDef TorsoFat = Torso("torso_fat", "Thân béo", 8, "8 máu", Family.Rot);
-        public static readonly PartDef TorsoPolice = Torso("torso_police", "Thân cảnh sát", 4, "4 máu, giảm 1 sát thương mỗi đòn", Family.Army, armor: 1);
-        public static readonly PartDef TorsoMedic = Torso("torso_medic", "Thân y tế", 5, "5 máu, hồi 1 máu cuối mỗi vòng", Family.Medic, regen: 1);
+        public static readonly PartDef TorsoFat = Torso("torso_fat", "Thân béo", 8, "8 máu");
+        public static readonly PartDef TorsoPolice = Torso("torso_police", "Thân cảnh sát", 4, "4 máu, giảm 1 sát thương mỗi đòn", armor: 1);
+        public static readonly PartDef TorsoMedic = Torso("torso_medic", "Thân y tế", 5, "5 máu, hồi 1 máu cuối mỗi vòng", regen: 1);
         public static readonly PartDef TorsoBeast = new PartDef
         {
-            Id = "torso_beast", Name = "Thân thú", Kind = PartKind.Torso, Family = Family.Beast, Hp = 3, ArmBonus = 1,
+            Id = "torso_beast", Name = "Thân thú", Kind = PartKind.Torso, Hp = 3, ArmBonus = 1,
             Description = "3 máu, Tay gây thêm 1 sát thương"
         };
         public static readonly PartDef TorsoSoldier = new PartDef
         {
-            Id = "torso_soldier", Name = "Thân lính", Kind = PartKind.Torso, Family = Family.Army, Hp = 6, Guards = true,
+            Id = "torso_soldier", Name = "Thân lính", Kind = PartKind.Torso, Hp = 6, Guards = true,
             Description = "6 máu, đứng hàng trước thì đỡ đòn thay con phía sau"
         };
         public static readonly PartDef TorsoRotting = new PartDef
         {
-            Id = "torso_rotting", Name = "Thân phân hủy", Kind = PartKind.Torso, Family = Family.Rot, Hp = 5, DeathSting = 2,
+            Id = "torso_rotting", Name = "Thân phân hủy", Kind = PartKind.Torso, Hp = 5, DeathSting = 2,
             Description = "5 máu, kẻ giết nó mất 2 máu"
         };
 
         // Tay
         public static readonly PartDef ArmClaw = Arm("arm_claw", "Tay cào", "cào", new Strike(StrikeTarget.FrontOne, 2, isClaw: true), durability: 3);
-        public static readonly PartDef ArmBomb = Arm("arm_bomb", "Tay bom", "bom", new Strike(StrikeTarget.FrontRow, 2), Family.Army);
-        public static readonly PartDef ArmGun = Arm("arm_gun", "Tay súng", "súng", new Strike(StrikeTarget.BackOne, 3), Family.Army);
-        public static readonly PartDef ArmSyringe = Arm("arm_syringe", "Tay kim tiêm", "kim tiêm", new Strike(StrikeTarget.WeakestAlly, 3), Family.Medic);
-        public static readonly PartDef ArmTalon = Arm("arm_talon", "Tay vuốt", "vuốt", new Strike(StrikeTarget.FrontOne, 1, 2, isClaw: true), Family.Beast);
+        public static readonly PartDef ArmBomb = Arm("arm_bomb", "Tay bom", "bom", new Strike(StrikeTarget.FrontRow, 2));
+        public static readonly PartDef ArmGun = Arm("arm_gun", "Tay súng", "súng", new Strike(StrikeTarget.BackOne, 3));
+        public static readonly PartDef ArmSyringe = Arm("arm_syringe", "Tay kim tiêm", "kim tiêm", new Strike(StrikeTarget.WeakestAlly, 3));
+        public static readonly PartDef ArmTalon = Arm("arm_talon", "Tay vuốt", "vuốt", new Strike(StrikeTarget.FrontOne, 1, 2, isClaw: true));
         /// <summary>Chỉ rơi ra từ Lính cưa.</summary>
         public static readonly PartDef ArmSaw = Arm("arm_saw", "Tay cưa", "cưa", new Strike(StrikeTarget.FrontOne, 2, weaken: 1), notSold: true);
-        public static readonly PartDef ArmRot = Arm("arm_rot", "Tay thối", "thối", new Strike(StrikeTarget.FrontOne, 1, bleed: 1), Family.Rot);
-        public static readonly PartDef ArmHook = Arm("arm_hook", "Tay móc", "móc", new Strike(StrikeTarget.BackOne, 1, pulls: true), Family.Beast);
-        public static readonly PartDef ArmDigger = Arm("arm_digger", "Tay đào mộ", "đào mộ", new Strike(StrikeTarget.EmptySlot, 1), Family.Rot);
+        public static readonly PartDef ArmRot = Arm("arm_rot", "Tay thối", "thối", new Strike(StrikeTarget.FrontOne, 1, bleed: 1));
+        public static readonly PartDef ArmHook = Arm("arm_hook", "Tay móc", "móc", new Strike(StrikeTarget.BackOne, 1, pulls: true));
+        public static readonly PartDef ArmDigger = Arm("arm_digger", "Tay đào mộ", "đào mộ", new Strike(StrikeTarget.EmptySlot, 1));
 
         // Chân
         public static readonly PartDef LegDog = new PartDef
@@ -244,15 +243,13 @@ namespace KeKhauXac.Core
         public static readonly PartDef GeneParasite = Gene("gene_parasite", "Ký sinh", GeneEffect.Parasite,
             "Hồi máu bằng sát thương vừa gây. Tật: mất 1 máu cuối mỗi vòng");
         public static readonly PartDef GeneHybrid = Gene("gene_hybrid", "Lai tạp", GeneEffect.Hybrid,
-            "Tính là có 1 bộ phận của mỗi hệ. Tật: không thể hồi máu");
+            "Combo của nó chỉ cần 2 trong 3 bộ phận. Tật: không thể hồi máu");
         public static readonly PartDef GeneUnstable = Gene("gene_unstable", "Bất ổn", GeneEffect.Unstable,
             "Mỗi đòn mạnh thêm 2. Tật: vào trận thì Đầu biến thành một loại ngẫu nhiên");
         public static readonly PartDef GeneTwoBrains = Gene("gene_two_brains", "Hai não", GeneEffect.TwoBrains,
             "Thêm một ô Não, đánh mục tiêu của cả hai. Tật: mỗi đòn yếu đi 1");
         public static readonly PartDef GeneTwoTorsos = Gene("gene_two_torsos", "Hai thân", GeneEffect.TwoTorsos,
             "Thêm một ô Thân, cộng cả hai. Tật: chiếm cả ô trước và ô sau");
-        public static readonly PartDef GeneFourLegs = Gene("gene_four_legs", "Bốn chân", GeneEffect.FourLegs,
-            "Thêm một ô Chân. Tật: đòn trúng cả hàng làm nó mất thêm 1 máu");
 
         // Não
         public static readonly PartDef BrainHound = Brain("brain_hound", "Não chó săn", BrainEffect.Hound, "Đánh địch ít máu nhất");
@@ -275,8 +272,12 @@ namespace KeKhauXac.Core
             TorsoBeast, TorsoSoldier, TorsoRotting,
             ArmRot, ArmHook, ArmDigger,
             LegCentipede, LegSpring,
-            GeneSplit, GeneParasite, GeneHybrid, GeneUnstable, GeneTwoBrains, GeneTwoTorsos, GeneFourLegs
+            GeneSplit, GeneParasite, GeneHybrid, GeneUnstable, GeneTwoBrains, GeneTwoTorsos
         };
+
+        /// <summary>Bộ phận đã bỏ khỏi game. File lưu cũ còn nhắc tới thì bỏ qua món đó, không bỏ cả run.</summary>
+        static readonly HashSet<string> removed = new HashSet<string> { "gene_four_legs" };
+        public static bool IsRemoved(string id) => id != null && removed.Contains(id);
 
         static readonly Dictionary<string, PartDef> byId = new Dictionary<string, PartDef>();
 
@@ -316,14 +317,14 @@ namespace KeKhauXac.Core
             return better;
         }
 
-        static PartDef Head(string id, string name, string shortName, Trigger trigger, string description, Family family = Family.None, bool doubleFirst = false, int durability = 2) =>
-            new PartDef { Family = family, Durability = durability, Id = id, Name = name, Short = shortName, Kind = PartKind.Head, Trigger = trigger, DoubleFirstTurn = doubleFirst, Description = description };
+        static PartDef Head(string id, string name, string shortName, Trigger trigger, string description, bool doubleFirst = false, int durability = 2) =>
+            new PartDef { Durability = durability, Id = id, Name = name, Short = shortName, Kind = PartKind.Head, Trigger = trigger, DoubleFirstTurn = doubleFirst, Description = description };
 
-        static PartDef Torso(string id, string name, int hp, string description, Family family = Family.None, int armor = 0, int regen = 0) =>
-            new PartDef { Family = family, Id = id, Name = name, Kind = PartKind.Torso, Hp = hp, Armor = armor, Regen = regen, Description = description };
+        static PartDef Torso(string id, string name, int hp, string description, int armor = 0, int regen = 0) =>
+            new PartDef { Id = id, Name = name, Kind = PartKind.Torso, Hp = hp, Armor = armor, Regen = regen, Description = description };
 
-        static PartDef Arm(string id, string name, string shortName, Strike strike, Family family = Family.None, int durability = 2, bool notSold = false) =>
-            new PartDef { Family = family, Durability = durability, NotSold = notSold, Id = id, Name = name, Short = shortName, Kind = PartKind.Arm, Strike = strike, Description = TextUtil.Capitalize(strike.Describe()) };
+        static PartDef Arm(string id, string name, string shortName, Strike strike, int durability = 2, bool notSold = false) =>
+            new PartDef { Durability = durability, NotSold = notSold, Id = id, Name = name, Short = shortName, Kind = PartKind.Arm, Strike = strike, Description = TextUtil.Capitalize(strike.Describe()) };
 
         static PartDef Gene(string id, string name, GeneEffect effect, string description) =>
             new PartDef { Id = id, Name = name, Kind = PartKind.Gene, Gene = effect, Description = description };
@@ -332,50 +333,10 @@ namespace KeKhauXac.Core
             new PartDef { Id = id, Name = name, Kind = PartKind.Brain, Brain = effect, Durability = 1, Description = description };
     }
 
-    /// <summary>Thưởng khi đủ 3 bộ phận cùng hệ trong cả bầy. Bộ phận đã hỏng thì không tính.</summary>
-    public static class Families
-    {
-        public const int Needed = 3;
-        public static readonly Family[] All = { Family.Rot, Family.Army, Family.Medic, Family.Beast };
-
-        public static int Count(IEnumerable<ZombieBuild> squad, Family family, AbilitySet abilities = null)
-        {
-            int extra = (abilities ?? AbilitySet.None).AmountOf(AbilityCatalog.TwoFaced);
-            return squad.Where(z => z != null && z.IsComplete).Sum(z => z.CountOf(family) + (z[SewSlot.Torso].Family == family ? extra : 0));
-        }
-
-        public static HashSet<Family> ActiveIn(IEnumerable<ZombieBuild> squad, AbilitySet abilities = null)
-        {
-            var zombies = squad.ToList();
-            return new HashSet<Family>(All.Where(f => Count(zombies, f, abilities) >= Needed));
-        }
-
-        public static string NameOf(Family family)
-        {
-            switch (family)
-            {
-                case Family.Rot: return "Thối rữa";
-                case Family.Army: return "Quân đội";
-                case Family.Medic: return "Y tế";
-                case Family.Beast: return "Thú hoang";
-                default: return "Không hệ";
-            }
-        }
-
-        public static string BonusOf(Family family)
-        {
-            switch (family)
-            {
-                case Family.Rot: return "Mọi địch mất 1 máu cuối mỗi vòng";
-                case Family.Army: return "Mỗi zombie chặn đòn đầu tiên trúng nó";
-                case Family.Medic: return "Mỗi lần hồi máu được thêm 1";
-                default: return "Hiệu ứng khi vào trận chạy 2 lần";
-            }
-        }
-    }
-
     public static class TextUtil
     {
+        public static string Uncapitalize(string s) => string.IsNullOrEmpty(s) ? s : char.ToLowerInvariant(s[0]) + s.Substring(1);
+
         public static string Capitalize(string s) =>
             string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 

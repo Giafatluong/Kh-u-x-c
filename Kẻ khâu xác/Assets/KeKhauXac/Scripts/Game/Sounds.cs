@@ -8,8 +8,8 @@ namespace KeKhauXac.Game
     enum Sound
     {
         Turn, BattleStart, AllyDeath, Hurt, OwnDeath, EnemyDeath, AllyHealed,
-        Hit, Block, Dodge, Heal, Drain, Death, Break, Summon, Revive, Ability, Evolve, Family, Move,
-        Click, Sew, Rip, Buy, Win, Lose
+        Hit, Block, Dodge, Heal, Drain, Death, Break, Summon, Revive, Ability, Evolve, Combo, Move,
+        Click, Sew, Rip, Buy, Win, Lose, Hover
     }
 
     /// <summary>
@@ -19,12 +19,15 @@ namespace KeKhauXac.Game
     static class Sounds
     {
         const int Rate = 22050;
-        const float Volume = 0.5f;
+        const float Volume = 0.5f, HoverVolume = 0.08f, HoverGap = 0.07f;
 
         static readonly Dictionary<Sound, AudioClip> clips = new Dictionary<Sound, AudioClip>();
         // Mỗi nguồn chỉ có một cao độ, nên cần vài nguồn để các tiếng chồng lên nhau.
         static readonly AudioSource[] sources = new AudioSource[8];
         static int next;
+        // Tiếng rê có nguồn riêng, để lướt chuột không làm lạc giọng tiếng khác đang phát.
+        static AudioSource hoverSource;
+        static float lastHover;
 
         public static bool Muted;
 
@@ -35,6 +38,8 @@ namespace KeKhauXac.Game
                 sources[i] = host.AddComponent<AudioSource>();
                 sources[i].playOnAwake = false;
             }
+            hoverSource = host.AddComponent<AudioSource>();
+            hoverSource.playOnAwake = false;
         }
 
         public static void Play(Sound sound, float pitch = 1)
@@ -44,6 +49,14 @@ namespace KeKhauXac.Game
             next = (next + 1) % sources.Length;
             source.pitch = pitch;
             source.PlayOneShot(ClipOf(sound), Volume);
+        }
+
+        /// <summary>Tiếng tách rất nhỏ khi rê vào thứ bấm được. Lướt nhanh qua nhiều ô thì chỉ kêu thưa.</summary>
+        public static void PlayHover()
+        {
+            if (Muted || hoverSource == null || Mathf.Abs(Time.unscaledTime - lastHover) < HoverGap) return;
+            lastHover = Time.unscaledTime;
+            hoverSource.PlayOneShot(ClipOf(Sound.Hover), HoverVolume);
         }
 
         public static Sound Of(Trigger trigger)
@@ -91,6 +104,7 @@ namespace KeKhauXac.Game
         {
             switch (sound)
             {
+                case Sound.Hover: return 0.03f;
                 case Sound.Click: return 0.05f;
                 case Sound.Turn:
                 case Sound.Dodge:
@@ -145,10 +159,11 @@ namespace KeKhauXac.Game
                 case Sound.Revive: return Slide(110, 440, 0.7f, t, 3) + Slide(165, 660, 0.7f, t, 4) * 0.5f;
                 case Sound.Ability: return Notes(t, 0.06f, 11, 440, 554, 659);
                 case Sound.Evolve: return Notes(t, 0.11f, 5, 220, 330, 440, 554, 659);
-                case Sound.Family: return Notes(t, 0, 7, 262, 330, 392);
+                case Sound.Combo: return Notes(t, 0, 7, 262, 330, 392);
                 case Sound.Move: return Slide(240, 420, 0.18f, t, 10);
 
                 // Bàn khâu
+                case Sound.Hover: return Tone(1100, t, 180);
                 case Sound.Click: return Tone(620, t, 70);
                 case Sound.Sew: return noise * 0.7f * (Mathf.Exp(-50 * t) + (t > 0.12f ? Mathf.Exp(-50 * (t - 0.12f)) : 0)) + Notes(t, 0.12f, 30, 300, 360);
                 case Sound.Rip: return noise * Mathf.Exp(-7 * t) * (0.5f + 0.5f * Mathf.Sin(2 * Mathf.PI * 45 * t));

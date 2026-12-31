@@ -168,10 +168,12 @@ namespace KeKhauXac.Tests
         }
 
         [Test]
-        public void Hybrid_CountsForEveryFamily_AndCannotBeHealed()
+        public void Hybrid_NeedsOnlyTwoComboParts_AndCannotBeHealed()
         {
-            var hybrid = Build(PartCatalog.HeadNormal, PartCatalog.TorsoMedic, PartCatalog.ArmClaw, PartCatalog.GeneHybrid);
-            foreach (var family in Families.All) Assert.AreEqual(family == Family.Medic ? 2 : 1, hybrid.CountOf(family), family.ToString());
+            var plain = Build(PartCatalog.HeadNormal, PartCatalog.TorsoMedic, PartCatalog.ArmSyringe);
+            var hybrid = Build(PartCatalog.HeadNormal, PartCatalog.TorsoMedic, PartCatalog.ArmSyringe, PartCatalog.GeneHybrid);
+            Assert.IsEmpty(plain.Combos);
+            CollectionAssert.AreEqual(new[] { ComboCatalog.LastShift }, hybrid.Combos);
             Assert.IsEmpty(Of(Fight(new[] { hybrid }, Foe(20)), BattleEventType.Heal));
         }
 
@@ -202,15 +204,6 @@ namespace KeKhauXac.Tests
             Assert.AreEqual(PartCatalog.TorsoFat.Hp + PartCatalog.TorsoPolice.Hp, build.MaxHp);
             var report = Fight(new[] { build }, Foe(20, 3, StrikeTarget.BackOne));
             Assert.AreEqual(2, Hits(report, Side.Enemy)[0].Amount);
-        }
-
-        [Test]
-        public void FourLegs_UseBothLegs_AndSufferFromRowStrikes()
-        {
-            var build = Fat(PartCatalog.HeadNormal, PartCatalog.ArmClaw, PartCatalog.GeneFourLegs, PartCatalog.LegDog, PartCatalog.LegPillar);
-            Assert.AreEqual(TurnOrder.Normal, build.Order);
-            Assert.AreEqual(PartCatalog.TorsoFat.Hp + PartCatalog.LegPillar.Hp, build.MaxHp);
-            Assert.AreEqual(2, Hits(Fight(new[] { build }, Foe(20, 1, StrikeTarget.FrontRow)), Side.Enemy)[0].Amount);
         }
 
         [Test]
@@ -267,12 +260,13 @@ namespace KeKhauXac.Tests
         // ---------- Khả năng mới ----------
 
         [Test]
-        public void TwoFaced_CountsTheTorsoFamilyAgain()
+        public void TwoFaced_GivesHpOnlyToZombiesWithACombo()
         {
-            var medic = Build(PartCatalog.HeadNormal, PartCatalog.TorsoMedic, PartCatalog.ArmClaw);
-            Assert.AreEqual(1, Families.Count(new[] { medic }, Family.Medic));
-            Assert.AreEqual(2, Families.Count(new[] { medic }, Family.Medic, new AbilitySet(AbilityCatalog.TwoFaced)));
-            Assert.AreEqual(3, Families.Count(new[] { medic }, Family.Medic, new AbilitySet(AbilityCatalog.TwoFaced, AbilityCatalog.TwoFaced)));
+            var combo = Build(PartCatalog.HeadNormal, PartCatalog.TorsoNormal, PartCatalog.ArmGun);
+            var plain = Build(PartCatalog.HeadNormal, PartCatalog.TorsoNormal, PartCatalog.ArmClaw);
+            Assert.AreEqual(7, new AbilitySet(AbilityCatalog.TwoFaced).MaxHpOf(combo, 1));
+            Assert.AreEqual(10, new AbilitySet(AbilityCatalog.TwoFaced, AbilityCatalog.TwoFaced).MaxHpOf(combo, 1));
+            Assert.AreEqual(4, new AbilitySet(AbilityCatalog.TwoFaced).MaxHpOf(plain, 1));
         }
 
         [Test]

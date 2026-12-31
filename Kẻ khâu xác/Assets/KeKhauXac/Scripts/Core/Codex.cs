@@ -31,7 +31,8 @@ namespace KeKhauXac.Core
         public static readonly EnemyDef[] Droppers =
         {
             EnemyCatalog.Civilian, EnemyCatalog.Police, EnemyCatalog.Hunter, EnemyCatalog.Nurse,
-            EnemyCatalog.Flamer, EnemyCatalog.Soldier, EnemyCatalog.Sawyer
+            EnemyCatalog.Flamer, EnemyCatalog.Soldier, EnemyCatalog.Shield, EnemyCatalog.Butcher,
+            EnemyCatalog.Sniper, EnemyCatalog.Cleaner, EnemyCatalog.Officer, EnemyCatalog.Sawyer
         };
 
         public static List<PartDef> PartsOf(PartKind kind) => PartCatalog.All.Where(p => p.Kind == kind).ToList();

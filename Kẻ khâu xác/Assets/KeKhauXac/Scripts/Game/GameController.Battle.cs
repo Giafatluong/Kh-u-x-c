@@ -40,6 +40,8 @@ namespace KeKhauXac.Game
             clock.Paused = false;
 
             Ui.Clear(root);
+            SetBigSlots(lastEncounter.Slots);
+            SetField(false);
             Ui.Label(root, "Trận đấu", 20, 2, 400, 44, 32, Ui.Light, TextAnchor.MiddleLeft, FontStyle.Bold);
             DrawCorner(176);
             DrawEncounterTitle(lastEncounter);
@@ -59,6 +61,7 @@ namespace KeKhauXac.Game
             foreach (var card in cards.Values) Destroy(card.gameObject);
             cards.Clear();
             foreach (var fighter in lastReport.Fighters) shownSlots[fighter] = fighter.Slot;
+            RefreshBigSlots(lastReport.Fighters.Where(f => f.Alive));
             foreach (var fighter in lastReport.Fighters.Where(f => f.Alive))
             {
                 cards[fighter] = CreateCard(fighter, true);
@@ -68,16 +71,35 @@ namespace KeKhauXac.Game
         }
 
         CardView CreateCard(Fighter fighter, bool afterBattle = false) => fighter.Side == Side.Player
-            ? CardView.Create(root, PlayerX(shownSlots[fighter]), SlotY(shownSlots[fighter]), afterBattle ? fighter.WornBuild() : fighter.Build, run.Abilities, fighter.StartSlot)
-            : CardView.Create(root, EnemyX(shownSlots[fighter]), SlotY(shownSlots[fighter]), fighter.Enemy, fighter.MaxHp);
+            ? CardView.Create(root, PlayerX(shownSlots[fighter]), PlayerY(shownSlots[fighter]), afterBattle ? fighter.WornBuild() : fighter.Build, run.Abilities, fighter.StartSlot)
+            : CreateEnemyCard(fighter);
+
+        CardView CreateEnemyCard(Fighter fighter)
+        {
+            // Địch được gọi thêm vào ô của con đã chết thì mang khuôn mặt khác con đó.
+            int face = FaceOf(lastEncounter, fighter.StartSlot) + (fighter.Summoned ? 1 : 0);
+            var card = CardView.Create(root, SlotCenter(true, shownSlots[fighter]), fighter.Enemy, face, fighter.MaxHp, lastEncounter.BonusDamage);
+            card.gameObject.AddComponent<HoverTip>().Text = EnemyHint(fighter.Enemy, lastEncounter);
+            Feel.Card(card);
+            return card;
+        }
+
+        /// <summary>Trùm bị kéo sang ô khác thì ô rộng cũng dời theo.</summary>
+        void RefreshBigSlots(IEnumerable<Fighter> standing)
+        {
+            System.Array.Clear(bigSlots, 0, bigSlots.Length);
+            foreach (var fighter in standing)
+                if (fighter.Side == Side.Enemy && CardView.IsBig(fighter.Enemy)) bigSlots[shownSlots[fighter]] = true;
+        }
 
         IEnumerator Playback(BattleReport report)
         {
             var roundLabel = Ui.Label(center, "Vào trận", 0, 0, CenterWidth, 44, 30, Ui.Light, style: FontStyle.Bold);
             var log = Ui.Label(center, "", 40, 60, CenterWidth - 80, 440, 20, Ui.Light, TextAnchor.LowerCenter);
             DrawSpeedButtons();
-            float abilitiesWidth = run.Abilities.Owned.Count * 188 - 8;
-            DrawAbilities(center, (CenterWidth - abilitiesWidth) / 2, 640, true);
+            // Lá bài trùm rộng hơn nên đẩy hàng khả năng sang trái cho khỏi chạm.
+            float extra = ColumnWidthOf(true, 0) + ColumnWidthOf(true, Battle.RowSize) - CardView.Width * 2;
+            DrawAbilities(center, (CenterWidth - run.Abilities.Owned.Count * AbilityStep - extra) / 2, 640, true);
 
             var lines = new Queue<string>();
             void Log(string line)
@@ -179,10 +201,11 @@ namespace KeKhauXac.Game
                         yield return clock.Wait(0.35f);
                         break;
 
-                    case BattleEventType.FamilyBonus:
-                        Log($"Hệ {Families.NameOf(first.Family)}: {Families.BonusOf(first.Family).ToLowerInvariant()}");
-                        Sounds.Play(Sound.Family);
-                        yield return clock.Wait(0.35f);
+                    case BattleEventType.Combo:
+                        Log($"{NameOf(first.Target)} có combo {first.Combo.Name}: {TextUtil.Uncapitalize(first.Combo.Description)}");
+                        StartCoroutine(cards[first.Target].FloatText(clock, first.Combo.Name, Ui.Warning));
+                        Sounds.Play(Sound.Combo);
+                        yield return clock.Wait(0.4f);
                         i++;
                         break;
 
@@ -213,17 +236,26 @@ namespace KeKhauXac.Game
                         break;
 
                     case BattleEventType.Move:
-                        // Hai con đổi chỗ thì trượt cùng lúc.
+                        // Hai con đổi chỗ thì trượt cùng lúc. Ô của trùm rộng hơn, nên các con cùng cột cũng phải nhích theo.
                         for (; i < events.Count && events[i].Type == BattleEventType.Move && events[i].Group == first.Group; i++)
                         {
                             var moved = events[i].Target;
                             int slot = events[i].Amount;
                             Log($"{NameOf(moved)} chuyển sang {(slot < Battle.RowSize ? "hàng trước" : "hàng sau")}");
                             shownSlots[moved] = slot;
-                            StartCoroutine(cards[moved].MoveTo(clock, moved.Side == Side.Player ? PlayerX(slot) : EnemyX(slot), SlotY(slot)));
                         }
+                        RefreshBigSlots(cards.Where(c => !c.Value.IsTorn).Select(c => c.Key));
+                        foreach (var card in cards)
+                            if (!card.Value.IsTorn) StartCoroutine(card.Value.MoveTo(clock, SlotCenter(card.Key.Side == Side.Enemy, shownSlots[card.Key])));
                         Sounds.Play(Sound.Move);
                         yield return clock.Wait(0.35f);
+                        break;
+
+                    case BattleEventType.Burst:
+                        Log($"{NameOf(first.Actor)} nổ tung");
+                        Sounds.Play(Sound.Break);
+                        yield return clock.Wait(0.2f);
+                        i++;
                         break;
 
                     case BattleEventType.HeadChange:
@@ -273,9 +305,9 @@ namespace KeKhauXac.Game
             }
         }
 
-        /// <summary>Đòn do khả năng gây ra thì lá bài đã chết không lao tới.</summary>
+        /// <summary>Đòn do khả năng hay do xác nổ gây ra thì lá bài đã chết không lao tới.</summary>
         static bool IsFromAbility(List<BattleEvent> events, int index) =>
-            index > 0 && events[index - 1].Type == BattleEventType.Ability;
+            index > 0 && (events[index - 1].Type == BattleEventType.Ability || events[index - 1].Type == BattleEventType.Burst);
 
         IEnumerator FlashAbility(AbilityDef ability)
         {
@@ -304,7 +336,7 @@ namespace KeKhauXac.Game
                     StartCoroutine(card.FloatText(clock, "Né", Ui.Light));
                     break;
                 case BattleEventType.Block:
-                    log($"{NameOf(e.Target)} chặn được đòn đầu tiên (hệ Quân đội)");
+                    log($"{NameOf(e.Target)} chặn được đòn (combo {ComboCatalog.Breachers.Name})");
                     StartCoroutine(card.FloatText(clock, "Chặn", Ui.Light));
                     break;
                 case BattleEventType.Heal:

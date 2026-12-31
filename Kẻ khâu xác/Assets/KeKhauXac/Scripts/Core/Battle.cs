@@ -63,15 +63,19 @@ namespace KeKhauXac.Core
         internal bool HeartReady;
         internal bool Restitched;
         internal bool HeadLost;
-        /// <summary>Hệ Quân đội: còn chặn được đòn đầu tiên.</summary>
-        internal bool Shield;
+        /// <summary>Combo Đội phá cửa: còn chặn được mấy đòn.</summary>
+        internal int Blocks;
+        /// <summary>Combo làm Đầu có điều kiện ra đòn 2 lần mỗi khi kích hoạt.</summary>
+        internal bool Repeats;
+        internal bool DrinksBlood;
+        internal int HealBonus;
         internal BrainEffect[] Brains = new BrainEffect[0];
         /// <summary>Kẻ ra đòn cuối cùng trúng con này.</summary>
         internal Fighter LastHitBy;
         /// <summary>Máu mất thêm cuối mỗi vòng vì Tay thối và Bom dịch hạch.</summary>
         internal int Bleed;
         internal bool HasSplit;
-        internal bool Wide, Guards, Parasite, CannotHeal, WeakToRows, Splits, Unstable, ExtraFirstRound, JumpsAfterStrike;
+        internal bool Wide, Guards, Parasite, CannotHeal, Splits, Unstable, ExtraFirstRound, JumpsAfterStrike;
         internal int DeathSting;
         /// <summary>Địch vừa bị con này đánh, và thứ tự của đòn đó trong trận.</summary>
         internal Fighter LastVictim;
@@ -89,6 +93,7 @@ namespace KeKhauXac.Core
         internal bool InRow(bool front) => Wide || IsFront == front;
         internal bool Occupies(int slot) => Slot == slot || (Wide && Slot % Battle.RowSize == slot % Battle.RowSize);
         internal bool DoubleFirstTurn => body != null && body.WorkingHeads.Any(h => h.DoubleFirstTurn);
+        internal IReadOnlyList<ComboDef> Combos => body.Combos;
         internal int GeneCount => body == null ? 0 : new[] { SewSlot.Gene1, SewSlot.Gene2 }.Count(s => body[s] != null);
 
         public static Fighter From(ZombieBuild build, int slot, BattleOptions options)
@@ -125,9 +130,11 @@ namespace KeKhauXac.Core
             Wide = body.IsWide;
             Parasite = body.HasGene(GeneEffect.Parasite);
             CannotHeal = body.HasGene(GeneEffect.Hybrid);
-            WeakToRows = body.HasGene(GeneEffect.FourLegs);
             Splits = body.HasGene(GeneEffect.Split);
             Unstable = body.HasGene(GeneEffect.Unstable);
+            Repeats = ComboCatalog.AmountOn(body, ComboEffect.Repeat) > 0;
+            DrinksBlood = ComboCatalog.AmountOn(body, ComboEffect.DrinkBlood) > 0;
+            HealBonus = ComboCatalog.AmountOn(body, ComboEffect.HealMore);
             Triggers.Clear();
             Triggers.UnionWith(body.Triggers);
             Strikes.Clear();
@@ -139,7 +146,8 @@ namespace KeKhauXac.Core
             var fighter = new Fighter
             {
                 Name = enemy.Name, Enemy = enemy, Side = Side.Enemy, Slot = slot, StartSlot = slot, MaxHp = maxHp, Hp = maxHp,
-                Armor = enemy.Armor, MinDamage = enemy.MinDamage, ExtraTurns = enemy.TurnsPerRound - 1
+                Armor = enemy.Armor, MinDamage = enemy.MinDamage, ExtraTurns = enemy.TurnsPerRound - 1,
+                Guards = enemy.Guards, Regen = enemy.Regen, DodgeFirstHit = enemy.DodgeFirstHit
             };
             fighter.Triggers.Add(Trigger.OnTurn);
             fighter.Strikes.AddRange(enemy.Strikes);
@@ -162,7 +170,7 @@ namespace KeKhauXac.Core
             return null;
         }
 
-        static readonly SewSlot[] BreakOrder = { SewSlot.Head2, SewSlot.Head, SewSlot.Arm2, SewSlot.Arm, SewSlot.Leg2, SewSlot.Leg, SewSlot.Brain2, SewSlot.Brain, SewSlot.Gene2, SewSlot.Gene1 };
+        static readonly SewSlot[] BreakOrder = { SewSlot.Head2, SewSlot.Head, SewSlot.Arm2, SewSlot.Arm, SewSlot.Leg, SewSlot.Brain2, SewSlot.Brain, SewSlot.Gene2, SewSlot.Gene1 };
 
         /// <summary>Các ô còn độ bền để mất.</summary>
         internal List<SewSlot> WearableSlots => BreakOrder.Where(s => body.DurabilityOf(s) > 0).ToList();
@@ -211,7 +219,7 @@ namespace KeKhauXac.Core
         }
     }
 
-    public enum BattleEventType { RoundStart, Activate, Hit, Dodge, Heal, Fatigue, Death, Summon, Ability, Revive, PartBroken, PartWorn, Block, FamilyBonus, Tool, BloodDraw, Move, HeadChange }
+    public enum BattleEventType { RoundStart, Activate, Hit, Dodge, Heal, Fatigue, Death, Summon, Ability, Revive, PartBroken, PartWorn, Block, Combo, Tool, BloodDraw, Move, HeadChange, Burst }
 
     public sealed class BattleEvent
     {
@@ -226,8 +234,8 @@ namespace KeKhauXac.Core
         /// <summary>Loại bộ phận và ô vừa hỏng hoặc mòn, chỉ có ở sự kiện PartBroken và PartWorn. Amount là độ bền còn lại.</summary>
         public PartKind Part;
         public SewSlot Slot;
-        /// <summary>Hệ gây ra sự kiện, chỉ có ở sự kiện FamilyBonus.</summary>
-        public Family Family;
+        /// <summary>Combo Target mang vào trận, chỉ có ở sự kiện Combo.</summary>
+        public ComboDef Combo;
         public int Amount;
         /// <summary>Máu của Target ngay sau sự kiện này.</summary>
         public int HpAfter;
@@ -256,6 +264,8 @@ namespace KeKhauXac.Core
         public int HeartSlot = -1;
         /// <summary>Máu cộng thêm cho địch thường.</summary>
         public int EnemyBonusHp;
+        /// <summary>Sát thương cộng thêm cho mọi đòn của địch.</summary>
+        public int EnemyBonusDamage;
         /// <summary>Số zombie tối đa trên sân, tính cả Zombie mồi được gọi ra.</summary>
         public int MaxZombies = Battle.SlotCount;
     }
@@ -281,7 +291,6 @@ namespace KeKhauXac.Core
         readonly Queue<(Fighter fighter, Trigger trigger)> pending = new Queue<(Fighter, Trigger)>();
         readonly Random random;
         readonly BattleOptions options;
-        readonly HashSet<Family> families;
         int round;
         int strikeOrder;
         /// <summary>Địch vừa đánh trúng bầy, cho Não báo thù.</summary>
@@ -295,10 +304,9 @@ namespace KeKhauXac.Core
 
         AbilitySet Abilities => options.Abilities;
 
-        Battle(IEnumerable<Fighter> all, HashSet<Family> families, BattleOptions options, int seed)
+        Battle(IEnumerable<Fighter> all, BattleOptions options, int seed)
         {
             this.options = options;
-            this.families = families;
             revivesLeft = Abilities.AmountOf(AbilityCatalog.RiseAgain);
             random = new Random(seed);
             // Thứ tự này cũng là thứ tự ưu tiên: bên người chơi trước, từ trên xuống, hàng trước rồi hàng sau.
@@ -318,20 +326,15 @@ namespace KeKhauXac.Core
                 if (squad[i] != null && squad[i].IsComplete) all.Add(Fighter.From(squad[i], i, options));
             for (int i = 0; i < enemies.Count; i++)
                 if (enemies[i] != null) all.Add(Fighter.From(enemies[i], i, enemies[i].MaxHpWith(options.EnemyBonusHp)));
-            return new Battle(all, Families.ActiveIn(squad, options.Abilities), options, seed).Run();
+            return new Battle(all, options, seed).Run();
         }
 
         BattleReport Run()
         {
-            if (families.Contains(Family.Army)) foreach (var fighter in Alive(Side.Player)) fighter.Shield = true;
             foreach (var fighter in Alive(Side.Player).Where(f => f.Unstable).ToList())
                 if (fighter.ChangeHead(random)) Emit(BattleEventType.HeadChange, null, fighter, 0);
+            StartCombos();
             StartEffects();
-            if (families.Contains(Family.Beast) && !IsOver && fighters.Any(f => f.Alive && f.Triggers.Contains(Trigger.OnBattleStart)))
-            {
-                EmitFamily(Family.Beast);
-                StartEffects();
-            }
 
             while (!IsOver)
             {
@@ -356,10 +359,29 @@ namespace KeKhauXac.Core
             };
         }
 
+        /// <summary>Báo các combo mang vào trận. Gen Bất ổn đổi Đầu xong mới tính.</summary>
+        void StartCombos()
+        {
+            foreach (var fighter in Alive(Side.Player))
+                foreach (var combo in fighter.Combos)
+                {
+                    if (combo.Effect == ComboEffect.Block) fighter.Blocks += combo.Amount;
+                    Emit(BattleEventType.Combo, null, fighter, 0);
+                    events[events.Count - 1].Combo = combo;
+                }
+        }
+
+        /// <summary>Xếp hàng một Đầu có điều kiện vừa kích hoạt.</summary>
+        void Trip(Fighter fighter, Trigger trigger)
+        {
+            if (!fighter.Triggers.Contains(trigger)) return;
+            pending.Enqueue((fighter, trigger));
+            if (fighter.Repeats) pending.Enqueue((fighter, trigger));
+        }
+
         void StartEffects()
         {
-            foreach (var fighter in fighters)
-                if (fighter.Triggers.Contains(Trigger.OnBattleStart)) pending.Enqueue((fighter, Trigger.OnBattleStart));
+            foreach (var fighter in fighters) Trip(fighter, Trigger.OnBattleStart);
             ResolvePending();
         }
 
@@ -497,7 +519,7 @@ namespace KeKhauXac.Core
             if (swapped != null) MoveTo((target, swapped.Slot), (swapped, target.Slot));
         }
 
-        /// <summary>Thân lính đứng trước thì nhận đòn thay con ngay sau nó.</summary>
+        /// <summary>Thân lính hay Lính khiên đứng trước thì nhận đòn thay con ngay sau nó.</summary>
         Fighter GuardOf(Fighter target)
         {
             if (target.IsFront || target.Wide) return target;
@@ -525,6 +547,7 @@ namespace KeKhauXac.Core
                 return;
             }
 
+            int boost = actor.Side == Side.Enemy ? Alive(Side.Enemy).Where(f => f != actor).Select(f => f.Enemy.Rally).DefaultIfEmpty(0).Max() + options.EnemyBonusDamage : 0;
             var hit = new List<Fighter>();
             foreach (var target in targets)
             {
@@ -534,17 +557,16 @@ namespace KeKhauXac.Core
                     Emit(BattleEventType.Dodge, actor, target, 0);
                     continue;
                 }
-                if (target.Shield)
+                if (target.Blocks > 0)
                 {
-                    target.Shield = false;
+                    target.Blocks--;
                     Emit(BattleEventType.Block, actor, target, 0);
                     continue;
                 }
-                int amount = strike.Amount + (marked.Contains(target) ? 1 : 0);
-                if (strike.Target == StrikeTarget.FrontRow && target.WeakToRows) amount++;
+                int amount = strike.Amount + boost + (marked.Contains(target) ? 1 : 0);
                 if (actor.Weakened > 0) amount = Math.Max(Math.Min(1, amount), amount - actor.Weakened);
                 int damage = Damage(actor, target, amount);
-                if (actor.Parasite && damage > 0 && actor.Alive && actor.Hp < actor.MaxHp) Heal(actor, actor, damage);
+                if ((actor.Parasite || actor.DrinksBlood) && damage > 0 && actor.Alive && actor.Hp < actor.MaxHp) Heal(actor, actor, damage);
                 target.Bleed += strike.Bleed;
                 target.Weakened += strike.Weaken;
                 hit.Add(target);
@@ -554,7 +576,8 @@ namespace KeKhauXac.Core
             {
                 if (!target.Alive) continue;
                 if (actor.Enemy?.Breaks is PartKind kind) BreakPart(actor, target, kind);
-                if (target.Triggers.Contains(Trigger.OnHit)) pending.Enqueue((target, Trigger.OnHit));
+                if (actor.Enemy != null && actor.Enemy.Corrodes > 0) Corrode(actor, target);
+                Trip(target, Trigger.OnHit);
             }
             RemoveDead(hit);
             if (strike.Pulls)
@@ -581,7 +604,7 @@ namespace KeKhauXac.Core
         void Heal(Fighter healer, Fighter target, int amount)
         {
             if (target.CannotHeal) return;
-            if (target.Side == Side.Player && families.Contains(Family.Medic)) amount++;
+            if (healer != null) amount += healer.HealBonus;
             int healed = Math.Min(amount, target.MaxHp - target.Hp);
             target.Hp += healed;
             if (healer != null) healer.HealingDone += healed;
@@ -589,7 +612,7 @@ namespace KeKhauXac.Core
             // Con vừa đi hồi máu thì không tự kích hoạt mình.
             if (healed > 0)
                 foreach (var ally in Alive(target.Side))
-                    if (ally != target && ally != healer && ally.Triggers.Contains(Trigger.OnAllyHealed)) pending.Enqueue((ally, Trigger.OnAllyHealed));
+                    if (ally != target && ally != healer) Trip(ally, Trigger.OnAllyHealed);
         }
 
         /// <summary>Mất máu không do đòn đánh nên giáp và né không có tác dụng.</summary>
@@ -606,6 +629,13 @@ namespace KeKhauXac.Core
             if (!(target.SlotToBreak(kind) is SewSlot slot)) return;
             if (kind == PartKind.Gene) DisablePart(actor, target, slot);
             else WearPart(actor, target, slot, MutantWear);
+        }
+
+        /// <summary>Kẻ phun axit: một bộ phận ngẫu nhiên còn dùng được bị mòn.</summary>
+        void Corrode(Fighter actor, Fighter target)
+        {
+            var slots = target.WearableSlots;
+            if (slots.Count > 0) WearPart(actor, target, slots[random.Next(slots.Count)], actor.Enemy.Corrodes);
         }
 
         void WearPart(Fighter actor, Fighter target, SewSlot slot, int amount)
@@ -641,16 +671,16 @@ namespace KeKhauXac.Core
             }
             foreach (var fighter in dead)
             {
-                if (fighter.Triggers.Contains(Trigger.OnDeath)) pending.Enqueue((fighter, Trigger.OnDeath));
-                foreach (var other in fighters.Where(f => f.Alive))
-                {
-                    var trigger = other.Side == fighter.Side ? Trigger.OnAllyDeath : Trigger.OnEnemyDeath;
-                    if (other.Triggers.Contains(trigger)) pending.Enqueue((other, trigger));
-                }
+                Trip(fighter, Trigger.OnDeath);
+                foreach (var other in fighters.Where(f => f.Alive)) Trip(other, other.Side == fighter.Side ? Trigger.OnAllyDeath : Trigger.OnEnemyDeath);
             }
             foreach (var fighter in dead)
             {
-                if (fighter.Side == Side.Enemy) RunEnemyDeathAbilities(fighter);
+                if (fighter.Side == Side.Enemy)
+                {
+                    Burst(fighter);
+                    RunEnemyDeathAbilities(fighter);
+                }
                 else
                 {
                     HealBosses();
@@ -701,7 +731,7 @@ namespace KeKhauXac.Core
                 RemoveDead(new[] { killer });
             }
 
-            var row = EnemyFrontRow();
+            var row = FrontRowOf(Side.Enemy);
             int fuseLevel = Abilities.LevelOf(AbilityCatalog.Fuse);
             if (fuseLevel > 0 && row.Count > 0)
             {
@@ -731,16 +761,28 @@ namespace KeKhauXac.Core
             }
         }
 
-        List<Fighter> EnemyFrontRow()
+        /// <summary>Xác phình nổ lên hàng trước của người chơi. Né và chặn không có tác dụng.</summary>
+        void Burst(Fighter dead)
         {
-            var foes = Alive(Side.Enemy).ToList();
-            return foes.Any(f => f.IsFront) ? foes.Where(f => f.IsFront).ToList() : foes;
+            var row = FrontRowOf(Side.Player);
+            if (dead.Enemy.DeathBlast == 0 || row.Count == 0) return;
+            group++;
+            Emit(BattleEventType.Burst, dead, null, 0);
+            foreach (var target in row) Damage(dead, target, dead.Enemy.DeathBlast);
+            RemoveDead(row);
+        }
+
+        /// <summary>Hàng trước còn ai thì là hàng trước, hết thì là những con còn lại.</summary>
+        List<Fighter> FrontRowOf(Side side)
+        {
+            var foes = Alive(side).ToList();
+            return foes.Any(f => f.InRow(true)) ? foes.Where(f => f.InRow(true)).ToList() : foes;
         }
 
         /// <summary>Tiến hóa chạy khi một địch chết: Chuỗi xác nổ và Đại đói.</summary>
         void RunEnemyDeathAbilities(Fighter dead)
         {
-            var row = EnemyFrontRow();
+            var row = FrontRowOf(Side.Enemy);
             if (Abilities.IsEvolved(AbilityCatalog.Fuse) && row.Count > 0)
             {
                 EmitAbility(AbilityCatalog.Fuse, dead);
@@ -784,13 +826,6 @@ namespace KeKhauXac.Core
             group++;
             Emit(BattleEventType.Ability, null, source, 0);
             events[events.Count - 1].Ability = ability;
-        }
-
-        void EmitFamily(Family family)
-        {
-            group++;
-            Emit(BattleEventType.FamilyBonus, null, null, 0);
-            events[events.Count - 1].Family = family;
         }
 
         /// <summary>Mục tiêu do Não chọn, null nếu Não không tìm được ai.</summary>
@@ -837,11 +872,12 @@ namespace KeKhauXac.Core
             if (aimed.Count > 0) return aimed.Distinct().ToList();
 
             if (strike.Target == StrikeTarget.Healthiest) return foes.OrderByDescending(f => f.Hp).Take(1).ToList();
+            if (strike.Target == StrikeTarget.Weakest) return foes.OrderBy(f => f.Hp).Take(1).ToList();
             if (strike.Target == StrikeTarget.MostGenes) return foes.OrderByDescending(f => f.GeneCount).Take(1).ToList();
             // Hàng định đánh đã trống thì chuyển sang hàng còn lại.
-            var row = foes.Where(f => f.InRow(strike.Target != StrikeTarget.BackOne)).ToList();
+            var row = foes.Where(f => f.InRow(strike.Target != StrikeTarget.BackOne && strike.Target != StrikeTarget.BackRow)).ToList();
             if (row.Count == 0) row = foes;
-            return strike.Target == StrikeTarget.FrontRow ? row : row.Take(1).ToList();
+            return strike.Target == StrikeTarget.FrontRow || strike.Target == StrikeTarget.BackRow ? row : row.Take(1).ToList();
         }
 
         void EndRound()
@@ -856,13 +892,6 @@ namespace KeKhauXac.Core
             int LossOf(Fighter f) => f.Bleed + (f.Enemy?.BleedPerRound ?? 0) + (f.Parasite ? 1 : 0);
             DrainAll(fighters.Where(f => f.Alive && LossOf(f) > 0).ToList(), LossOf);
             if (IsOver) return;
-
-            if (families.Contains(Family.Rot))
-            {
-                EmitFamily(Family.Rot);
-                DrainAll(Alive(Side.Enemy).ToList(), 1);
-                if (IsOver) return;
-            }
 
             foreach (var fighter in Alive(Side.Enemy).ToList())
             {

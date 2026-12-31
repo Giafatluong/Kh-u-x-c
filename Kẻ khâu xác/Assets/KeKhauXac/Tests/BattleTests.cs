@@ -76,7 +76,7 @@ namespace KeKhauXac.Tests
         [Test]
         public void CrushedHead_StrikesWhenHit_ButNotOnTurn()
         {
-            var crushed = new ZombieBuild(PartCatalog.HeadCrushed, PartCatalog.TorsoFat, PartCatalog.ArmClaw);
+            var crushed = new ZombieBuild(PartCatalog.HeadCrushed, PartCatalog.TorsoMedic, PartCatalog.ArmClaw);
             var report = Fight(new[] { crushed }, Dummy(4));
             Assert.IsTrue(report.Won);
             Assert.AreEqual(2, report.Fighters[0].Activations);

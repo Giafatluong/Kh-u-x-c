@@ -8,6 +8,7 @@ namespace KeKhauXac.Core
     {
         public const int DnaPerWin = 1;
         public const int DnaPerBoss = 3;
+        public const int GenePrice = 6;
 
         /// <summary>Những món phải mở khóa. Món không có ở đây thì có sẵn từ run đầu.</summary>
         public static readonly PartDef[] Locked =
@@ -18,10 +19,10 @@ namespace KeKhauXac.Core
             PartCatalog.LegCentipede, PartCatalog.LegSpring,
             PartCatalog.BrainHunter, PartCatalog.BrainSoldier, PartCatalog.BrainAvenger,
             PartCatalog.GeneSplit, PartCatalog.GeneParasite, PartCatalog.GeneHybrid, PartCatalog.GeneUnstable,
-            PartCatalog.GeneTwoBrains, PartCatalog.GeneTwoTorsos, PartCatalog.GeneFourLegs
+            PartCatalog.GeneTwoBrains, PartCatalog.GeneTwoTorsos
         };
 
-        public static int PriceOf(PartDef part) => part.Kind == PartKind.Gene ? 6 : 4;
+        public static int PriceOf(PartDef part) => part.Kind == PartKind.Gene ? GenePrice : 4;
 
         public static int DnaOf(Encounter encounter) => encounter.IsBoss ? DnaPerBoss : DnaPerWin;
     }
@@ -40,6 +41,8 @@ namespace KeKhauXac.Core
         /// <summary>Gọi sau khi mở file. Tiến trình từ trước khi có ADN thì giữ mọi món người chơi từng có.</summary>
         public Profile Prepare()
         {
+            // Món đã bỏ khỏi game mà lỡ mở khóa rồi thì trả lại ADN. Chỉ có gen từng bị bỏ.
+            Dna += UnlockedParts.RemoveAll(PartCatalog.IsRemoved) * Unlocks.GenePrice;
             if (HasDna) return this;
             HasDna = true;
             foreach (var part in Unlocks.Locked.Where(HasSeen)) Open(part);

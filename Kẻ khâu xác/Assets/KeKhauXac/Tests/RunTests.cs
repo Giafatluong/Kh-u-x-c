@@ -8,14 +8,15 @@ namespace KeKhauXac.Tests
     public class RunTests
     {
         /// <summary>Thay bầy bằng 6 con rất khỏe để chắc chắn thắng mọi trận.</summary>
+        /// <summary>Đủ mạnh để thắng mọi trận. Gọi lại trước mỗi trận thì bộ phận luôn còn mới.</summary>
         static void MakeStrong(Run run)
         {
             for (int i = 0; i < run.Squad.Length; i++)
             {
-                var strong = new ZombieBuild(PartCatalog.HeadSoldier, PartCatalog.TorsoFat, PartCatalog.ArmBomb);
+                var strong = new ZombieBuild(PartCatalog.HeadSoldier.Upgraded, PartCatalog.TorsoFat.Upgraded, PartCatalog.ArmBomb.Upgraded);
                 strong.Sew(SewSlot.Gene1, PartCatalog.GeneExtraArm);
                 strong.Sew(SewSlot.Gene2, PartCatalog.GeneGiant);
-                strong.Sew(SewSlot.Arm2, PartCatalog.ArmGun);
+                strong.Sew(SewSlot.Arm2, PartCatalog.ArmGun.Upgraded);
                 strong.Sew(SewSlot.Leg, PartCatalog.LegPillar);
                 run.Squad[i] = strong;
             }
@@ -45,7 +46,11 @@ namespace KeKhauXac.Tests
         {
             var run = new Run(seed, setup);
             MakeStrong(run);
-            while (run.FightNumber < fightNumber) WinAndSkip(run);
+            while (run.FightNumber < fightNumber)
+            {
+                WinAndSkip(run);
+                MakeStrong(run);
+            }
             return run;
         }
 
@@ -139,8 +144,9 @@ namespace KeKhauXac.Tests
                     if (run.Phase == RunPhase.Path) run.Go(run.Paths.Count - 1);
                     Assert.AreEqual(fight % 4 == 0 ? fight / 4 : 0, run.Encounter.BossStage);
                     int mutants = run.Encounter.Slots.Count(e => e != null && e.IsMutant);
-                    Assert.AreEqual(fight <= 4 ? 0 : fight <= 8 ? 1 : 2, mutants, $"{run.Encounter.Name} trận {fight}");
+                    Assert.AreEqual(fight <= 4 ? 0 : fight <= 8 ? 2 : 3, mutants, $"{run.Encounter.Name} trận {fight}");
                     WinAndSkip(run);
+                    MakeStrong(run);
                 }
                 Assert.AreEqual(RunPhase.Won, run.Phase);
             }
@@ -373,6 +379,7 @@ namespace KeKhauXac.Tests
             Fight(run);
             Assert.AreEqual(13, run.FightNumber);
             Assert.IsTrue(run.Encounter.IsFinal);
+            MakeStrong(run);
             CollectionAssert.AreEquivalent(run.Bosses.Take(2).Select(EnemyCatalog.MinionOf), run.Encounter.Slots.Where(e => e != null && e.IsMinion));
 
             Assert.IsTrue(Fight(run).Won);
@@ -434,7 +441,11 @@ namespace KeKhauXac.Tests
 
             var run = new Run(1, setup);
             MakeStrong(run);
-            while (run.Phase != RunPhase.Won) Play(run, profile);
+            while (run.Phase != RunPhase.Won)
+            {
+                MakeStrong(run);
+                Play(run, profile);
+            }
             Assert.AreEqual(1, profile.Wins);
             Assert.AreEqual(1, profile.RunsFinished);
             foreach (var body in new[] { BodyCatalog.Firefighter, BodyCatalog.MadDoctor, BodyCatalog.BeastKeeper }) Assert.IsTrue(profile.IsUnlocked(body));
@@ -447,7 +458,11 @@ namespace KeKhauXac.Tests
             CollectionAssert.AreEqual(new[] { "Cảnh sát trưởng", "Xe bọc thép" }, setup.AvoidBosses);
             run = new Run(2, setup);
             MakeStrong(run);
-            while (run.Phase != RunPhase.Ending) Play(run, profile);
+            while (run.Phase != RunPhase.Ending)
+            {
+                MakeStrong(run);
+                Play(run, profile);
+            }
             Assert.IsTrue(profile.IsUnlocked(BodyCatalog.Boxer));
             Assert.AreEqual(2, profile.Wins, "trận cuối không tính thêm một lần thắng");
         }
