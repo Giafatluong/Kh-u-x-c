@@ -1,6 +1,7 @@
 # Các lối build của Kẻ Khâu Xác
 
 > Đo ngày 30/12/2026 trên code luật lúc 8:57 sáng (`Battle.cs` 8:46, `Enemies.cs` 8:52, `Run.cs` 8:57), **trước** đợt thêm tiến hóa và các đầu, thân, tay, chân, gen còn lại. Sau đợt đó phải đo lại.
+> Ngày 31/12/2026 thưởng hệ đã được thay bằng combo trên từng zombie (mục Combo trong `GDD.md`). Mọi chỗ dưới đây nói về hệ Thối rữa, Quân đội, Y tế, Thú hoang không còn đúng, các lối 2, 4, 7, 8 và 9 yếu đi, số chưa đo lại.
 > Đây là bản thiết kế để bàn, không phải luật. Luật nằm ở `GDD.md`.
 
 Cách đọc: **[Đo]** là số chạy từ mô phỏng. **[Đoán]** là suy luận, chưa kiểm chứng.
@@ -187,7 +188,7 @@ Phần chỉnh dưới đây là đề xuất, chưa thử số. Tất cả ch�
 | Tay cưa | Làm đòn yếu đi 1 | Cộng dồn, đòn thấp nhất còn 1 |
 | Tay kim tiêm | Đồng đội ít máu nhất | Chỉ chọn đồng đội đang mất máu, không tự hồi |
 | Thẻ khả năng | 11 thẻ và 4 tiến hóa | 8 thẻ, chưa có tiến hóa |
-| Bộ phận | 8 đầu, 8 thân, 8 tay (chưa tính Tay cưa), 5 chân, 10 gen | 5 đầu, 5 thân, 5 tay (chưa tính Tay cưa), 3 chân, 3 gen |
+| Bộ phận | 8 đầu, 8 thân, 8 tay (chưa tính Tay cưa), 5 chân, 9 gen | 5 đầu, 5 thân, 5 tay (chưa tính Tay cưa), 3 chân, 3 gen |
 
 ## 7. Đo bằng cách nào, và giới hạn
 

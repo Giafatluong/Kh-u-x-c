@@ -12,16 +12,16 @@
 <text x="960" y="258.4" font-size="24" fill="#eee4cf" text-anchor="middle">Khâu tiếp</text>
 <rect x="1" y="331" width="1918" height="38" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
 <text x="960" y="358.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hoặc tháo chỉ: bấm vào từng con</text>
-<rect x="325" y="401" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="424" y="511.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="537" y="401" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="636" y="511.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="749" y="401" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="848" y="511.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="961" y="401" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1060" y="511.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="1173" y="401" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1272" y="511.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="1385" y="401" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1484" y="511.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="325" y="401" width="198" height="268" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="424" y="543.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="537" y="401" width="198" height="268" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="636" y="543.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="749" y="401" width="198" height="268" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="848" y="543.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="961" y="401" width="198" height="268" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1060" y="543.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="1173" y="401" width="198" height="268" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1272" y="543.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="1385" y="401" width="198" height="268" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1484" y="543.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
 </svg>

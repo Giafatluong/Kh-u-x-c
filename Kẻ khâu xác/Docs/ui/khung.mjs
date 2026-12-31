@@ -20,18 +20,20 @@ const e = (name, x, y, w, h, kind = 'panel', o = {}) => ({ name, x, y, w, h, kin
 const runButtons = x => e('Nút Âm thanh, Về menu', x, 6, 128, 36, 'grey', { st: 'lam', n: 2, dx: 136, t: ['Âm thanh', 'Về menu'] });
 const squadStrip = [
   e('Nhãn dải bầy', 0, 736, 1920, 30, 'text', { st: 'dx', t: 'Bầy của bạn' }),
-  e('Dải bầy', 324, 770, 200, 206, 'paper', { st: 'dx', n: 6, dx: 212, t: 'Zombie', note: 'Lá bài nhỏ, canh giữa theo số con' }),
+  e('Dải bầy', 324, 770, 200, 270, 'paper', { st: 'dx', n: 6, dx: 212, t: 'Zombie', note: 'Lá bài nhỏ, canh giữa theo số con' }),
 ];
-const battleSides = [
+const sides = (scale, back, front, enemyFront, enemyBack) => [
   e('Tên màn hình', 20, 2, 150, 44, 'text', { note: 'Cỡ 32, đậm' }),
   runButtons(176),
   e('Tên trận địch', 1470, 2, 440, 44, 'text', { t: 'Địch: Đám dân thường', note: 'Trùm và trận khó màu cam' }),
-  e('Bầy, hàng sau', 20, 76, 200, 206, 'paper', { m: 3, dy: 216, t: 'Hàng sau' }),
-  e('Bầy, hàng trước', 232, 76, 200, 206, 'paper', { m: 3, dy: 216, t: 'Hàng trước' }),
-  e('Địch, hàng trước', 1484, 76, 200, 206, 'enemy', { m: 3, dy: 216, t: 'Địch trước' }),
-  e('Địch, hàng sau', 1696, 76, 200, 206, 'enemy', { m: 3, dy: 216, t: 'Địch sau' }),
+  e('Bầy, hàng sau', back, 76, 200 * scale, Math.round(270 * scale), 'paper', { m: 3, dy: Math.round(278 * scale), t: 'Hàng sau' }),
+  e('Bầy, hàng trước', front, 76, 200 * scale, Math.round(270 * scale), 'paper', { m: 3, dy: Math.round(278 * scale), t: 'Hàng trước' }),
+  e('Địch, hàng trước', enemyFront, 76, 200 * scale, Math.round(270 * scale), 'enemy', { m: 3, dy: Math.round(278 * scale), t: 'Địch trước', note: 'Trùm và đệ to hơn, 260x330 trong trận, cột tự rộng ra' }),
+  e('Địch, hàng sau', enemyBack, 76, 200 * scale, Math.round(270 * scale), 'enemy', { m: 3, dy: Math.round(278 * scale), t: 'Địch sau' }),
 ];
-const inspect = e('Khung soi lá bài', 20, 860, 1880, 200, 'panel', { st: 'dx', t: 'Soi lá bài: bấm một con để xem đủ bộ phận, độ bền và câu mô tả', note: 'Bấm lá bài thì tự tạm dừng' });
+const battleSides = sides(1, 20, 232, 1488, 1700);
+const sewingSides = sides(0.75, 76, 235, 1535, 1694);
+const inspect = e('Khung soi lá bài', 20, 910, 1880, 150, 'panel', { st: 'dx', t: 'Soi lá bài: bấm một con để xem đủ bộ phận, độ bền và câu mô tả', note: 'Bấm lá bài thì tự tạm dừng' });
 
 export const SCREENS = [
   {
@@ -97,21 +99,21 @@ export const SCREENS = [
   },
   {
     id: 'ban-khau', title: 'Bàn khâu', els: [
-      ...battleSides,
+      ...sewingSides,
       e('Dòng trạng thái run', 460, 2, 1000, 44, 'text', { t: 'Trận 5/12     Trùm: Xe bọc thép     Thua 1/3' }),
-      e('Dòng gợi ý trận', 460, 46, 1000, 26, 'text', { t: 'Có thể rơi: ...', size: 18, note: 'Bấm một địch thì hiện mô tả của nó' }),
+      e('Dòng gợi ý trận', 460, 46, 1000, 26, 'text', { t: 'Có thể rơi: ...', size: 18, note: 'Rê chuột hoặc bấm vào một địch thì hiện mô tả của nó' }),
       e('Ô khả năng', 460, 76, 180, 100, 'ability', { m: 5, dy: 108, t: 'Khả năng', note: 'Tối đa 5 vì mỗi run có 5 lần chọn. Tiến hóa thì đổi tên tại chỗ' }),
       e('Lá bài lớn', 650, 76, 620, 530, 'paper', { t: '' }),
-      e('Não', 666, 130, 130, 90, 'part'),
-      e('Đầu', 850, 130, 220, 90, 'part', { note: 'Có gen Hai đầu thì chia thành hai ô 150x90 ở x 806 và 964' }),
-      e('Não thứ hai', 1124, 130, 130, 90, 'part', { st: 'lam', t: 'Não 2', note: 'Chỉ hiện khi có gen Hai não. Số đo suy ra từ ô Não bên trái' }),
-      e('Tay thứ hai', 673, 244, 180, 116, 'part', { t: 'Tay 2', note: 'Chỉ hiện khi có gen Đa chi' }),
-      e('Thân', 865, 232, 190, 140, 'part', { note: 'Gen Hai thân: chia đôi trên dưới' }),
-      e('Tay', 1067, 244, 180, 116, 'part'),
-      e('Gen', 666, 398, 160, 60, 'part', { n: 2, dx: 428 }),
-      e('Chân', 845, 384, 230, 90, 'part', { note: 'Gen Bốn chân: chia đôi trái phải' }),
+      e('Não', 662, 122, 130, 90, 'part'),
+      e('Đầu', 845, 122, 230, 90, 'part', { note: 'Có gen Hai đầu thì chia thành hai ô 148x90 ở x 808 và 964' }),
+      e('Não thứ hai', 1128, 122, 130, 90, 'part', { st: 'lam', t: 'Não 2', note: 'Chỉ hiện khi có gen Hai não. Số đo suy ra từ ô Não bên trái' }),
+      e('Tay thứ hai', 664, 240, 172, 116, 'part', { t: 'Tay 2', note: 'Chỉ hiện khi có gen Đa chi. Không có thì vẽ cánh tay còn lại của ô Tay' }),
+      e('Thân', 890, 242, 140, 112, 'part', { note: 'Gen Hai thân: hai ô 108x112 cạnh nhau ở x 850 và 962. Chỉ đỏ đứt nét nối các phần vào Thân' }),
+      e('Tay', 1084, 240, 172, 116, 'part'),
+      e('Gen', 666, 410, 160, 64, 'part', { n: 2, dx: 428 }),
+      e('Chân', 845, 384, 230, 90, 'part'),
       e('Máu và câu mô tả', 660, 484, 600, 114, 'ink', { t: 'Máu 8. Khi đồng đội chết, ném bom...' }),
-      e('Ô hệ', 1280, 76, 180, 100, 'panel', { m: 4, dy: 108, t: 'Hệ 2/3', note: 'Đủ 3 thì sáng lên' }),
+      e('Ô combo', 1280, 76, 180, 136, 'panel', { m: 3, dy: 144, t: 'Combo 2/3', note: '3 combo gần đủ nhất của con đang chọn, đủ bộ thì sáng lên' }),
       e('Nút Lách đi', 460, 628, 340, 64, 'grey', { t: 'Lách đi', note: 'Chỉ hiện khi có Chân phải' }),
       e('Nút Vào trận', 820, 628, 280, 64, 'red', { t: 'Vào trận' }),
       e('Nút Nhịp đập', 1120, 628, 340, 64, 'grey', { t: 'Nhịp đập', note: 'Chỉ hiện khi có Trái tim' }),
@@ -176,7 +178,7 @@ export const SCREENS = [
       e('Câu dẫn', 0, 135, 1920, 40, 'text', { t: 'Dịch bệnh giờ nghe lệnh máu của bạn.' }),
       e('Nút Khâu tiếp', 640, 210, 640, 80, 'red', { t: 'Khâu tiếp', note: 'Vào kết thúc Bá chủ. Ẩn đi khi đã tháo con đầu tiên' }),
       e('Câu nhắc tháo chỉ', 0, 330, 1920, 40, 'text', { t: 'Hoặc tháo chỉ: bấm vào từng con' }),
-      e('Bầy để tháo', 324, 400, 200, 206, 'paper', { n: 6, dx: 212, t: 'Zombie', note: 'Tháo hết thì vào kết thúc Hi sinh' }),
+      e('Bầy để tháo', 324, 400, 200, 270, 'paper', { n: 6, dx: 212, t: 'Zombie', note: 'Tháo hết thì vào kết thúc Hi sinh' }),
     ],
   },
   {
@@ -184,7 +186,7 @@ export const SCREENS = [
       e('Tiêu đề', 0, 80, 1920, 100, 'text', { t: 'THẮNG RUN', size: 72, note: 'Hoặc Hết run, Bá chủ, Hi sinh' }),
       e('Lời kể', 0, 190, 1920, 130, 'text', { t: 'Gục ở trận nào, hoặc lời kết' }),
       e('Nhãn bầy', 0, 340, 1920, 30, 'text', { t: 'Bầy cuối cùng của bạn' }),
-      e('Bầy cuối cùng', 324, 380, 200, 206, 'paper', { n: 6, dx: 212, t: 'Zombie' }),
+      e('Bầy cuối cùng', 324, 380, 160, 216, 'paper', { n: 6, dx: 212, t: 'Zombie' }),
       e('ADN của run', 0, 612, 1920, 40, 'text', { t: 'Run này được 18 ADN, bạn đang có 18 ADN' }),
       e('Nút Đánh lại trận cuối', 580, 680, 360, 76, 'grey', { t: 'Đánh lại trận cuối', note: 'Chỉ sau khi xem kết thúc. Không có nó thì Run mới nằm giữa, x 780' }),
       e('Nút Run mới', 980, 680, 360, 76, 'red', { t: 'Run mới' }),

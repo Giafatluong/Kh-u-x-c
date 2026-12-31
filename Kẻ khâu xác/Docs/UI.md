@@ -15,11 +15,13 @@ Mỗi vùng có một trạng thái:
 - Khung chuẩn 1920x1080. Tọa độ tính từ góc trên bên trái, như các hàm trong `Ui.cs`. Màn hình khác cỡ thì cả khung co giãn theo, phần thừa chỉ có nền.
 - Lề 20. Riêng khung cửa hàng và kho có lề 10.
 - Mỗi màn hình chỉ có một nút đỏ dẫn đi tiếp. Nút phụ màu xám. Ngoại lệ: các thẻ điểm đến ngang hàng nhau nên đều có nút đỏ, và nút mua Zombie cơ bản cũng đỏ.
-- Bầy của bạn luôn ở bên trái, địch luôn ở bên phải, hàng trước của hai bên quay vào giữa. Bàn khâu, trận đấu và sau trận dùng cùng vị trí cho 12 ô.
-- Lá bài nhỏ 200x206, lá bài lớn 620x530. Không tạo cỡ thứ ba.
+- Bầy của bạn luôn ở bên trái, địch luôn ở bên phải, hàng trước của hai bên quay vào giữa. Trận đấu và sau trận dùng cùng vị trí cho 12 ô, bàn khâu xếp giống vậy nhưng thu nhỏ.
+- Lá bài nhỏ 200x270, trùm và đệ của trùm 260x330, lá bài lớn 620x530. Chỗ chật thì thu nhỏ cả lá bài (bàn khâu 0,75, cuối run 0,8), không tạo cỡ mới. Có trùm thì cột của nó rộng ra và các con cùng cột nhích theo, xem `GameController.Field.cs`.
+- Mô tả đòn của địch hiện khi rê chuột vào lá bài của nó.
+- Thứ bấm được thì to lên khi rê chuột (nút 1,05, ô bộ phận 1,07 và nghiêng 2 độ, lá bài 1,04, tờ giấy lớn 1,02), nút nhấn xuống còn 0,95. Chừa ít nhất 8 giữa hai ô để chúng không chạm nhau. Thứ bị khóa thì đứng yên.
 - Trong một run, nút Âm thanh và Về menu luôn ở góc trên bên trái.
 - Màu lấy từ `Ui.cs`: giấy vàng là của bạn, giấy xám là địch, giấy tím là đột biến, giấy cam là trùm, đỏ là chỉ và máu, cam là cảnh báo.
-- **Đề xuất:** chữ cần đọc để ra quyết định không nhỏ hơn 16. Hiện mô tả trên địch, ô hệ, ô khả năng, món bán và lá bài lớn đang là 14, và có chỗ tự co xuống 9 tới 12. Trên màn hình 1366x768, chữ 14 chỉ còn khoảng 10 điểm ảnh.
+- **Đề xuất:** chữ cần đọc để ra quyết định không nhỏ hơn 16. Hiện mô tả trên địch, ô combo, ô khả năng, món bán và lá bài lớn đang là 14, và có chỗ tự co xuống 9 tới 12. Trên màn hình 1366x768, chữ 14 chỉ còn khoảng 10 điểm ảnh.
 - **Đề xuất:** chữ dài quá thì rút câu, không thu nhỏ chữ dưới 14.
 
 ## Đi từ màn này sang màn kia
@@ -148,7 +150,7 @@ Màn này đã có trong code, dựng tạm theo khung dưới đây. Bố cục
 | Hình và lời kể | 160, 130 | 760 x 560 |  | Đề xuất |  |
 | Lựa chọn | 960, 130 | 800 x 172 | 3 ô, bước dọc 194 | Đề xuất | 2 hoặc 3 lựa chọn. Ghi rõ cái giá trước khi bấm |
 | Nhãn dải bầy | 0, 736 | 1920 x 30 |  | Đề xuất |  |
-| Dải bầy | 324, 770 | 200 x 206 | 6 ô, bước ngang 212 | Đề xuất | Lựa chọn cần hy sinh thì bấm một con ở đây |
+| Dải bầy | 324, 770 | 200 x 270 | 6 ô, bước ngang 212 | Đề xuất | Lựa chọn cần hy sinh thì bấm một con ở đây |
 <!-- /khung -->
 
 ## Bàn khâu
@@ -163,24 +165,24 @@ Kho, cửa hàng, bầy và địch nằm chung một màn hình, theo GDD. Đâ
 | Tên màn hình | 20, 2 | 150 x 44 |  | Đã có | Cỡ 32, đậm |
 | Nút Âm thanh, Về menu | 176, 6 | 128 x 36 | 2 ô, bước ngang 136 | Đang code |  |
 | Tên trận địch | 1470, 2 | 440 x 44 |  | Đã có | Trùm và trận khó màu cam |
-| Bầy, hàng sau | 20, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
-| Bầy, hàng trước | 232, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
-| Địch, hàng trước | 1484, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
-| Địch, hàng sau | 1696, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
+| Bầy, hàng sau | 76, 76 | 150 x 203 | 3 ô, bước dọc 209 | Đã có |  |
+| Bầy, hàng trước | 235, 76 | 150 x 203 | 3 ô, bước dọc 209 | Đã có |  |
+| Địch, hàng trước | 1535, 76 | 150 x 203 | 3 ô, bước dọc 209 | Đã có | Trùm và đệ to hơn, 260x330 trong trận, cột tự rộng ra |
+| Địch, hàng sau | 1694, 76 | 150 x 203 | 3 ô, bước dọc 209 | Đã có |  |
 | Dòng trạng thái run | 460, 2 | 1000 x 44 |  | Đã có |  |
-| Dòng gợi ý trận | 460, 46 | 1000 x 26 |  | Đã có | Bấm một địch thì hiện mô tả của nó |
+| Dòng gợi ý trận | 460, 46 | 1000 x 26 |  | Đã có | Rê chuột hoặc bấm vào một địch thì hiện mô tả của nó |
 | Ô khả năng | 460, 76 | 180 x 100 | 5 ô, bước dọc 108 | Đã có | Tối đa 5 vì mỗi run có 5 lần chọn. Tiến hóa thì đổi tên tại chỗ |
 | Lá bài lớn | 650, 76 | 620 x 530 |  | Đã có |  |
-| Não | 666, 130 | 130 x 90 |  | Đã có |  |
-| Đầu | 850, 130 | 220 x 90 |  | Đã có | Có gen Hai đầu thì chia thành hai ô 150x90 ở x 806 và 964 |
-| Não thứ hai | 1124, 130 | 130 x 90 |  | Đang code | Chỉ hiện khi có gen Hai não. Số đo suy ra từ ô Não bên trái |
-| Tay thứ hai | 673, 244 | 180 x 116 |  | Đã có | Chỉ hiện khi có gen Đa chi |
-| Thân | 865, 232 | 190 x 140 |  | Đã có | Gen Hai thân: chia đôi trên dưới |
-| Tay | 1067, 244 | 180 x 116 |  | Đã có |  |
-| Gen | 666, 398 | 160 x 60 | 2 ô, bước ngang 428 | Đã có |  |
-| Chân | 845, 384 | 230 x 90 |  | Đã có | Gen Bốn chân: chia đôi trái phải |
+| Não | 662, 122 | 130 x 90 |  | Đã có |  |
+| Đầu | 845, 122 | 230 x 90 |  | Đã có | Có gen Hai đầu thì chia thành hai ô 148x90 ở x 808 và 964 |
+| Não thứ hai | 1128, 122 | 130 x 90 |  | Đang code | Chỉ hiện khi có gen Hai não. Số đo suy ra từ ô Não bên trái |
+| Tay thứ hai | 664, 240 | 172 x 116 |  | Đã có | Chỉ hiện khi có gen Đa chi. Không có thì vẽ cánh tay còn lại của ô Tay |
+| Thân | 890, 242 | 140 x 112 |  | Đã có | Gen Hai thân: hai ô 108x112 cạnh nhau ở x 850 và 962. Chỉ đỏ đứt nét nối các phần vào Thân |
+| Tay | 1084, 240 | 172 x 116 |  | Đã có |  |
+| Gen | 666, 410 | 160 x 64 | 2 ô, bước ngang 428 | Đã có |  |
+| Chân | 845, 384 | 230 x 90 |  | Đã có |  |
 | Máu và câu mô tả | 660, 484 | 600 x 114 |  | Đã có |  |
-| Ô hệ | 1280, 76 | 180 x 100 | 4 ô, bước dọc 108 | Đã có | Đủ 3 thì sáng lên |
+| Ô combo | 1280, 76 | 180 x 136 | 3 ô, bước dọc 144 | Đã có | 3 combo gần đủ nhất của con đang chọn, đủ bộ thì sáng lên |
 | Nút Lách đi | 460, 628 | 340 x 64 |  | Đã có | Chỉ hiện khi có Chân phải |
 | Nút Vào trận | 820, 628 | 280 x 64 |  | Đã có |  |
 | Nút Nhịp đập | 1120, 628 | 340 x 64 |  | Đã có | Chỉ hiện khi có Trái tim |
@@ -208,15 +210,15 @@ Ví dụ: Y tá bom không ném bom khi mồi chết. Bấm vào nó, khung soi 
 | Tên màn hình | 20, 2 | 150 x 44 |  | Đã có | Cỡ 32, đậm |
 | Nút Âm thanh, Về menu | 176, 6 | 128 x 36 | 2 ô, bước ngang 136 | Đang code |  |
 | Tên trận địch | 1470, 2 | 440 x 44 |  | Đã có | Trùm và trận khó màu cam |
-| Bầy, hàng sau | 20, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
-| Bầy, hàng trước | 232, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
-| Địch, hàng trước | 1484, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
-| Địch, hàng sau | 1696, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
+| Bầy, hàng sau | 20, 76 | 200 x 270 | 3 ô, bước dọc 278 | Đã có |  |
+| Bầy, hàng trước | 232, 76 | 200 x 270 | 3 ô, bước dọc 278 | Đã có |  |
+| Địch, hàng trước | 1488, 76 | 200 x 270 | 3 ô, bước dọc 278 | Đã có | Trùm và đệ to hơn, 260x330 trong trận, cột tự rộng ra |
+| Địch, hàng sau | 1700, 76 | 200 x 270 | 3 ô, bước dọc 278 | Đã có |  |
 | Số vòng | 460, 76 | 1000 x 44 |  | Đã có |  |
 | Nhật ký | 500, 136 | 920 x 440 |  | Đã có | Cỡ 20, dòng mới ở dưới |
 | Tạm dừng, Tốc độ, Bỏ qua | 630, 616 | 200 x 56 | 3 ô, bước ngang 230 | Đã có |  |
 | Ô khả năng | 494, 716 | 180 x 100 | 5 ô, bước ngang 188 | Đã có | Canh giữa. Kích hoạt thì lóe sáng |
-| Khung soi lá bài | 20, 860 | 1880 x 200 |  | Đề xuất | Bấm lá bài thì tự tạm dừng |
+| Khung soi lá bài | 20, 910 | 1880 x 150 |  | Đề xuất | Bấm lá bài thì tự tạm dừng |
 <!-- /khung -->
 
 ## Sau trận
@@ -231,16 +233,16 @@ Cùng màn với trận đấu, chỉ đổi khoảng giữa.
 | Tên màn hình | 20, 2 | 150 x 44 |  | Đã có | Cỡ 32, đậm |
 | Nút Âm thanh, Về menu | 176, 6 | 128 x 36 | 2 ô, bước ngang 136 | Đang code |  |
 | Tên trận địch | 1470, 2 | 440 x 44 |  | Đã có | Trùm và trận khó màu cam |
-| Bầy, hàng sau | 20, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
-| Bầy, hàng trước | 232, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
-| Địch, hàng trước | 1484, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
-| Địch, hàng sau | 1696, 76 | 200 x 206 | 3 ô, bước dọc 216 | Đã có |  |
+| Bầy, hàng sau | 20, 76 | 200 x 270 | 3 ô, bước dọc 278 | Đã có |  |
+| Bầy, hàng trước | 232, 76 | 200 x 270 | 3 ô, bước dọc 278 | Đã có |  |
+| Địch, hàng trước | 1488, 76 | 200 x 270 | 3 ô, bước dọc 278 | Đã có | Trùm và đệ to hơn, 260x330 trong trận, cột tự rộng ra |
+| Địch, hàng sau | 1700, 76 | 200 x 270 | 3 ô, bước dọc 278 | Đã có |  |
 | Thắng hoặc thua | 460, 76 | 1000 x 100 |  | Đã có | Kèm số vòng ở dưới |
 | Bảng số liệu | 520, 188 | 900 x 424 |  | Đã có | Hàng cao tối đa 32, nhiều con thì thu lại |
 | Nút Xem lại | 680, 626 | 260 x 64 |  | Đã có |  |
 | Nút đi tiếp | 980, 626 | 260 x 64 |  | Đã có | Chữ đổi theo bước kế tiếp |
 | Tin sau trận | 460, 702 | 1000 x 150 |  | Đã có |  |
-| Khung soi lá bài | 20, 860 | 1880 x 200 |  | Đề xuất | Bấm lá bài thì tự tạm dừng |
+| Khung soi lá bài | 20, 910 | 1880 x 150 |  | Đề xuất | Bấm lá bài thì tự tạm dừng |
 <!-- /khung -->
 
 ## Nhặt bộ phận
@@ -260,7 +262,7 @@ Cùng màn với trận đấu, chỉ đổi khoảng giữa.
 | Hàng gen | 605, 424 | 340 x 190 | 2 ô, bước ngang 370 | Đề xuất | Chỉ sau trận khó và trùm. Đang ở y 580 |
 | Nút Bỏ qua | 830, 650 | 260 x 60 |  | Đề xuất | Đang ở y 880 |
 | Nhãn dải bầy | 0, 736 | 1920 x 30 |  | Đề xuất |  |
-| Dải bầy | 324, 770 | 200 x 206 | 6 ô, bước ngang 212 | Đề xuất | Lá bài nhỏ, canh giữa theo số con |
+| Dải bầy | 324, 770 | 200 x 270 | 6 ô, bước ngang 212 | Đề xuất | Lá bài nhỏ, canh giữa theo số con |
 <!-- /khung -->
 
 ## Chọn khả năng
@@ -279,7 +281,7 @@ Dải bầy đặt cùng chỗ với màn nhặt bộ phận.
 | Nút Đổi thẻ | 600, 610 | 340 x 70 |  | Đề xuất | Đang ở y 760 |
 | Nút Bỏ qua | 980, 610 | 340 x 70 |  | Đề xuất | Đang ở y 760 |
 | Nhãn dải bầy | 0, 736 | 1920 x 30 |  | Đề xuất |  |
-| Dải bầy | 324, 770 | 200 x 206 | 6 ô, bước ngang 212 | Đề xuất | Lá bài nhỏ, canh giữa theo số con |
+| Dải bầy | 324, 770 | 200 x 270 | 6 ô, bước ngang 212 | Đề xuất | Lá bài nhỏ, canh giữa theo số con |
 <!-- /khung -->
 
 ## Chọn kết thúc
@@ -294,7 +296,7 @@ Dải bầy đặt cùng chỗ với màn nhặt bộ phận.
 | Câu dẫn | 0, 135 | 1920 x 40 |  | Đã có |  |
 | Nút Khâu tiếp | 640, 210 | 640 x 80 |  | Đã có | Vào kết thúc Bá chủ. Ẩn đi khi đã tháo con đầu tiên |
 | Câu nhắc tháo chỉ | 0, 330 | 1920 x 40 |  | Đã có |  |
-| Bầy để tháo | 324, 400 | 200 x 206 | 6 ô, bước ngang 212 | Đã có | Tháo hết thì vào kết thúc Hi sinh |
+| Bầy để tháo | 324, 400 | 200 x 270 | 6 ô, bước ngang 212 | Đã có | Tháo hết thì vào kết thúc Hi sinh |
 <!-- /khung -->
 
 ## Hết run
@@ -307,7 +309,7 @@ Dải bầy đặt cùng chỗ với màn nhặt bộ phận.
 | Tiêu đề | 0, 80 | 1920 x 100 |  | Đã có | Hoặc Hết run, Bá chủ, Hi sinh |
 | Lời kể | 0, 190 | 1920 x 130 |  | Đã có |  |
 | Nhãn bầy | 0, 340 | 1920 x 30 |  | Đã có |  |
-| Bầy cuối cùng | 324, 380 | 200 x 206 | 6 ô, bước ngang 212 | Đã có |  |
+| Bầy cuối cùng | 324, 380 | 160 x 216 | 6 ô, bước ngang 212 | Đã có |  |
 | ADN của run | 0, 612 | 1920 x 40 |  | Đã có |  |
 | Nút Đánh lại trận cuối | 580, 680 | 360 x 76 |  | Đã có | Chỉ sau khi xem kết thúc. Không có nó thì Run mới nằm giữa, x 780 |
 | Nút Run mới | 980, 680 | 360 x 76 |  | Đã có |  |

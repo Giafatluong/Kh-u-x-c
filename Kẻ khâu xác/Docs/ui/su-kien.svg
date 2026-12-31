@@ -16,16 +16,16 @@
 <text x="1360" y="612.4" font-size="24" fill="#2a201c" text-anchor="middle">Được gì, mất gì</text>
 <rect x="1" y="737" width="1918" height="28" fill="none" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
 <text x="960" y="757.3" font-size="18" fill="#eee4cf" text-anchor="middle">Bầy của bạn</text>
-<rect x="325" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
-<text x="424" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="537" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
-<text x="636" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="749" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
-<text x="848" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="961" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
-<text x="1060" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="1173" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
-<text x="1272" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
-<rect x="1385" y="771" width="198" height="204" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
-<text x="1484" y="881.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="325" y="771" width="198" height="268" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="424" y="913.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="537" y="771" width="198" height="268" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="636" y="913.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="749" y="771" width="198" height="268" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="848" y="913.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="961" y="771" width="198" height="268" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="1060" y="913.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="1173" y="771" width="198" height="268" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="1272" y="913.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
+<rect x="1385" y="771" width="198" height="268" fill="#d9c9a3" stroke="#e09a3e" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="1484" y="913.4" font-size="24" fill="#2a201c" text-anchor="middle">Zombie</text>
 </svg>

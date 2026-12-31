@@ -1,5 +1,6 @@
 > Bản chép ngày 30/12/2026 từ bản gốc: https://claude.ai/artifact/VEd2fwuMQxfEG663EhSy73
 > Sửa luật thì sửa ở bản gốc, file này không tự cập nhật. Sơ đồ trong bản gốc chỉ còn lại chú thích ở đây.
+> Khác bản gốc: đã bỏ gen Bốn chân theo lời Phát ngày 30/12/2026, thay thưởng hệ bằng combo và thêm địch, đột biến theo lời Phát ngày 31/12/2026.
 > Phần nào đã có trong code, phần nào chưa: xem `AGENTS.md`.
 
 # GDD: Kẻ Khâu Xác
@@ -88,46 +89,46 @@ Mỗi zombie có 6 phần. Ba phần đầu là bắt buộc, ba phần sau là 
 | Não | Đánh ai | Không |
 | Gen | Phá một luật, kèm một tật | Không |
 
-Với 8 đầu, 8 thân, 8 tay, 5 chân, 5 não và 10 gen, có hơn 200.000 cách ghép khi mỗi con mang tối đa 1 gen, chưa tính các bộ phận mọc thêm.
+Với 8 đầu, 8 thân, 8 tay, 5 chân, 5 não và 9 gen, có hơn 200.000 cách ghép khi mỗi con mang tối đa 1 gen, chưa tính các bộ phận mọc thêm.
 
 ### Đầu: khi nào ra đòn
 
-| Đầu | Kích hoạt | Hệ |
-|---|---|---|
-| Đầu thường | Khi đến lượt | Không |
-| Đầu chó | Khi vào trận | Thú hoang |
-| Đầu y tá | Khi một đồng đội chết | Y tế |
-| Đầu lính | Khi đến lượt, riêng lượt đầu tiên ra đòn 2 lần | Quân đội |
-| Đầu nát | Khi bị đánh trúng | Thối rữa |
-| Đầu trùm đầu | Khi chính nó chết | Thối rữa |
-| Đầu sói | Khi một kẻ địch chết | Thú hoang |
-| Đầu bác sĩ | Khi một đồng đội được hồi máu | Y tế |
+| Đầu | Kích hoạt |
+|---|---|
+| Đầu thường | Khi đến lượt |
+| Đầu chó | Khi vào trận |
+| Đầu y tá | Khi một đồng đội chết |
+| Đầu lính | Khi đến lượt, riêng lượt đầu tiên ra đòn 2 lần |
+| Đầu nát | Khi bị đánh trúng |
+| Đầu trùm đầu | Khi chính nó chết |
+| Đầu sói | Khi một kẻ địch chết |
+| Đầu bác sĩ | Khi một đồng đội được hồi máu |
 
 ### Thân: chịu được bao nhiêu
 
-| Thân | Máu | Nội tại | Hệ |
-|---|---|---|---|
-| Thân gầy | 2 | Không, giá rẻ | Không |
-| Thân thường | 4 | Không | Không |
-| Thân béo | 8 | Không | Thối rữa |
-| Thân cảnh sát | 4 | Giảm 1 sát thương mỗi đòn, tối thiểu còn 1 | Quân đội |
-| Thân y tế | 5 | Hồi 1 máu cuối mỗi vòng | Y tế |
-| Thân thú | 3 | Tay gây thêm 1 sát thương | Thú hoang |
-| Thân lính | 6 | Đứng hàng trước thì đỡ đòn thay con phía sau | Quân đội |
-| Thân phân hủy | 5 | Khi chết, kẻ giết nó mất 2 máu | Thối rữa |
+| Thân | Máu | Nội tại |
+|---|---|---|
+| Thân gầy | 2 | Không, giá rẻ |
+| Thân thường | 4 | Không |
+| Thân béo | 8 | Không |
+| Thân cảnh sát | 4 | Giảm 1 sát thương mỗi đòn, tối thiểu còn 1 |
+| Thân y tế | 5 | Hồi 1 máu cuối mỗi vòng |
+| Thân thú | 3 | Tay gây thêm 1 sát thương |
+| Thân lính | 6 | Đứng hàng trước thì đỡ đòn thay con phía sau |
+| Thân phân hủy | 5 | Khi chết, kẻ giết nó mất 2 máu |
 
 ### Tay: ra đòn gì
 
-| Tay | Hiệu ứng | Hệ |
-|---|---|---|
-| Tay cào | 2 sát thương lên một địch hàng trước | Không |
-| Tay bom | 2 sát thương lên cả hàng trước | Quân đội |
-| Tay súng | 3 sát thương lên một địch hàng sau, nếu còn | Quân đội |
-| Tay kim tiêm | Hồi 3 máu cho đồng đội ít máu nhất | Y tế |
-| Tay vuốt | Cào 2 lần, mỗi lần 1 sát thương | Thú hoang |
-| Tay thối | Gây 1 sát thương và làm mất 1 máu mỗi vòng, cộng dồn | Thối rữa |
-| Tay móc | Kéo một địch hàng sau lên hàng trước | Thú hoang |
-| Tay đào mộ | Gọi một Zombie mồi vào ô trống | Thối rữa |
+| Tay | Hiệu ứng |
+|---|---|
+| Tay cào | 2 sát thương lên một địch hàng trước |
+| Tay bom | 2 sát thương lên cả hàng trước |
+| Tay súng | 3 sát thương lên một địch hàng sau, nếu còn |
+| Tay kim tiêm | Hồi 3 máu cho đồng đội ít máu nhất |
+| Tay vuốt | Cào 2 lần, mỗi lần 1 sát thương |
+| Tay thối | Gây 1 sát thương và làm mất 1 máu mỗi vòng, cộng dồn |
+| Tay móc | Kéo một địch hàng sau lên hàng trước |
+| Tay đào mộ | Gọi một Zombie mồi vào ô trống |
 
 ### Chân: nhanh hay chậm
 
@@ -161,12 +162,11 @@ Mỗi zombie mang tối đa 2 gen khác nhau và chịu cả hai tật. Tiêm ge
 | Phân đôi | Khi chết, tách thành 2 Zombie mồi nếu còn ô trống | Mỗi đòn gây ít hơn 1 sát thương, tối thiểu 1 |
 | Khổng lồ | Gấp đôi máu tối đa | Hành động cuối cùng trong vòng |
 | Ký sinh | Hồi máu bằng sát thương vừa gây | Mất 1 máu cuối mỗi vòng |
-| Lai tạp | Được tính là có 1 bộ phận của mỗi hệ | Không thể hồi máu |
+| Lai tạp | Combo của nó chỉ cần 2 trong 3 bộ phận | Không thể hồi máu |
 | Bất ổn | Mỗi đòn gây thêm 2 sát thương | Đầu mỗi trận, Đầu biến thành một loại ngẫu nhiên trong trận đó |
 | Hai đầu | Có thêm một Đầu, ra đòn khi một trong hai điều kiện xảy ra | Hai đầu cãi nhau: lần ra đòn đầu tiên mỗi vòng chọn mục tiêu ngẫu nhiên |
 | Hai não | Có thêm một Não, mỗi đòn đánh vào mục tiêu của cả hai não | Mỗi đòn gây ít hơn 1 sát thương, tối thiểu 1 |
 | Hai thân | Có thêm một Thân, cộng máu và nội tại của cả hai | Chiếm cả ô trước và ô sau |
-| Bốn chân | Có thêm một bộ Chân, nhận hiệu ứng của cả hai | Nhận thêm 1 sát thương từ đòn trúng cả hàng |
 
 ### Ví dụ một con đủ 6 phần
 
@@ -181,14 +181,20 @@ Mỗi zombie mang tối đa 2 gen khác nhau và chịu cả hai tật. Tiêm ge
 - **Sau trùm đầu tiên:** cửa hàng bán thêm Não.
 - **Gen:** không bán. Hạ trùm hoặc thắng trận khó thì chọn 1 trong 2 lọ gen.
 
-### Hệ
+### Combo
 
-Đủ 3 bộ phận cùng hệ trên sân, tính cả bầy, thì nhận thưởng:
+Một zombie gắn đủ đúng bộ Đầu, Thân, Tay thì **riêng con đó** được thưởng. Bản cấp 2 cũng tính, bộ phận hỏng thì không. Danh sách và con số là đề xuất đầu tiên.
 
-- **Thối rữa:** mọi địch mất 1 máu cuối mỗi vòng.
-- **Quân đội:** mọi zombie nhận 1 giáp, chặn đòn đầu tiên.
-- **Y tế:** hiệu ứng hồi máu tăng thêm 1.
-- **Thú hoang:** hiệu ứng “khi vào trận” chạy thêm một lần.
+| Combo | Đầu | Thân | Tay | Thưởng cho con đó |
+|---|---|---|---|---|
+| Thiện xạ | Thường | Thường | Súng | Mỗi đòn mạnh thêm 1 |
+| Gai thịt | Nát | Béo | Cào | Mỗi đòn mạnh thêm 2 |
+| Đội phá cửa | Lính | Cảnh sát | Bom | Chặn 2 đòn đầu tiên trúng nó |
+| Ca trực cuối | Y tá | Y tế | Kim tiêm | Mỗi lần nó hồi máu, cho mình hay đồng đội, được thêm 2 |
+| Chó điên | Chó | Thú | Vuốt | Đầu có điều kiện kích hoạt thì ra đòn 2 lần |
+| Sói đói | Sói | Gầy | Móc | Đầu có điều kiện kích hoạt thì ra đòn 2 lần |
+| Ổ dịch | Trùm đầu | Phân hủy | Thối | Địch trúng đòn mất thêm 2 máu cuối mỗi vòng |
+| Phòng mổ | Bác sĩ | Lính | Cưa | Hồi máu bằng sát thương vừa gây |
 
 ### Ghép cấp
 
@@ -198,7 +204,7 @@ Ba bộ phận giống nhau ghép thành một bản cấp 2. Đầu cấp 2 kí
 
 Tháo một zombie thì giữ được 2 trong 3 phần, phần còn lại hỏng. Mỗi run có 3 lượt tháo miễn phí giữ được cả ba phần.
 
-Ba phần nói trên là Đầu, Thân và Tay. Chân và Não tháo ra vẫn còn nguyên, còn Gen thì luôn mất. Chân, Não và Gen không thuộc hệ nào và không ghép cấp.
+Ba phần nói trên là Đầu, Thân và Tay. Chân và Não tháo ra vẫn còn nguyên, còn Gen thì luôn mất. Chân, Não và Gen không thuộc combo nào và không ghép cấp.
 
 ### Độ bền
 
@@ -230,18 +236,23 @@ Mỗi loại địch đặt ra một bài toán và rơi ra bộ phận gợi ý
 | Y tá | 3 | Hồi 2 cho đồng đội | Giết đúng mục tiêu | Đầu y tá, Tay kim tiêm |
 | Lính phun lửa | 5 | 1 sát thương cả hàng trước | Hạn chế mồi yếu | Thân béo, Đầu nát |
 | Lính | 6 | Bắn 3 hàng trước | Dồn sát thương | Đầu lính, Thân lính |
+| Lính khiên | 6 | Đánh 1 hàng trước, đỡ đòn cho con phía sau | Phá khiên trước, hoặc đánh cả hàng | Thân cảnh sát, Thân lính |
+| Đồ tể | 7 | Chém 4 vào con nhiều máu nhất | Chia máu cho nhiều con | Thân béo, Tay móc |
+| Lính bắn tỉa | 4 | Bắn 3 vào con ít máu nhất | Bớt dựa vào mồi yếu | Tay súng, Đầu sói |
+| Lính khử trùng | 4 | 1 sát thương cả hàng sau | Không dồn hết ra sau | Thân y tế, Đầu bác sĩ |
+| Sĩ quan | 5 | Đánh 1, đồng đội đánh mạnh thêm 1 | Giết đúng mục tiêu | Đầu lính, Đầu trùm đầu |
 
 Các bộ phận không có trong cột cuối chỉ mua được ở cửa hàng.
 
 ### Địch đột biến
 
-Từ trận 5, phòng thí nghiệm tung ra vũ khí sinh học do chính họ nghiên cứu. Chúng chưa được tiêm máu của bạn nên bạn chưa điều khiển được. Địch đột biến **phá thẳng một bộ phận** khi đánh trúng, thay vì chỉ trừ máu.
+Từ trận 5, phòng thí nghiệm tung ra vũ khí sinh học do chính họ nghiên cứu. Chúng chưa được tiêm máu của bạn nên bạn chưa điều khiển được. Địch đột biến **phá thẳng một bộ phận** khi đánh trúng, thay vì chỉ trừ máu, hoặc có một tài riêng.
 
 Mỗi đòn trúng trừ 2 độ bền của đúng loại bộ phận nó nhắm. Riêng Lính tiêm tắt thẳng một gen, và gen đó tự hoạt động lại sau trận.
 
 - **Trận 1 đến 4:** chưa có địch đột biến.
-- **Trận 5 đến 8:** mỗi trận có 1 con.
-- **Trận 9 đến 12:** mỗi trận có 2 con.
+- **Trận 5 đến 8:** mỗi trận có 2 con khác nhau.
+- **Trận 9 đến 12:** mỗi trận có 3 con khác nhau, và mọi đòn của địch mạnh thêm 1. Trận cuối thêm 2.
 
 | Địch đột biến | Máu | Đòn | Phá | Cách chống |
 |---|---|---|---|---|
@@ -250,6 +261,17 @@ Mỗi đòn trúng trừ 2 độ bền của đúng loại bộ phận nó nhắ
 | Chó gặm | 4 | 1 hàng sau | Chân | Giết sớm bằng Đầu chó |
 | Kẻ hút não | 6 | 1 hàng sau | Não | Để trống ô Não ở con đứng sau |
 | Lính tiêm | 5 | 1 lên zombie có nhiều gen nhất | Một gen | Chia gen cho nhiều con |
+| Kẻ phun axit | 5 | 1 cả hàng trước | 1 độ bền ngẫu nhiên | Ít con ở hàng trước, giết sớm |
+
+Các con sau không phá bộ phận mà có tài riêng:
+
+| Địch đột biến | Máu | Đòn | Tài riêng | Cách chống |
+|---|---|---|---|---|
+| Xác phình | 7 | 1 hàng trước | Chết thì nổ 3 sát thương lên cả hàng trước của bạn | Để con trâu hoặc Zombie mồi ở trước |
+| Song sinh | 7 | 2 hàng trước | Hành động 2 lần mỗi vòng | Tay cưa, Thân cảnh sát |
+| Kẻ mọc lại | 7 | 2 hàng trước | Hồi 3 máu cuối mỗi vòng | Dồn sát thương trong một vòng |
+| Mẹ ấu trùng | 7 | 1 hàng trước | Mỗi 2 vòng sinh một Ấu trùng 3 máu, đánh 1 | Giết sớm, Tay bom |
+| Kẻ trườn | 5 | 3 hàng sau | Né đòn đầu tiên | Tay vuốt cào nhiều lần |
 
 #### Mất bộ phận thì sao
 
@@ -315,7 +337,7 @@ Sau các trận 2, 4, 6, 8 và 10, người chơi chọn 1 trong 3 thẻ khả n
 | Bầy đói | Hiếm | Zombie có Thân gầy ra đòn 2 lần khi đến lượt | Mỗi đòn đó gây thêm 1 sát thương |
 | Tang lễ | Hiếm | Khi một zombie chết, đồng đội ít máu nhất hồi 2 máu | Hồi 4 |
 | Ngòi nổ | Hiếm | Zombie chết gây 1 sát thương lên một địch hàng trước | Lên cả hàng trước |
-| Xác hai lòng | Hiếm | Mỗi zombie được tính thêm 1 bộ phận thuộc hệ của thân | Thêm 2 |
+| Xác hai lòng | Hiếm | Zombie đang có combo thêm 3 máu | Thêm 6 |
 | Dậy lần nữa | Sử thi | Zombie đầu tiên chết trong trận sống lại với 1 máu | Hai con đầu tiên |
 | Thần kinh chung | Sử thi | Một lần mỗi vòng, khi một đầu có điều kiện kích hoạt, zombie ô bên cạnh cũng ra đòn | Hai lần mỗi vòng |
 | Khế ước máu | Sử thi | Thêm 5 Thịt mỗi trận, nhưng thua 2 trận là hết run. Chỉ ra khi chưa thua trận nào | Thêm 8 Thịt |
@@ -411,7 +433,7 @@ Mọi zombie phải đọc được bằng mắt: nhìn đầu biết khi nào n
 Bản thử chỉ trả lời một câu hỏi: khâu xác có đủ vui để muốn chơi lại ngay không?
 
 - **Có:** 5 đầu, 5 thân, 5 tay, 3 chân, 3 gen (Hai đầu, Đa chi, Khổng lồ), 6 trận thường, 1 trùm, cửa hàng, nhặt bộ phận, 6 khả năng cấp 1 chọn sau trận 2, 4 và 6.
-- **Chưa có:** hệ, ghép cấp, Não, độ bền, địch đột biến, khả năng cấp 2, tiến hóa, chọn đường, mở khóa, trùm ngẫu nhiên, cơ thể khởi đầu.
+- **Chưa có:** combo, ghép cấp, Não, độ bền, địch đột biến, khả năng cấp 2, tiến hóa, chọn đường, mở khóa, trùm ngẫu nhiên, cơ thể khởi đầu.
 - **Đạt khi:** người chơi thử tự bắt đầu run thứ hai, và giải thích được vì sao mình thua.
 
 ### Rủi ro

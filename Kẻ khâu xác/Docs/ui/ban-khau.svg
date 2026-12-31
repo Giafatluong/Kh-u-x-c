@@ -8,30 +8,30 @@
 <text x="376" y="31.6" font-size="21.599999999999998" fill="#eee4cf" text-anchor="middle">Về menu</text>
 <rect x="1471" y="3" width="438" height="42" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
 <text x="1690" y="32.4" font-size="24" fill="#eee4cf" text-anchor="middle">Địch: Đám dân thường</text>
-<rect x="21" y="77" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="120" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
-<rect x="21" y="293" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="120" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
-<rect x="21" y="509" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="120" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
-<rect x="233" y="77" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="332" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
-<rect x="233" y="293" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="332" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
-<rect x="233" y="509" width="198" height="204" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="332" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
-<rect x="1485" y="77" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1584" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
-<rect x="1485" y="293" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1584" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
-<rect x="1485" y="509" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1584" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
-<rect x="1697" y="77" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1796" y="187.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
-<rect x="1697" y="293" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1796" y="403.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
-<rect x="1697" y="509" width="198" height="204" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1796" y="619.4" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
+<rect x="77" y="77" width="148" height="201" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="151" y="185.9" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
+<rect x="77" y="286" width="148" height="201" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="151" y="394.9" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
+<rect x="77" y="495" width="148" height="201" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="151" y="603.9" font-size="24" fill="#2a201c" text-anchor="middle">Hàng sau</text>
+<rect x="236" y="77" width="148" height="201" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="310" y="185.9" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
+<rect x="236" y="286" width="148" height="201" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="310" y="394.9" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
+<rect x="236" y="495" width="148" height="201" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="310" y="603.9" font-size="24" fill="#2a201c" text-anchor="middle">Hàng trước</text>
+<rect x="1536" y="77" width="148" height="201" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1610" y="185.9" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
+<rect x="1536" y="286" width="148" height="201" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1610" y="394.9" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
+<rect x="1536" y="495" width="148" height="201" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1610" y="603.9" font-size="24" fill="#2a201c" text-anchor="middle">Địch trước</text>
+<rect x="1695" y="77" width="148" height="201" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1769" y="185.9" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
+<rect x="1695" y="286" width="148" height="201" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1769" y="394.9" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
+<rect x="1695" y="495" width="148" height="201" fill="#b4b9b8" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1769" y="603.9" font-size="24" fill="#2a201c" text-anchor="middle">Địch sau</text>
 <rect x="461" y="3" width="998" height="42" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
 <text x="960" y="32.4" font-size="24" fill="#eee4cf" text-anchor="middle">Trận 5/12     Trùm: Xe bọc thép     Thua 1/3</text>
 <rect x="461" y="47" width="998" height="24" fill="none" stroke="#eee4cf" stroke-width="2" stroke-dasharray="3 7" stroke-opacity="0.45"/>
@@ -47,34 +47,32 @@
 <rect x="461" y="509" width="178" height="98" fill="#6fa3c9" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
 <text x="550" y="566.4" font-size="24" fill="#2a201c" text-anchor="middle">Khả năng</text>
 <rect x="651" y="77" width="618" height="528" fill="#d9c9a3" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<rect x="667" y="131" width="128" height="88" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="731" y="183.4" font-size="24" fill="#2a201c" text-anchor="middle">Não</text>
-<rect x="851" y="131" width="218" height="88" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="960" y="183.4" font-size="24" fill="#2a201c" text-anchor="middle">Đầu</text>
-<rect x="1125" y="131" width="128" height="88" fill="#c98b5a" stroke="#7fb4dc" stroke-width="4"/>
-<text x="1189" y="183.4" font-size="24" fill="#2a201c" text-anchor="middle">Não 2</text>
-<rect x="674" y="245" width="178" height="114" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="763" y="310.4" font-size="24" fill="#2a201c" text-anchor="middle">Tay 2</text>
-<rect x="866" y="233" width="188" height="138" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="960" y="310.4" font-size="24" fill="#2a201c" text-anchor="middle">Thân</text>
-<rect x="1068" y="245" width="178" height="114" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1157" y="310.4" font-size="24" fill="#2a201c" text-anchor="middle">Tay</text>
-<rect x="667" y="399" width="158" height="58" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="746" y="436.4" font-size="24" fill="#2a201c" text-anchor="middle">Gen</text>
-<rect x="1095" y="399" width="158" height="58" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1174" y="436.4" font-size="24" fill="#2a201c" text-anchor="middle">Gen</text>
+<rect x="663" y="123" width="128" height="88" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="727" y="175.4" font-size="24" fill="#2a201c" text-anchor="middle">Não</text>
+<rect x="846" y="123" width="228" height="88" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="960" y="175.4" font-size="24" fill="#2a201c" text-anchor="middle">Đầu</text>
+<rect x="1129" y="123" width="128" height="88" fill="#c98b5a" stroke="#7fb4dc" stroke-width="4"/>
+<text x="1193" y="175.4" font-size="24" fill="#2a201c" text-anchor="middle">Não 2</text>
+<rect x="665" y="241" width="170" height="114" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="750" y="306.4" font-size="24" fill="#2a201c" text-anchor="middle">Tay 2</text>
+<rect x="891" y="243" width="138" height="110" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="960" y="306.4" font-size="24" fill="#2a201c" text-anchor="middle">Thân</text>
+<rect x="1085" y="241" width="170" height="114" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1170" y="306.4" font-size="24" fill="#2a201c" text-anchor="middle">Tay</text>
+<rect x="667" y="411" width="158" height="62" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="746" y="450.4" font-size="24" fill="#2a201c" text-anchor="middle">Gen</text>
+<rect x="1095" y="411" width="158" height="62" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1174" y="450.4" font-size="24" fill="#2a201c" text-anchor="middle">Gen</text>
 <rect x="846" y="385" width="228" height="88" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
 <text x="960" y="437.4" font-size="24" fill="#2a201c" text-anchor="middle">Chân</text>
 <rect x="661" y="485" width="598" height="112" fill="none" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
 <text x="960" y="549.4" font-size="24" fill="#2a201c" text-anchor="middle">Máu 8. Khi đồng đội chết, ném bom...</text>
-<rect x="1281" y="77" width="178" height="98" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1370" y="134.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hệ 2/3</text>
-<rect x="1281" y="185" width="178" height="98" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1370" y="242.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hệ 2/3</text>
-<rect x="1281" y="293" width="178" height="98" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1370" y="350.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hệ 2/3</text>
-<rect x="1281" y="401" width="178" height="98" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1370" y="458.4" font-size="24" fill="#eee4cf" text-anchor="middle">Hệ 2/3</text>
+<rect x="1281" y="77" width="178" height="134" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1370" y="152.4" font-size="24" fill="#eee4cf" text-anchor="middle">Combo 2/3</text>
+<rect x="1281" y="221" width="178" height="134" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1370" y="296.4" font-size="24" fill="#eee4cf" text-anchor="middle">Combo 2/3</text>
+<rect x="1281" y="365" width="178" height="134" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1370" y="440.4" font-size="24" fill="#eee4cf" text-anchor="middle">Combo 2/3</text>
 <rect x="461" y="629" width="338" height="62" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
 <text x="630" y="668.4" font-size="24" fill="#eee4cf" text-anchor="middle">Lách đi</text>
 <rect x="821" y="629" width="278" height="62" fill="#6b2a25" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>

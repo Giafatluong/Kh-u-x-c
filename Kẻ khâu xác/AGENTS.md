@@ -49,7 +49,8 @@ Một phe bác sĩ bí mật chế vũ khí sinh học và cần một loại m�
 ```
 Assets/KeKhauXac/
   Scripts/Core/          Luật chơi, C# thuần, KHÔNG được dùng UnityEngine
-    Parts.cs             Toàn bộ bộ phận và chỉ số (PartCatalog), bản cấp 2 và hệ (Families)
+    Parts.cs             Toàn bộ bộ phận và chỉ số (PartCatalog), bản cấp 2
+    Combos.cs            8 combo Đầu, Thân, Tay trên một zombie và thưởng của chúng (ComboCatalog)
     ZombieBuild.cs       Khâu, tháo, độ bền, máu tối đa, câu mô tả của một zombie. Piece là một bộ phận kèm độ bền
     Enemies.cs           Địch, đột biến, trùm, trận cuối, đội hình từng trận (Encounter)
     Abilities.cs         11 thẻ khả năng, 2 cấp, 4 tiến hóa (AbilityCatalog) và bộ thẻ đang có (AbilitySet)
@@ -72,10 +73,13 @@ Assets/KeKhauXac/
     ProfileStore.cs      Lưu Profile ra tien-trinh.json trong Application.persistentDataPath
     CardView.cs          Lá bài nhỏ và chuyển động, BattleClock
     Ui.cs                Hàm dựng giao diện, màu, kéo thả
-    Art.cs               Tìm hình theo tên file, giấy nền, tô màu giấy
+    Feel.cs              Phản ứng khi rê, nhấn, kéo, khâu, mua: phóng, nghiêng, viền sáng, nảy
+    GameController.Field.cs    Chỗ của 12 lá bài trên sân, khuôn mặt địch
+    Art.cs               Tìm hình theo tên file, giấy, xoay hình không làm mịn
+    Figure.cs            Ghép các mảnh thành một cơ thể liền, chỉ đỏ
     ArtLibrary.cs        Kiểu của Resources/ArtLibrary.asset
   Art/                   Hình gốc PNG. Thêm hay thay hình ở đây
-  Editor/ArtImporter.cs  Tách nền giấy lúc nhập hình, tự ghi Resources/ArtLibrary.asset
+  Editor/ArtImporter.cs  Nhập hình pixel, đọc điểm nối trong Art/bo-phan.json, tự ghi Resources/ArtLibrary.asset
   Tests/                 Bài kiểm tra EditMode cho Core
 ```
 
@@ -90,19 +94,21 @@ Quy tắc khi sửa code:
 - **Đồ rơi, hàng bán và gen** phải lọc món chưa mở khóa: trong run dùng `Run.DropsOf`, `ShopPool`, `GenePool`, đừng đọc thẳng `Encounter.Drops`. Bộ phận mới muốn phải mở khóa thì thêm vào `Unlocks.Locked`.
 - **Bài kiểm tra có mở giao diện** phải đổi `ProfileStore.FilePath` trước khi vào game, để không ghi đè tiến trình thật.
 - **Lớp vẽ giao diện tự viết** (kế thừa `MaskableGraphic`) phải có `[RequireComponent(typeof(CanvasRenderer))]`, thiếu thì nó không hiện mà cũng không báo lỗi.
+- **Thứ gì bấm hay kéo được** thì gắn `Feel.Tile`, `Feel.Sheet` hoặc `Feel.Card` (`Ui.Button` đã tự gắn). Thứ không bấm được thì đừng gắn. Bấm xong màn hình dựng lại, nên muốn món vừa đổi nảy lên thì ghi vào `changedSlot`, `changedPart` hoặc `changedZombie` trước khi gọi `ShowSewing`. Chuyển động dài 0,06 tới 0,15 giây và không được chặn thao tác.
 - **Đổi luật** thì thêm hoặc sửa bài kiểm tra trong `Tests/`. Chạy ở Window > General > Test Runner > EditMode.
 - Code C# tương thích C# 9 và .NET Standard 2.1. Tên trong code là tiếng Anh, chữ hiển thị và chú thích là tiếng Việt có dấu, lưu UTF-8.
 - Không sửa tay các file `.csproj`, `.slnx`, `.meta`, và không đụng vào `Library/`, `Temp/`, `Logs/`.
 
 ## Hình vẽ
 
-- Thả PNG vào đúng thư mục trong `Art/` với đúng tên thì game tự nhận, không cần sửa code. Thiếu hình thì game vẽ mảnh màu như cũ.
-- Hình bộ phận trùng tên với mã trong `Parts.cs`, ví dụ `head_dog`. Hình địch theo bảng trong `Art.cs`.
-- Còn thiếu: `head_hooded`, `head_wolf`, `head_doctor`, `torso_beast`, `torso_soldier`, `torso_rotting`, `arm_rot`, `arm_hook`, `arm_digger`, `leg_centipede`, `leg_spring`, `gene_split`, `gene_parasite`, `gene_hybrid`, `gene_unstable`, `gene_two_brains`, `gene_two_torsos`, `gene_four_legs`, `arm_saw`, `brain_hound`, `brain_butcher`, `brain_hunter`, `brain_soldier`, `brain_avenger`, `mutant_sawyer`, `mutant_skull_chewer`, `mutant_gnaw_dog`, `mutant_brain_sucker`, `mutant_injector`, `boss_morgue_director`, `boss_pack_leader`, `boss_armored_truck`, `boss_releaser`, `boss_failed_superhuman`, `boss_scientist`. Đệ trong trận cuối dùng chung hình với trùm của nó.
-- Bộ phận cấp 2 dùng chung hình với cấp 1.
-- Hình bộ phận và địch phải là nét mực đậm trên nền giấy sáng, hình vuông. Lúc nhập, phần sáng thành trong suốt và hình được cắt sát. File gốc không bị sửa.
-- Địch quay mặt sang trái. Tay thì đầu bị cắt ở bên trái, bàn tay ở bên phải. Riêng Tay vuốt đang vẽ ngược nên code lật lại.
-- Mảnh có nền giấy thì tô bằng `Paint`, đừng gán `image.color`.
+- Bộ hình pixel art do Phát duyệt ngày 30/12/2026. Bản gốc và hướng dẫn ở `ArtSource/pixel/` (đọc `HUONG-DAN.md`), hình nét mực cũ cất ở `ArtSource/cu/`. Cả hai nằm ngoài `Assets`.
+- Đổi hình thì chép PNG đè lên file cùng tên trong `Art/`, và chép cả `bo-phan.json` vào `Art/` nếu cỡ hình hay điểm nối đổi. Không cần sửa code.
+- `ArtImporter` giữ nguyên màu, cỡ và viền: Point, không nén, không mipmap, Full Rect. Đừng cắt hay phóng PNG, vì điểm nối tính theo đúng cỡ hình.
+- Một điểm ảnh bằng 2 điểm giao diện. Phóng hình thì theo bội số của nửa điểm, `Art.Picture` đã lo việc này.
+- `Figure.cs` ghép cơ thể liền theo điểm nối, cho cả zombie lẫn địch. Chỉ đỏ chỉ có trên zombie. Mỗi Tay vẽ thành một cặp, chỉ là hình, luật không đổi. Trùm hình người có mảnh tay trái và tay phải riêng, cao 132 điểm ảnh, và mỗi bản Nhà khoa học có đủ mảnh riêng (sửa 31/12/2026). Chưa gắn Chân thì vẽ `leg_normal`, hỏng Chân thì `leg_broken`.
+- Hình bộ phận trùng tên với mã trong `Parts.cs`. Hình địch theo bảng trong `Art.cs`. Địch thường là người sống, dùng các mảnh `enemy_*`. Dân thường và Y tá có 4 khuôn mặt, chọn theo trận và ô (`FaceOf`), không bốc ngẫu nhiên lúc vẽ. Thêm mặt thì thêm mục `_5`, `_6` vào `bo-phan.json`.
+- Lá bài: `CardPaper` cho lá bài đúng cỡ, `Page` cho trang giấy lớn (dựng từ hạt giấy của lá bài, không kéo giãn), `Scrap` cho mảnh giấy nhỏ. Mảnh có giấy thì tô bằng `Paint`, đừng gán `image.color`.
+- Bộ phận cấp 2 dùng chung hình với cấp 1. Đệ trong trận cuối dùng chung hình với trùm của nó. Hiện không thiếu hình nào.
 - `Resources/ArtLibrary.asset` do code tự ghi, đừng sửa tay, nhưng phải commit cùng `Art/` và các file `.meta`.
 
 ## Luật trận dễ làm sai
@@ -112,13 +118,15 @@ Quy tắc khi sửa code:
 - Con chết được gỡ khỏi sân trước, rồi mới chạy hiệu ứng "khi đồng đội chết".
 - Khi một zombie của người chơi chết, chạy theo thứ tự: Giám đốc nhà xác hồi máu, Ngòi nổ, Tang lễ, rồi Nhịp đập hoặc Dậy lần nữa. Xong mới tới con "khi đồng đội chết" và mới xét thắng thua. Con sống lại vẫn tính là đã chết. Thân phân hủy chạy trước Ngòi nổ. Zombie mồi (Phân đôi, Đại đói, Tay đào mộ) chỉ được gọi ra khi mọi con chết đã xử lý xong.
 - Máu và sát thương đã cộng khả năng thì lấy qua `AbilitySet.MaxHpOf` và `AbilitySet.Boost`, đừng cộng lại ở giao diện.
-- Cuối vòng chạy theo thứ tự: hồi máu, tự mất máu (trùm, Tay thối, Bom dịch hạch, Ký sinh), hệ Thối rữa, gọi thêm địch hoặc khâu lại đệ (vòng 3, 6, 9), dụng cụ của Nhà khoa học (mỗi 3 vòng), rồi mất máu từ vòng 11.
+- Cuối vòng chạy theo thứ tự: hồi máu, tự mất máu (trùm, Tay thối, Bom dịch hạch, Ký sinh), gọi thêm địch hoặc khâu lại đệ (vòng 3, 6, 9), dụng cụ của Nhà khoa học (mỗi 3 vòng), rồi mất máu từ vòng 11.
 - Độ bền: Đầu thường, Tay cào, Chân cột là 3, Đầu, Tay, Chân khác là 2, Não là 1. Thân và Gen không mòn. Trúng đòn của địch đột biến thì phần bị nhắm mất 2, Dao mổ trừ 1 ở mọi phần. Zombie chết trong trận thì hết trận mất thêm 1 ở một phần ngẫu nhiên. Về 0 thì hỏng nhưng vẫn còn trên zombie, vá 1 Thịt được 1 độ bền. Đòn bị né hoặc bị chặn thì không làm mòn.
 - Mất Đầu thì ra đòn khi đến lượt vào mục tiêu ngẫu nhiên, mất Tay thì cắn 1 sát thương, mất Chân thì đi cuối vòng từ vòng sau, mất Não thì đánh theo Tay. Có hai cái cùng loại thì cái mọc thêm bị trước.
 - Lính tiêm tắt 1 gen và Vaccine vô hiệu Đầu tới hết trận, cả hai không trừ độ bền.
 - `Battle` không được sửa zombie của người chơi. Nó ghi vào `Fighter.Worn`, còn `Run.Fight` mới trừ độ bền thật. Vẽ lá bài trong trận thì dùng `Fighter.Build`, đừng dùng bầy hiện tại.
 - Đánh ngẫu nhiên (mất Đầu, gen Hai đầu) thắng Não. Não không đổi mục tiêu của đòn hồi máu. Não không tìm được ai thì đánh theo Tay.
-- Hệ đếm lúc vào trận trên cả bầy, đủ 3 thì có thưởng, bộ phận hỏng không tính.
+- Combo tính riêng từng zombie và chỉ thưởng cho con đó. Phải đủ đúng Đầu, Thân, Tay còn dùng được, bản cấp 2 cũng tính. Hỏng một phần giữa trận là mất combo, riêng số đòn chặn đã nhận thì còn. Đọc combo qua `ZombieBuild.Combos`. Kết quả được nhớ lại, nên chỗ nào trong `ZombieBuild` đổi bộ phận hay độ bền thì phải xóa `combos`.
+- Tài riêng của địch là các trường trong `EnemyDef` (`Guards`, `Regen`, `Rally`, `DeathBlast`, `Corrodes`...), câu cho người chơi đọc nằm ở `Trait`. Địch đột biến không phá riêng loại nào thì đặt `Mutated`, đừng coi `IsMutant` là luôn có `Breaks`. `Rally` không cộng dồn. Xác phình nổ ngay khi bị gỡ khỏi sân, trước Chuỗi xác nổ và Đại đói, và không né hay chặn được.
+- Sát thương cộng thêm theo chặng nằm ở `Encounter.BonusDamage`, tính cả trùm. Câu tả đòn lấy qua `EnemyDef.CardText(bonusDamage)` để số trên màn hình đúng với trận.
 - Xe bọc thép giảm 2 sát thương mỗi đòn, có thể còn 0. Bầy chỉ có đòn 2 sát thương thì không hạ được nó.
 - Mỗi con kích hoạt tối đa 5 lần mỗi vòng.
 - Gen Hai thân: con đó chiếm cả ô trước và ô sau, trúng cả đòn hàng trước lẫn đòn hàng sau. `Run.IsBlocked` cho biết ô bị chiếm.
@@ -128,12 +136,13 @@ Quy tắc khi sửa code:
 
 ## Đã có
 
-- Đủ bộ phận theo GDD: 8 đầu (thường, chó, y tá, lính, nát, trùm đầu, sói, bác sĩ), 8 thân (gầy, thường, béo, cảnh sát, y tế, thú, lính, phân hủy), 9 tay (cào, bom, súng, kim tiêm, vuốt, cưa, thối, móc, đào mộ), 5 chân (chó, nhện, cột, rết, lò xo), 10 gen (Hai đầu, Đa chi, Khổng lồ, Phân đôi, Ký sinh, Lai tạp, Bất ổn, Hai não, Hai thân, Bốn chân), 5 não (chó săn, đồ tể, thợ săn, lính, báo thù). Não bán từ sau trùm đầu tiên, Tay cưa chỉ rơi ra từ Lính cưa.
-- Độ bền và vá, 4 hệ (Thối rữa, Quân đội, Y tế, Thú hoang), ghép 3 bộ phận giống nhau trong kho thành cấp 2.
+- Đủ bộ phận theo GDD: 8 đầu (thường, chó, y tá, lính, nát, trùm đầu, sói, bác sĩ), 8 thân (gầy, thường, béo, cảnh sát, y tế, thú, lính, phân hủy), 9 tay (cào, bom, súng, kim tiêm, vuốt, cưa, thối, móc, đào mộ), 5 chân (chó, nhện, cột, rết, lò xo), 9 gen (Hai đầu, Đa chi, Khổng lồ, Phân đôi, Ký sinh, Lai tạp, Bất ổn, Hai não, Hai thân), 5 não (chó săn, đồ tể, thợ săn, lính, báo thù). Não bán từ sau trùm đầu tiên, Tay cưa chỉ rơi ra từ Lính cưa.
+- Độ bền và vá, 8 combo (Thiện xạ, Chó điên, Ca trực cuối, Đội phá cửa, Gai thịt, Ổ dịch, Sói đói, Phòng mổ), ghép 3 bộ phận giống nhau trong kho thành cấp 2.
 - Một run gồm 12 trận, chia 3 chặng, trùm ở trận 4, 8 và 12. Thua 3 trận là hết run, thua trùm thì đánh lại trùm đó.
 - Trùm chặng 1: Cảnh sát trưởng, Giám đốc nhà xác, Con đầu đàn. Chặng 2: Xe bọc thép, Kẻ thả mẫu, Siêu nhân thất bại. Chặng 3: Nhà khoa học mang Vaccine, Khí hoặc Dao mổ. Run đầu trùm cố định, các run sau không gặp lại trùm chặng 1 và 2 của run trước.
 - Trước mỗi trận thường chọn 1 trong 2 điểm đến. Từ trận 3 có một điểm khó, nhặt nhiều hơn và có lọ gen.
-- Địch đột biến từ chặng 2: Lính cưa phá Tay, Kẻ nhai sọ phá Đầu, Chó gặm phá Chân, Kẻ hút não phá Não, Lính tiêm tắt Gen. Thắng thì nhặt thêm 1 món.
+- 11 loại địch thường: Dân thường, Cảnh sát, Thợ săn, Y tá, Lính phun lửa, Lính, Lính khiên (đỡ đòn cho con phía sau), Đồ tể (chém con nhiều máu nhất), Lính bắn tỉa (bắn con ít máu nhất), Lính khử trùng (cả hàng sau), Sĩ quan (đồng đội đánh mạnh thêm 1).
+- 11 loại địch đột biến từ chặng 2, mỗi trận 2 con, chặng 3 là 3 con, không trùng nhau trong một trận: Lính cưa phá Tay, Kẻ nhai sọ phá Đầu, Chó gặm phá Chân, Kẻ hút não phá Não, Lính tiêm tắt Gen, Xác phình (chết thì nổ), Kẻ phun axit (ăn mòn ngẫu nhiên), Song sinh (2 lượt), Kẻ mọc lại (hồi 3), Mẹ ấu trùng (mỗi 2 vòng sinh một Ấu trùng), Kẻ trườn (né đòn đầu). Thắng thì nhặt thêm 1 món.
 - Cửa hàng 10 Thịt mỗi trận, đổi hàng, mua zombie cơ bản. Nhặt bộ phận sau trận thắng.
 - Chọn 1 trong 3 khả năng sau trận 2, 4, 6, 8 và 10. Lấy lại thẻ đã có thì lên cấp 2. Thường: Khí độc, Da dày, Móng bẩn, Chỉ thừa. Hiếm: Bầy đói, Tang lễ, Ngòi nổ, Xác hai lòng. Sử thi: Dậy lần nữa, Thần kinh chung, Khế ước máu (chỉ ra khi chưa thua trận nào). Tỉ lệ 70/25/5, sau trùm là 0/70/30, vừa thua thì chỉ ra thẻ Thường. Đổi thẻ 2 lần mỗi run, bỏ qua thì trận kế thêm 3 Thịt.
 - 4 tiến hóa, tự chạy ở đầu trận khi thẻ cấp 2 và có bộ phận đi kèm trong bầy: Khí độc với Tay bom thành Bom dịch hạch, Bầy đói với Tay cào thành Đại đói, Ngòi nổ với Thân béo thành Chuỗi xác nổ, Dậy lần nữa với Đầu y tá thành Nghĩa địa bất tử.
@@ -145,7 +154,7 @@ Quy tắc khi sửa code:
 - Trận đấu có tạm dừng, 2x, bỏ qua, xem lại và bảng số liệu.
 - Menu chính: Run mới, Sổ khâu xác, Thoát, và hình cơ thể thật của bạn với 5 mảnh ẩn. Có run đang dở thì có thêm nút Chơi tiếp.
 - Âm thanh: mỗi loại kích hoạt một tiếng riêng, chuỗi kích hoạt nối tiếp thì cao giọng dần. Tắt bật bằng nút ở góc trên bên trái.
-- ADN: thắng một trận được 1, hạ trùm được 3. Dùng trong sổ để mở khóa 21 bộ phận, từ run sau mới có. Mở rồi thì giữ mãi. Tiến trình lưu từ trước khi có ADN được giữ mọi món từng có (`Profile.Prepare`).
+- ADN: thắng một trận được 1, hạ trùm được 3. Dùng trong sổ để mở khóa 20 bộ phận, từ run sau mới có. Mở rồi thì giữ mãi. Tiến trình lưu từ trước khi có ADN được giữ mọi món từng có (`Profile.Prepare`).
 - Sổ khâu xác: trang Mảnh ẩn và 6 trang bộ phận. Món chưa mở khóa là bóng đen, vẫn cho xem tác dụng, kèm giá ADN. Bộ phận mới trong `PartCatalog.All` tự vào sổ, địch mới có đồ rơi thì thêm vào `Codex.Droppers`.
 
 ## Chưa có
@@ -156,11 +165,14 @@ Các hình còn thiếu ghi ở mục Hình vẽ.
 
 ## Những chỗ code tự chọn, Phát chưa chốt
 
+- Phát bỏ thưởng hệ và thay bằng combo (31/12/2026): đủ bộ thì riêng con đó được thưởng. Ví dụ Đầu chó, Thân thú, Tay vuốt đã được Phát đồng ý. 7 bộ còn lại, tên, hiệu ứng và con số là code tự chọn, nằm trong `Combos.cs`.
+- Gen Lai tạp và thẻ Xác hai lòng từng dựa vào hệ, nay đổi tác dụng và Phát đã chốt giữ (31/12/2026): Lai tạp cho combo chỉ cần 2 trong 3 bộ phận, Xác hai lòng cho zombie đang có combo thêm 3 máu (cấp 2 là 6).
+- Phát thấy quân ta quá mạnh và muốn thêm địch, đột biến (31/12/2026). 5 địch thường, 6 đột biến, số con mỗi trận và mọi con số là code tự chọn. Kèm theo đó, từ chặng 3 mọi đòn của địch mạnh thêm 1, trận cuối thêm 2. Bot chơi cẩn thận từ thắng khoảng 80% số run xuống khoảng 60%.
 - Địch thường có thêm 5 máu ở chặng 2 và 14 máu ở chặng 3. Ở trận cuối, Nhà khoa học, hai đệ và địch được gọi thêm có thêm 30 máu. GDD không có luật này, thêm vào vì thiếu nó thì quá dễ.
-- Bộ có sẵn từ đầu và 21 món phải mở khóa. Giá 4 ADN, gen 6 ADN. Mở hết cần 98 ADN, khoảng 5 tới 6 run thắng. GDD nói ADN mở cả khả năng, nhưng Phát mới chốt phần bộ phận nên 11 thẻ khả năng vẫn có sẵn hết.
+- Bộ có sẵn từ đầu và 20 món phải mở khóa. Giá 4 ADN, gen 6 ADN. Mở hết cần 92 ADN, khoảng 5 tới 6 run thắng. GDD nói ADN mở cả khả năng, nhưng Phát mới chốt phần bộ phận nên 11 thẻ khả năng vẫn có sẵn hết.
 - Đánh lại trận cuối để xem kết kia thì không được ADN lần nữa.
 - Ghép cấp là một nút bấm, không tự ghép. Chỉ ghép những bản nằm trong kho, bản mòn nhất dùng trước, bản cấp 2 ra còn mới. Tay vuốt cấp 2 cào thêm 1 lần, tay khác mạnh thêm 1.
-- Tay cưa làm yếu cộng dồn, nhưng đòn của địch thấp nhất còn 1. Tay cưa có 2 độ bền và không thuộc hệ nào.
+- Tay cưa làm yếu cộng dồn, nhưng đòn của địch thấp nhất còn 1. Tay cưa có 2 độ bền.
 - Bác sĩ điên giới hạn 3 zombie và Võ sĩ 5 zombie, tính theo số con chứ không khóa ô. Zombie cơ bản của Bác sĩ điên có sẵn hai Tay cào.
 - Nhà khoa học trận cuối rút máu của đệ còn nhiều máu nhất.
 - Tháo bộ phận tự do, không hỏng gì. GDD còn để mở câu hỏi này.
@@ -170,7 +182,8 @@ Các hình còn thiếu ghi ở mục Hình vẽ.
 - Tay móc kéo địch lên ô trống hàng trước, hết ô trống thì đổi chỗ với con đứng trước nó.
 - Tay đào mộ cấp 2 gọi mồi 3 máu. Zombie mồi tính vào giới hạn số zombie của cơ thể khởi đầu.
 - Bất ổn chỉ đổi Đầu chính, và Đầu đổi ra luôn là loại khác. Đầu đã hỏng thì không đổi.
-- Bốn chân có cả chân nhanh lẫn chân chậm thì đi như thường.
+- Phát đã bỏ gen Bốn chân (30/12/2026). File lưu cũ có gen này vẫn mở được: gen biến mất, bộ Chân thứ hai về kho, ai đã mở khóa thì được trả 6 ADN.
+- Mô tả đòn của địch hiện khi rê chuột vào lá bài, không còn in sẵn trên lá bài.
 - Thần kinh chung chọn con cùng hàng ở ô sát trên, không có thì ô sát dưới.
 - Đòn yếu đi vì Phân đôi hay Hai não thì thấp nhất còn 1, và không ảnh hưởng đòn hồi máu.
 - Đội hình và quân số địch từng trận. Chỉ số từng con lấy theo GDD.
