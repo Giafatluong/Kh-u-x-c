@@ -13,6 +13,7 @@
 
 - **Antigravity lo git:** tạo kho, commit, nhánh, đẩy lên mạng, `.gitignore`.
 - **Claude lo code** trong `Assets/KeKhauXac/`, cùng với file này và `Docs/`. Claude không đụng tới git.
+- **Codex làm việc Phát giao riêng**, mỗi việc một file trong `Docs/giao-viec/`. Chỉ sửa những file mà file giao việc cho phép. Trong lúc đó Claude không sửa code, xong thì Claude đọc lại.
 - Hai bên không sửa code cùng lúc. Antigravity thấy lỗi trong code thì báo Phát, hoặc chỉ sửa khi Phát bảo.
 - Commit khi Claude đã báo xong một phần, để mỗi commit là một bản chạy được.
 
@@ -143,7 +144,7 @@ Quy tắc khi sửa code:
 - Trước mỗi trận thường chọn 1 trong 2 điểm đến. Từ trận 3 có một điểm khó, nhặt nhiều hơn và có lọ gen.
 - 11 loại địch thường: Dân thường, Cảnh sát, Thợ săn, Y tá, Lính phun lửa, Lính, Lính khiên (đỡ đòn cho con phía sau), Đồ tể (chém con nhiều máu nhất), Lính bắn tỉa (bắn con ít máu nhất), Lính khử trùng (cả hàng sau), Sĩ quan (đồng đội đánh mạnh thêm 1).
 - 11 loại địch đột biến từ chặng 2, mỗi trận 2 con, chặng 3 là 3 con, không trùng nhau trong một trận: Lính cưa phá Tay, Kẻ nhai sọ phá Đầu, Chó gặm phá Chân, Kẻ hút não phá Não, Lính tiêm tắt Gen, Xác phình (chết thì nổ), Kẻ phun axit (ăn mòn ngẫu nhiên), Song sinh (2 lượt), Kẻ mọc lại (hồi 3), Mẹ ấu trùng (mỗi 2 vòng sinh một Ấu trùng), Kẻ trườn (né đòn đầu). Thắng thì nhặt thêm 1 món.
-- Cửa hàng 10 Thịt mỗi trận, đổi hàng, mua zombie cơ bản. Nhặt bộ phận sau trận thắng.
+- Cửa hàng 10 Thịt mỗi trận, đổi hàng, mua zombie cơ bản. Kéo một bộ phận từ kho vào ô Bán lại để nhận 1 Thịt, trừ Gen và bộ phận đã hỏng. Nhặt bộ phận sau trận thắng.
 - Chọn 1 trong 3 khả năng sau trận 2, 4, 6, 8 và 10. Lấy lại thẻ đã có thì lên cấp 2. Thường: Khí độc, Da dày, Móng bẩn, Chỉ thừa. Hiếm: Bầy đói, Tang lễ, Ngòi nổ, Xác hai lòng. Sử thi: Dậy lần nữa, Thần kinh chung, Khế ước máu (chỉ ra khi chưa thua trận nào). Tỉ lệ 70/25/5, sau trùm là 0/70/30, vừa thua thì chỉ ra thẻ Thường. Đổi thẻ 2 lần mỗi run, bỏ qua thì trận kế thêm 3 Thịt.
 - 4 tiến hóa, tự chạy ở đầu trận khi thẻ cấp 2 và có bộ phận đi kèm trong bầy: Khí độc với Tay bom thành Bom dịch hạch, Bầy đói với Tay cào thành Đại đói, Ngòi nổ với Thân béo thành Chuỗi xác nổ, Dậy lần nữa với Đầu y tá thành Nghĩa địa bất tử.
 - 6 cơ thể khởi đầu: Người đào mộ, Lính cứu hỏa, Bác sĩ điên, Người nuôi thú, Y tá trực đêm, Võ sĩ. Mở dần theo tiến trình.

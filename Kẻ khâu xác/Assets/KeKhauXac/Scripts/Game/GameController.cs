@@ -529,14 +529,32 @@ namespace KeKhauXac.Game
                 };
             }
 
-            Ui.Button(root, $"Zombie cơ bản\n{RunRules.BasicZombiePrice} Thịt", 1310, y, 280, 104, () =>
+            Ui.Button(root, $"Zombie cơ bản\n{RunRules.BasicZombiePrice} Thịt", 1310, y, 186, 104, () =>
             {
                 int index = run.BuyZombie();
                 if (index >= 0) { selected = index; changedZombie = true; }
                 ShowSewing();
-            }, size: 22).interactable = run.CanBuyZombie;
-            Ui.Button(root, $"Đổi hàng\n{RunRules.RerollPrice} Thịt", 1610, y, 280, 104, () => { run.Reroll(); ShowSewing(); }, Ui.EmptySlot, 22)
+            }, size: 20).interactable = run.CanBuyZombie;
+            Ui.Button(root, $"Đổi hàng\n{RunRules.RerollPrice} Thịt", 1506, y, 186, 104, () => { run.Reroll(); ShowSewing(); }, Ui.EmptySlot, 20)
                 .interactable = run.CanReroll;
+
+            var sell = Ui.Panel("Sell", root, 1702, y, 186, 104, Ui.EmptySlot);
+            Ui.Label(sell.transform, "Bán lại", 4, 6, 178, 34, 20, Ui.Light, style: FontStyle.Bold);
+            Ui.Label(sell.transform, $"Kéo đồ trong kho\nvào đây: {RunRules.SellPrice} Thịt", 4, 40, 178, 56, 16, Ui.Light);
+            var zone = sell.gameObject.AddComponent<DropZone>();
+            zone.Accepts = payload => payload is Piece piece && run.CanSell(piece);
+            zone.Dropped = payload =>
+            {
+                if (!(payload is Piece piece)) return;
+                if (run.Sell(piece))
+                {
+                    Sounds.Play(Sound.Buy);
+                    ShowSewing();
+                }
+                else if (piece.Part.Kind == PartKind.Gene) hintLine.text = "Gen không bán được.";
+                else if (piece.IsWorn && piece.Durability == 0) hintLine.text = "Bộ phận đã hỏng thì không bán được.";
+            };
+            Feel.Tile(sell).OnlyDrops = true;
         }
 
         Image DrawPartTile(string name, Transform parent, PartDef part, string title, float x, float y, float width, float height, bool enabled, float footer = 0)

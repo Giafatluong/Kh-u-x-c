@@ -95,10 +95,13 @@
 <text x="959" y="804.4" font-size="24" fill="#2a201c" text-anchor="middle">Món: 3 Thịt</text>
 <rect x="1073" y="745" width="208" height="102" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
 <text x="1177" y="804.4" font-size="24" fill="#2a201c" text-anchor="middle">Món: 3 Thịt</text>
-<rect x="1311" y="745" width="278" height="102" fill="#6b2a25" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1450" y="804.4" font-size="24" fill="#eee4cf" text-anchor="middle">Zombie cơ bản</text>
-<rect x="1611" y="745" width="278" height="102" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
-<text x="1750" y="804.4" font-size="24" fill="#eee4cf" text-anchor="middle">Đổi hàng</text>
+<rect x="1311" y="745" width="184" height="102" fill="#6b2a25" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1403" y="789.5" font-size="24" fill="#eee4cf" text-anchor="middle">Zombie cơ</text>
+<text x="1403" y="819.3" font-size="24" fill="#eee4cf" text-anchor="middle">bản</text>
+<rect x="1507" y="745" width="184" height="102" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1599" y="804.4" font-size="24" fill="#eee4cf" text-anchor="middle">Đổi hàng</text>
+<rect x="1703" y="745" width="184" height="102" fill="#403834" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
+<text x="1795" y="804.4" font-size="24" fill="#eee4cf" text-anchor="middle">Bán lại</text>
 <rect x="11" y="865" width="1898" height="210" fill="#2c2624" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
 <rect x="21" y="873" width="161" height="92" fill="#c98b5a" stroke="#eee4cf" stroke-width="2" stroke-opacity="0.45"/>
 <text x="101.5" y="927.4" font-size="24" fill="#2a201c" text-anchor="middle">Bộ phận</text>

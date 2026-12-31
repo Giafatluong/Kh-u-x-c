@@ -190,8 +190,9 @@ Kho, cửa hàng, bầy và địch nằm chung một màn hình, theo GDD. Đâ
 | Khung cửa hàng | 10, 736 | 1900 x 120 |  | Đã có |  |
 | Thịt | 24, 744 | 166 x 104 |  | Đề xuất | Số to ngay cạnh hàng bán, thay cho chữ Cửa hàng |
 | Món bán | 200, 744 | 210 x 104 | 5 ô, bước ngang 218 | Đã có |  |
-| Nút Zombie cơ bản | 1310, 744 | 280 x 104 |  | Đã có |  |
-| Nút Đổi hàng | 1610, 744 | 280 x 104 |  | Đã có |  |
+| Nút Zombie cơ bản | 1310, 744 | 186 x 104 |  | Đã có |  |
+| Nút Đổi hàng | 1506, 744 | 186 x 104 |  | Đã có |  |
+| Ô Bán lại | 1702, 744 | 186 x 104 |  | Đã có |  |
 | Khung kho | 10, 864 | 1900 x 212 |  | Đã có |  |
 | Ô kho | 20, 872 | 163 x 94 | 22 ô, bước ngang 171, dọc 102 | Đã có | Quá 22 loại thì thu nhỏ còn 16 cột, ô rộng 110 |
 <!-- /khung -->

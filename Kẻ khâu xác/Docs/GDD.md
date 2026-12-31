@@ -1,6 +1,6 @@
 > Bản chép ngày 30/12/2026 từ bản gốc: https://claude.ai/artifact/VEd2fwuMQxfEG663EhSy73
 > Sửa luật thì sửa ở bản gốc, file này không tự cập nhật. Sơ đồ trong bản gốc chỉ còn lại chú thích ở đây.
-> Khác bản gốc: đã bỏ gen Bốn chân theo lời Phát ngày 30/12/2026, thay thưởng hệ bằng combo và thêm địch, đột biến theo lời Phát ngày 31/12/2026.
+> Khác bản gốc: đã bỏ gen Bốn chân theo lời Phát ngày 30/12/2026, thay thưởng hệ bằng combo, thêm địch, đột biến và cho bán lại bộ phận trong kho theo lời Phát ngày 31/12/2026.
 > Phần nào đã có trong code, phần nào chưa: xem `AGENTS.md`.
 
 # GDD: Kẻ Khâu Xác
@@ -369,6 +369,9 @@ Mỗi trận người chơi nhận 10 Thịt, đủ cho khoảng 3 lần mua, n�
 | Đổi toàn bộ hàng bán | 1 |
 | Mua một Não | 4 |
 | Vá 1 độ bền | 1 |
+| Bán lại một bộ phận trong kho | nhận 1 |
+
+Gen và bộ phận đã hỏng không bán được.
 
 Cửa hàng bày 5 món. Run bắt đầu với 2 zombie cơ bản.
 

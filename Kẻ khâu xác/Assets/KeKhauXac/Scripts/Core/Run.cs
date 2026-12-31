@@ -22,6 +22,7 @@ namespace KeKhauXac.Core
         /// <summary>Số trận thua tối đa khi có Khế ước máu.</summary>
         public const int PactMaxLosses = 2;
         public const int RerollPrice = 1;
+        public const int SellPrice = 1;
         public const int BasicZombiePrice = 4;
         /// <summary>Cửa hàng bán Chân từ trận này (tính từ 1).</summary>
         public const int LegsFromFight = 3;
@@ -351,6 +352,18 @@ namespace KeKhauXac.Core
         }
 
         // ---------- Cửa hàng ----------
+
+        public bool CanSell(Piece piece) =>
+            Phase == RunPhase.Sewing && piece.Part != null && piece.Part.Kind != PartKind.Gene &&
+            (piece.Part.Durability == 0 || piece.Durability > 0) && CountOf(piece) > 0;
+
+        public bool Sell(Piece piece)
+        {
+            if (!CanSell(piece)) return false;
+            TakeFromStash(piece);
+            Meat += RunRules.SellPrice;
+            return true;
+        }
 
         public bool CanBuy(int shopIndex) =>
             Phase == RunPhase.Sewing && shop[shopIndex] != null && Meat >= RunRules.PriceOf(shop[shopIndex]);
