@@ -1,0 +1,3012 @@
+{
+ "images": {
+  "arm_bomb": {
+   "folder": "Parts/Arms",
+   "size": [
+    14,
+    44
+   ],
+   "joints": {
+    "shoulder": [
+     10,
+     0
+    ]
+   }
+  },
+  "arm_claw": {
+   "folder": "Parts/Arms",
+   "size": [
+    13,
+    38
+   ],
+   "joints": {
+    "shoulder": [
+     12,
+     0
+    ]
+   }
+  },
+  "arm_digger": {
+   "folder": "Parts/Arms",
+   "size": [
+    14,
+    47
+   ],
+   "joints": {
+    "shoulder": [
+     12,
+     0
+    ]
+   }
+  },
+  "arm_gun": {
+   "folder": "Parts/Arms",
+   "size": [
+    13,
+    43
+   ],
+   "joints": {
+    "shoulder": [
+     12,
+     0
+    ]
+   }
+  },
+  "arm_hook": {
+   "folder": "Parts/Arms",
+   "size": [
+    14,
+    47
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "arm_rot": {
+   "folder": "Parts/Arms",
+   "size": [
+    13,
+    41
+   ],
+   "joints": {
+    "shoulder": [
+     12,
+     0
+    ]
+   }
+  },
+  "arm_saw": {
+   "folder": "Parts/Arms",
+   "size": [
+    19,
+    47
+   ],
+   "joints": {
+    "shoulder": [
+     18,
+     0
+    ]
+   }
+  },
+  "arm_syringe": {
+   "folder": "Parts/Arms",
+   "size": [
+    12,
+    43
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "arm_talon": {
+   "folder": "Parts/Arms",
+   "size": [
+    16,
+    44
+   ],
+   "joints": {
+    "shoulder": [
+     15,
+     0
+    ]
+   }
+  },
+  "boss_armored_truck": {
+   "folder": "Enemies",
+   "size": [
+    70,
+    55
+   ]
+  },
+  "boss_failed_superhuman_arm": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    25,
+    64
+   ],
+   "joints": {
+    "shoulder": [
+     24,
+     0
+    ]
+   }
+  },
+  "boss_failed_superhuman_arm_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    22,
+    64
+   ],
+   "joints": {
+    "shoulder": [
+     21,
+     0
+    ]
+   }
+  },
+  "boss_failed_superhuman_head": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    36,
+    40
+   ],
+   "joints": {
+    "neck": [
+     16,
+     39
+    ]
+   }
+  },
+  "boss_failed_superhuman_leg": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    57,
+    52
+   ],
+   "joints": {
+    "waist": [
+     28,
+     0
+    ]
+   }
+  },
+  "boss_failed_superhuman_torso": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    51,
+    46
+   ],
+   "joints": {
+    "neck": [
+     24,
+     5
+    ],
+    "shoulder_left": [
+     1,
+     3
+    ],
+    "shoulder_right": [
+     50,
+     3
+    ],
+    "waist": [
+     24,
+     46
+    ]
+   }
+  },
+  "boss_morgue_director_arm": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    23,
+    42
+   ],
+   "joints": {
+    "shoulder": [
+     22,
+     0
+    ]
+   }
+  },
+  "boss_morgue_director_arm_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    14,
+    62
+   ],
+   "joints": {
+    "shoulder": [
+     13,
+     0
+    ]
+   }
+  },
+  "boss_morgue_director_head": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    28,
+    33
+   ],
+   "joints": {
+    "neck": [
+     12,
+     32
+    ]
+   }
+  },
+  "boss_morgue_director_leg": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    44,
+    21
+   ],
+   "joints": {
+    "waist": [
+     22,
+     0
+    ]
+   }
+  },
+  "boss_morgue_director_torso": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    39,
+    78
+   ],
+   "joints": {
+    "neck": [
+     20,
+     -1
+    ],
+    "shoulder_left": [
+     14,
+     3
+    ],
+    "shoulder_right": [
+     34,
+     2
+    ],
+    "waist": [
+     20,
+     78
+    ]
+   }
+  },
+  "boss_pack_leader_arm": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    25,
+    73
+   ],
+   "joints": {
+    "shoulder": [
+     24,
+     0
+    ]
+   }
+  },
+  "boss_pack_leader_arm_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    22,
+    72
+   ],
+   "joints": {
+    "shoulder": [
+     21,
+     0
+    ]
+   }
+  },
+  "boss_pack_leader_head": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    43,
+    38
+   ],
+   "joints": {
+    "neck": [
+     21,
+     37
+    ]
+   }
+  },
+  "boss_pack_leader_leg": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    62,
+    61
+   ],
+   "joints": {
+    "waist": [
+     30,
+     0
+    ]
+   }
+  },
+  "boss_pack_leader_torso": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    43,
+    42
+   ],
+   "joints": {
+    "neck": [
+     19,
+     8
+    ],
+    "shoulder_left": [
+     -1,
+     -1
+    ],
+    "shoulder_right": [
+     42,
+     0
+    ],
+    "waist": [
+     19,
+     42
+    ]
+   }
+  },
+  "boss_police_chief_arm": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    22,
+    77
+   ],
+   "joints": {
+    "shoulder": [
+     21,
+     0
+    ]
+   }
+  },
+  "boss_police_chief_arm_empty": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    20,
+    62
+   ],
+   "joints": {
+    "shoulder": [
+     19,
+     0
+    ]
+   }
+  },
+  "boss_police_chief_head": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    37,
+    43
+   ],
+   "joints": {
+    "neck": [
+     18,
+     42
+    ]
+   }
+  },
+  "boss_police_chief_leg": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    54,
+    42
+   ],
+   "joints": {
+    "waist": [
+     26,
+     0
+    ]
+   }
+  },
+  "boss_police_chief_torso": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    55,
+    54
+   ],
+   "joints": {
+    "neck": [
+     26,
+     6
+    ],
+    "shoulder_left": [
+     3,
+     1
+    ],
+    "shoulder_right": [
+     51,
+     2
+    ],
+    "waist": [
+     26,
+     54
+    ]
+   }
+  },
+  "boss_releaser_arm": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    23,
+    78
+   ],
+   "joints": {
+    "shoulder": [
+     22,
+     0
+    ]
+   }
+  },
+  "boss_releaser_arm_empty": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    24,
+    79
+   ],
+   "joints": {
+    "shoulder": [
+     23,
+     0
+    ]
+   }
+  },
+  "boss_releaser_head": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    34,
+    34
+   ],
+   "joints": {
+    "neck": [
+     16,
+     33
+    ]
+   }
+  },
+  "boss_releaser_leg": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    46,
+    61
+   ],
+   "joints": {
+    "waist": [
+     23,
+     0
+    ]
+   }
+  },
+  "boss_releaser_torso": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    33,
+    37
+   ],
+   "joints": {
+    "neck": [
+     16,
+     -1
+    ],
+    "shoulder_left": [
+     2,
+     0
+    ],
+    "shoulder_right": [
+     33,
+     0
+    ],
+    "waist": [
+     16,
+     37
+    ]
+   }
+  },
+  "boss_scientist_arm_empty": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    17,
+    60
+   ],
+   "joints": {
+    "shoulder": [
+     16,
+     0
+    ]
+   }
+  },
+  "boss_scientist_arm_scalpel": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    17,
+    70
+   ],
+   "joints": {
+    "shoulder": [
+     16,
+     0
+    ]
+   }
+  },
+  "boss_scientist_final_arm": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    19,
+    70
+   ],
+   "joints": {
+    "shoulder": [
+     18,
+     0
+    ]
+   }
+  },
+  "boss_scientist_final_arm_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    16,
+    59
+   ],
+   "joints": {
+    "shoulder": [
+     15,
+     0
+    ]
+   }
+  },
+  "boss_scientist_final_head": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    38,
+    39
+   ],
+   "joints": {
+    "neck": [
+     19,
+     38
+    ]
+   }
+  },
+  "boss_scientist_final_leg": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    48,
+    19
+   ],
+   "joints": {
+    "waist": [
+     23,
+     0
+    ]
+   }
+  },
+  "boss_scientist_final_torso": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    39,
+    74
+   ],
+   "joints": {
+    "neck": [
+     19,
+     -1
+    ],
+    "shoulder_left": [
+     5,
+     1
+    ],
+    "shoulder_right": [
+     34,
+     1
+    ],
+    "waist": [
+     19,
+     74
+    ]
+   }
+  },
+  "boss_scientist_gas_arm": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    22,
+    76
+   ],
+   "joints": {
+    "shoulder": [
+     21,
+     0
+    ]
+   }
+  },
+  "boss_scientist_gas_arm_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    17,
+    59
+   ],
+   "joints": {
+    "shoulder": [
+     16,
+     0
+    ]
+   }
+  },
+  "boss_scientist_gas_head": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    33,
+    39
+   ],
+   "joints": {
+    "neck": [
+     16,
+     38
+    ]
+   }
+  },
+  "boss_scientist_gas_leg": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    48,
+    19
+   ],
+   "joints": {
+    "waist": [
+     24,
+     0
+    ]
+   }
+  },
+  "boss_scientist_gas_torso": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    39,
+    74
+   ],
+   "joints": {
+    "neck": [
+     19,
+     -1
+    ],
+    "shoulder_left": [
+     4,
+     1
+    ],
+    "shoulder_right": [
+     33,
+     1
+    ],
+    "waist": [
+     19,
+     74
+    ]
+   }
+  },
+  "boss_scientist_head": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    33,
+    39
+   ],
+   "joints": {
+    "neck": [
+     15,
+     38
+    ]
+   }
+  },
+  "boss_scientist_leg": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    48,
+    19
+   ],
+   "joints": {
+    "waist": [
+     23,
+     0
+    ]
+   }
+  },
+  "boss_scientist_torso": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    40,
+    74
+   ],
+   "joints": {
+    "neck": [
+     19,
+     -1
+    ],
+    "shoulder_left": [
+     5,
+     1
+    ],
+    "shoulder_right": [
+     34,
+     0
+    ],
+    "waist": [
+     19,
+     74
+    ]
+   }
+  },
+  "boss_scientist_vaccine_arm": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    19,
+    78
+   ],
+   "joints": {
+    "shoulder": [
+     18,
+     0
+    ]
+   }
+  },
+  "boss_scientist_vaccine_arm_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    17,
+    59
+   ],
+   "joints": {
+    "shoulder": [
+     16,
+     0
+    ]
+   }
+  },
+  "boss_scientist_vaccine_head": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    33,
+    39
+   ],
+   "joints": {
+    "neck": [
+     16,
+     38
+    ]
+   }
+  },
+  "boss_scientist_vaccine_leg": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    48,
+    19
+   ],
+   "joints": {
+    "waist": [
+     23,
+     0
+    ]
+   }
+  },
+  "boss_scientist_vaccine_torso": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    39,
+    74
+   ],
+   "joints": {
+    "neck": [
+     18,
+     -1
+    ],
+    "shoulder_left": [
+     4,
+     1
+    ],
+    "shoulder_right": [
+     33,
+     1
+    ],
+    "waist": [
+     18,
+     74
+    ]
+   }
+  },
+  "brain_avenger": {
+   "folder": "Parts/Brains",
+   "size": [
+    37,
+    31
+   ]
+  },
+  "brain_butcher": {
+   "folder": "Parts/Brains",
+   "size": [
+    32,
+    39
+   ]
+  },
+  "brain_hound": {
+   "folder": "Parts/Brains",
+   "size": [
+    33,
+    30
+   ]
+  },
+  "brain_hunter": {
+   "folder": "Parts/Brains",
+   "size": [
+    32,
+    33
+   ]
+  },
+  "brain_soldier": {
+   "folder": "Parts/Brains",
+   "size": [
+    33,
+    32
+   ]
+  },
+  "enemy_arm_butcher": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    14,
+    62
+   ],
+   "joints": {
+    "shoulder": [
+     13,
+     0
+    ]
+   }
+  },
+  "enemy_arm_butcher_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    40
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "enemy_arm_civilian": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    44
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "enemy_arm_cleaner": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    62
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "enemy_arm_cleaner_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    11,
+    61
+   ],
+   "joints": {
+    "shoulder": [
+     10,
+     0
+    ]
+   }
+  },
+  "enemy_arm_flamer": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    47
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "enemy_arm_flamer_free": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    31
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "enemy_arm_hunter": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    48
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "enemy_arm_hunter_free": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    31
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "enemy_arm_nurse_free": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    13,
+    34
+   ],
+   "joints": {
+    "shoulder": [
+     12,
+     0
+    ]
+   }
+  },
+  "enemy_arm_nurse_syringe": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    13,
+    47
+   ],
+   "joints": {
+    "shoulder": [
+     12,
+     0
+    ]
+   }
+  },
+  "enemy_arm_officer": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    16,
+    36
+   ],
+   "joints": {
+    "shoulder": [
+     15,
+     0
+    ]
+   }
+  },
+  "enemy_arm_officer_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    10,
+    45
+   ],
+   "joints": {
+    "shoulder": [
+     9,
+     0
+    ]
+   }
+  },
+  "enemy_arm_police_bomb": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    19,
+    46
+   ],
+   "joints": {
+    "shoulder": [
+     14,
+     0
+    ]
+   }
+  },
+  "enemy_arm_police_free": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    14,
+    33
+   ],
+   "joints": {
+    "shoulder": [
+     13,
+     0
+    ]
+   }
+  },
+  "enemy_arm_shield": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    16,
+    68
+   ],
+   "joints": {
+    "shoulder": [
+     15,
+     0
+    ]
+   }
+  },
+  "enemy_arm_shield_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    62
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "enemy_arm_sniper": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    14,
+    75
+   ],
+   "joints": {
+    "shoulder": [
+     13,
+     0
+    ]
+   }
+  },
+  "enemy_arm_sniper_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    10,
+    40
+   ],
+   "joints": {
+    "shoulder": [
+     9,
+     0
+    ]
+   }
+  },
+  "enemy_arm_soldier": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    11,
+    35
+   ],
+   "joints": {
+    "shoulder": [
+     10,
+     0
+    ]
+   }
+  },
+  "enemy_head_butcher": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    35,
+    25
+   ],
+   "joints": {
+    "neck": [
+     17,
+     24
+    ]
+   }
+  },
+  "enemy_head_civilian": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    28,
+    34
+   ],
+   "joints": {
+    "neck": [
+     14,
+     33
+    ]
+   }
+  },
+  "enemy_head_civilian_2": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    31,
+    36
+   ],
+   "joints": {
+    "neck": [
+     16,
+     35
+    ]
+   }
+  },
+  "enemy_head_civilian_3": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    31,
+    33
+   ],
+   "joints": {
+    "neck": [
+     15,
+     32
+    ]
+   }
+  },
+  "enemy_head_civilian_4": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    25,
+    38
+   ],
+   "joints": {
+    "neck": [
+     12,
+     37
+    ]
+   }
+  },
+  "enemy_head_cleaner": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    33,
+    26
+   ],
+   "joints": {
+    "neck": [
+     20,
+     25
+    ]
+   }
+  },
+  "enemy_head_flamer": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    33,
+    39
+   ],
+   "joints": {
+    "neck": [
+     17,
+     38
+    ]
+   }
+  },
+  "enemy_head_hunter": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    38,
+    38
+   ],
+   "joints": {
+    "neck": [
+     19,
+     37
+    ]
+   }
+  },
+  "enemy_head_nurse": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    29,
+    35
+   ],
+   "joints": {
+    "neck": [
+     16,
+     34
+    ]
+   }
+  },
+  "enemy_head_nurse_2": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    29,
+    36
+   ],
+   "joints": {
+    "neck": [
+     14,
+     35
+    ]
+   }
+  },
+  "enemy_head_nurse_3": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    26,
+    35
+   ],
+   "joints": {
+    "neck": [
+     12,
+     34
+    ]
+   }
+  },
+  "enemy_head_nurse_4": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    30,
+    35
+   ],
+   "joints": {
+    "neck": [
+     14,
+     34
+    ]
+   }
+  },
+  "enemy_head_officer": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    21,
+    22
+   ],
+   "joints": {
+    "neck": [
+     10,
+     21
+    ]
+   }
+  },
+  "enemy_head_police": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    32,
+    38
+   ],
+   "joints": {
+    "neck": [
+     16,
+     37
+    ]
+   }
+  },
+  "enemy_head_shield": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    24,
+    25
+   ],
+   "joints": {
+    "neck": [
+     12,
+     24
+    ]
+   }
+  },
+  "enemy_head_sniper": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    35,
+    26
+   ],
+   "joints": {
+    "neck": [
+     17,
+     25
+    ]
+   }
+  },
+  "enemy_leg_butcher": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    38,
+    17
+   ],
+   "joints": {
+    "waist": [
+     18,
+     0
+    ]
+   }
+  },
+  "enemy_leg_civilian": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    29,
+    43
+   ],
+   "joints": {
+    "waist": [
+     14,
+     0
+    ]
+   }
+  },
+  "enemy_leg_cleaner": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    34,
+    41
+   ],
+   "joints": {
+    "waist": [
+     16,
+     0
+    ]
+   }
+  },
+  "enemy_leg_officer": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    34,
+    18
+   ],
+   "joints": {
+    "waist": [
+     17,
+     0
+    ]
+   }
+  },
+  "enemy_leg_shield": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    34,
+    44
+   ],
+   "joints": {
+    "waist": [
+     17,
+     0
+    ]
+   }
+  },
+  "enemy_leg_sniper": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    31,
+    42
+   ],
+   "joints": {
+    "waist": [
+     9,
+     0
+    ]
+   }
+  },
+  "enemy_leg_soldier": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    27,
+    36
+   ],
+   "joints": {
+    "waist": [
+     13,
+     0
+    ]
+   }
+  },
+  "enemy_torso_butcher": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    31,
+    59
+   ],
+   "joints": {
+    "neck": [
+     11,
+     -1
+    ],
+    "shoulder_left": [
+     0,
+     0
+    ],
+    "shoulder_right": [
+     25,
+     0
+    ],
+    "waist": [
+     11,
+     59
+    ]
+   }
+  },
+  "enemy_torso_civilian": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    35,
+    37
+   ],
+   "joints": {
+    "neck": [
+     17,
+     8
+    ],
+    "shoulder_left": [
+     5,
+     6
+    ],
+    "shoulder_right": [
+     29,
+     6
+    ],
+    "waist": [
+     17,
+     30
+    ]
+   }
+  },
+  "enemy_torso_cleaner": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    25,
+    34
+   ],
+   "joints": {
+    "neck": [
+     12,
+     -1
+    ],
+    "shoulder_left": [
+     1,
+     0
+    ],
+    "shoulder_right": [
+     24,
+     0
+    ],
+    "waist": [
+     12,
+     34
+    ]
+   }
+  },
+  "enemy_torso_flamer": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    34,
+    39
+   ],
+   "joints": {
+    "neck": [
+     17,
+     9
+    ],
+    "shoulder_left": [
+     6,
+     7
+    ],
+    "shoulder_right": [
+     28,
+     7
+    ],
+    "waist": [
+     16,
+     32
+    ]
+   }
+  },
+  "enemy_torso_hunter": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    33,
+    39
+   ],
+   "joints": {
+    "neck": [
+     16,
+     9
+    ],
+    "shoulder_left": [
+     6,
+     7
+    ],
+    "shoulder_right": [
+     26,
+     7
+    ],
+    "waist": [
+     16,
+     32
+    ]
+   }
+  },
+  "enemy_torso_officer": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    36,
+    61
+   ],
+   "joints": {
+    "neck": [
+     18,
+     -1
+    ],
+    "shoulder_left": [
+     11,
+     -11
+    ],
+    "shoulder_right": [
+     30,
+     0
+    ],
+    "waist": [
+     18,
+     61
+    ]
+   }
+  },
+  "enemy_torso_shield": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    26,
+    32
+   ],
+   "joints": {
+    "neck": [
+     12,
+     -1
+    ],
+    "shoulder_left": [
+     1,
+     1
+    ],
+    "shoulder_right": [
+     22,
+     0
+    ],
+    "waist": [
+     12,
+     32
+    ]
+   }
+  },
+  "enemy_torso_sniper": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    24,
+    33
+   ],
+   "joints": {
+    "neck": [
+     9,
+     -1
+    ],
+    "shoulder_left": [
+     -1,
+     0
+    ],
+    "shoulder_right": [
+     24,
+     0
+    ],
+    "waist": [
+     9,
+     33
+    ]
+   }
+  },
+  "gene_extra_arm": {
+   "folder": "Parts/Genes",
+   "size": [
+    28,
+    41
+   ]
+  },
+  "gene_giant": {
+   "folder": "Parts/Genes",
+   "size": [
+    29,
+    42
+   ]
+  },
+  "gene_hybrid": {
+   "folder": "Parts/Genes",
+   "size": [
+    29,
+    45
+   ]
+  },
+  "gene_parasite": {
+   "folder": "Parts/Genes",
+   "size": [
+    30,
+    45
+   ]
+  },
+  "gene_split": {
+   "folder": "Parts/Genes",
+   "size": [
+    29,
+    44
+   ]
+  },
+  "gene_two_brains": {
+   "folder": "Parts/Genes",
+   "size": [
+    30,
+    41
+   ]
+  },
+  "gene_two_heads": {
+   "folder": "Parts/Genes",
+   "size": [
+    28,
+    39
+   ]
+  },
+  "gene_two_torsos": {
+   "folder": "Parts/Genes",
+   "size": [
+    30,
+    41
+   ]
+  },
+  "gene_unstable": {
+   "folder": "Parts/Genes",
+   "size": [
+    29,
+    43
+   ]
+  },
+  "head_crushed": {
+   "folder": "Parts/Heads",
+   "size": [
+    29,
+    36
+   ],
+   "joints": {
+    "neck": [
+     14,
+     35
+    ]
+   }
+  },
+  "head_doctor": {
+   "folder": "Parts/Heads",
+   "size": [
+    31,
+    38
+   ],
+   "joints": {
+    "neck": [
+     15,
+     37
+    ]
+   }
+  },
+  "head_dog": {
+   "folder": "Parts/Heads",
+   "size": [
+    33,
+    31
+   ],
+   "joints": {
+    "neck": [
+     16,
+     30
+    ]
+   }
+  },
+  "head_hooded": {
+   "folder": "Parts/Heads",
+   "size": [
+    33,
+    38
+   ],
+   "joints": {
+    "neck": [
+     16,
+     37
+    ]
+   }
+  },
+  "head_normal": {
+   "folder": "Parts/Heads",
+   "size": [
+    25,
+    34
+   ],
+   "joints": {
+    "neck": [
+     12,
+     33
+    ]
+   }
+  },
+  "head_nurse": {
+   "folder": "Parts/Heads",
+   "size": [
+    33,
+    40
+   ],
+   "joints": {
+    "neck": [
+     16,
+     39
+    ]
+   }
+  },
+  "head_soldier": {
+   "folder": "Parts/Heads",
+   "size": [
+    32,
+    34
+   ],
+   "joints": {
+    "neck": [
+     16,
+     33
+    ]
+   }
+  },
+  "head_wolf": {
+   "folder": "Parts/Heads",
+   "size": [
+    34,
+    38
+   ],
+   "joints": {
+    "neck": [
+     17,
+     37
+    ]
+   }
+  },
+  "icon_tray": {
+   "folder": "Extra",
+   "size": [
+    58,
+    35
+   ]
+  },
+  "leg_broken": {
+   "folder": "Parts/Legs",
+   "size": [
+    39,
+    44
+   ],
+   "joints": {
+    "waist": [
+     20,
+     0
+    ]
+   }
+  },
+  "leg_centipede": {
+   "folder": "Parts/Legs",
+   "size": [
+    28,
+    38
+   ],
+   "joints": {
+    "waist": [
+     14,
+     0
+    ]
+   }
+  },
+  "leg_dog": {
+   "folder": "Parts/Legs",
+   "size": [
+    34,
+    39
+   ],
+   "joints": {
+    "waist": [
+     16,
+     0
+    ]
+   }
+  },
+  "leg_normal": {
+   "folder": "Parts/Legs",
+   "size": [
+    29,
+    37
+   ],
+   "joints": {
+    "waist": [
+     14,
+     0
+    ]
+   }
+  },
+  "leg_pillar": {
+   "folder": "Parts/Legs",
+   "size": [
+    31,
+    39
+   ],
+   "joints": {
+    "waist": [
+     15,
+     0
+    ]
+   }
+  },
+  "leg_spider": {
+   "folder": "Parts/Legs",
+   "size": [
+    35,
+    37
+   ],
+   "joints": {
+    "waist": [
+     18,
+     0
+    ]
+   }
+  },
+  "leg_spring": {
+   "folder": "Parts/Legs",
+   "size": [
+    29,
+    39
+   ],
+   "joints": {
+    "waist": [
+     14,
+     0
+    ]
+   }
+  },
+  "mutant_arm_bloater": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    46
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "mutant_arm_bloater_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    46
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "mutant_arm_brood": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    39
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "mutant_arm_brood_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    12,
+    39
+   ],
+   "joints": {
+    "shoulder": [
+     11,
+     0
+    ]
+   }
+  },
+  "mutant_arm_injector": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    13,
+    50
+   ],
+   "joints": {
+    "shoulder": [
+     12,
+     0
+    ]
+   }
+  },
+  "mutant_arm_regrower": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    16,
+    52
+   ],
+   "joints": {
+    "shoulder": [
+     15,
+     0
+    ]
+   }
+  },
+  "mutant_arm_regrower_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    10,
+    45
+   ],
+   "joints": {
+    "shoulder": [
+     9,
+     0
+    ]
+   }
+  },
+  "mutant_arm_spitter": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    10,
+    43
+   ],
+   "joints": {
+    "shoulder": [
+     9,
+     0
+    ]
+   }
+  },
+  "mutant_arm_spitter_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    10,
+    43
+   ],
+   "joints": {
+    "shoulder": [
+     9,
+     0
+    ]
+   }
+  },
+  "mutant_arm_twins": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    10,
+    44
+   ],
+   "joints": {
+    "shoulder": [
+     9,
+     0
+    ]
+   }
+  },
+  "mutant_arm_twins_right": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    9,
+    44
+   ],
+   "joints": {
+    "shoulder": [
+     8,
+     0
+    ]
+   }
+  },
+  "mutant_crawler": {
+   "folder": "Enemies",
+   "size": [
+    59,
+    40
+   ]
+  },
+  "mutant_gnaw_dog": {
+   "folder": "Enemies",
+   "size": [
+    56,
+    48
+   ]
+  },
+  "mutant_head_bloater": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    30,
+    21
+   ],
+   "joints": {
+    "neck": [
+     14,
+     20
+    ]
+   }
+  },
+  "mutant_head_brain_sucker": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    27,
+    51
+   ],
+   "joints": {
+    "neck": [
+     12,
+     36
+    ]
+   }
+  },
+  "mutant_head_brood": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    30,
+    25
+   ],
+   "joints": {
+    "neck": [
+     12,
+     24
+    ]
+   }
+  },
+  "mutant_head_regrower": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    19,
+    20
+   ],
+   "joints": {
+    "neck": [
+     12,
+     19
+    ]
+   }
+  },
+  "mutant_head_skull_chewer": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    29,
+    37
+   ],
+   "joints": {
+    "neck": [
+     14,
+     36
+    ]
+   }
+  },
+  "mutant_head_spitter": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    20,
+    22
+   ],
+   "joints": {
+    "neck": [
+     10,
+     21
+    ]
+   }
+  },
+  "mutant_head_twins": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    39,
+    24
+   ],
+   "joints": {
+    "neck": [
+     17,
+     23
+    ]
+   }
+  },
+  "mutant_larva": {
+   "folder": "Enemies",
+   "size": [
+    43,
+    29
+   ]
+  },
+  "mutant_leg_bloater": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    39,
+    36
+   ],
+   "joints": {
+    "waist": [
+     19,
+     0
+    ]
+   }
+  },
+  "mutant_leg_brood": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    46,
+    19
+   ],
+   "joints": {
+    "waist": [
+     24,
+     0
+    ]
+   }
+  },
+  "mutant_leg_regrower": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    34,
+    48
+   ],
+   "joints": {
+    "waist": [
+     17,
+     0
+    ]
+   }
+  },
+  "mutant_leg_spitter": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    37,
+    43
+   ],
+   "joints": {
+    "waist": [
+     18,
+     0
+    ]
+   }
+  },
+  "mutant_leg_twins": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    38,
+    19
+   ],
+   "joints": {
+    "waist": [
+     18,
+     0
+    ]
+   }
+  },
+  "mutant_torso_bloater": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    37,
+    44
+   ],
+   "joints": {
+    "neck": [
+     17,
+     -1
+    ],
+    "shoulder_left": [
+     3,
+     0
+    ],
+    "shoulder_right": [
+     32,
+     0
+    ],
+    "waist": [
+     17,
+     44
+    ]
+   }
+  },
+  "mutant_torso_brood": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    53,
+    75
+   ],
+   "joints": {
+    "neck": [
+     25,
+     17
+    ],
+    "shoulder_left": [
+     10,
+     24
+    ],
+    "shoulder_right": [
+     41,
+     24
+    ],
+    "waist": [
+     25,
+     75
+    ]
+   }
+  },
+  "mutant_torso_gown": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    34,
+    40
+   ],
+   "joints": {
+    "neck": [
+     18,
+     9
+    ],
+    "shoulder_left": [
+     7,
+     7
+    ],
+    "shoulder_right": [
+     26,
+     7
+    ],
+    "waist": [
+     16,
+     33
+    ]
+   }
+  },
+  "mutant_torso_regrower": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    25,
+    33
+   ],
+   "joints": {
+    "neck": [
+     13,
+     -1
+    ],
+    "shoulder_left": [
+     4,
+     0
+    ],
+    "shoulder_right": [
+     23,
+     1
+    ],
+    "waist": [
+     13,
+     33
+    ]
+   }
+  },
+  "mutant_torso_spitter": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    27,
+    36
+   ],
+   "joints": {
+    "neck": [
+     13,
+     -1
+    ],
+    "shoulder_left": [
+     0,
+     6
+    ],
+    "shoulder_right": [
+     25,
+     6
+    ],
+    "waist": [
+     13,
+     36
+    ]
+   }
+  },
+  "mutant_torso_twins": {
+   "folder": "Enemies/Pieces",
+   "size": [
+    39,
+    58
+   ],
+   "joints": {
+    "neck": [
+     18,
+     -1
+    ],
+    "shoulder_left": [
+     5,
+     0
+    ],
+    "shoulder_right": [
+     34,
+     0
+    ],
+    "waist": [
+     18,
+     58
+    ]
+   }
+  },
+  "torso_beast": {
+   "folder": "Parts/Torsos",
+   "size": [
+    34,
+    38
+   ],
+   "joints": {
+    "neck": [
+     16,
+     8
+    ],
+    "shoulder_left": [
+     6,
+     6
+    ],
+    "shoulder_right": [
+     27,
+     6
+    ],
+    "waist": [
+     16,
+     31
+    ]
+   }
+  },
+  "torso_fat": {
+   "folder": "Parts/Torsos",
+   "size": [
+    32,
+    39
+   ],
+   "joints": {
+    "neck": [
+     16,
+     9
+    ],
+    "shoulder_left": [
+     7,
+     7
+    ],
+    "shoulder_right": [
+     25,
+     7
+    ],
+    "waist": [
+     16,
+     32
+    ]
+   }
+  },
+  "torso_medic": {
+   "folder": "Parts/Torsos",
+   "size": [
+    30,
+    37
+   ],
+   "joints": {
+    "neck": [
+     14,
+     8
+    ],
+    "shoulder_left": [
+     5,
+     6
+    ],
+    "shoulder_right": [
+     24,
+     6
+    ],
+    "waist": [
+     14,
+     30
+    ]
+   }
+  },
+  "torso_normal": {
+   "folder": "Parts/Torsos",
+   "size": [
+    31,
+    32
+   ],
+   "joints": {
+    "neck": [
+     15,
+     7
+    ],
+    "shoulder_left": [
+     4,
+     5
+    ],
+    "shoulder_right": [
+     26,
+     5
+    ],
+    "waist": [
+     15,
+     26
+    ]
+   }
+  },
+  "torso_police": {
+   "folder": "Parts/Torsos",
+   "size": [
+    32,
+    35
+   ],
+   "joints": {
+    "neck": [
+     16,
+     8
+    ],
+    "shoulder_left": [
+     5,
+     6
+    ],
+    "shoulder_right": [
+     26,
+     6
+    ],
+    "waist": [
+     16,
+     29
+    ]
+   }
+  },
+  "torso_rotting": {
+   "folder": "Parts/Torsos",
+   "size": [
+    32,
+    37
+   ],
+   "joints": {
+    "neck": [
+     16,
+     8
+    ],
+    "shoulder_left": [
+     5,
+     6
+    ],
+    "shoulder_right": [
+     26,
+     6
+    ],
+    "waist": [
+     14,
+     30
+    ]
+   }
+  },
+  "torso_soldier": {
+   "folder": "Parts/Torsos",
+   "size": [
+    28,
+    32
+   ],
+   "joints": {
+    "neck": [
+     14,
+     7
+    ],
+    "shoulder_left": [
+     4,
+     5
+    ],
+    "shoulder_right": [
+     23,
+     5
+    ],
+    "waist": [
+     14,
+     26
+    ]
+   }
+  },
+  "torso_thin": {
+   "folder": "Parts/Torsos",
+   "size": [
+    30,
+    35
+   ],
+   "joints": {
+    "neck": [
+     14,
+     8
+    ],
+    "shoulder_left": [
+     5,
+     6
+    ],
+    "shoulder_right": [
+     24,
+     6
+    ],
+    "waist": [
+     14,
+     29
+    ]
+   }
+  },
+  "card_paper_zombie": {
+   "folder": "Cards",
+   "size": [
+    100,
+    135
+   ]
+  },
+  "card_paper_enemy": {
+   "folder": "Cards",
+   "size": [
+    100,
+    135
+   ]
+  },
+  "card_paper_mutant": {
+   "folder": "Cards",
+   "size": [
+    100,
+    135
+   ]
+  },
+  "card_paper_boss": {
+   "folder": "Cards",
+   "size": [
+    130,
+    165
+   ]
+  },
+  "part_scrap_paper": {
+   "folder": "Cards",
+   "size": [
+    64,
+    40
+   ]
+  },
+  "morgue_table_bg": {
+   "folder": "Cards",
+   "size": [
+    960,
+    540
+   ]
+  }
+ },
+ "enemies": {
+  "enemy_civilian": {
+   "name": "Dân thường",
+   "head": "enemy_head_civilian",
+   "torso": "enemy_torso_civilian",
+   "arm_left": "enemy_arm_civilian",
+   "arm_right": "enemy_arm_civilian",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    47,
+    98
+   ]
+  },
+  "enemy_police": {
+   "name": "Cảnh sát",
+   "head": "enemy_head_police",
+   "torso": "torso_police",
+   "arm_left": "enemy_arm_police_bomb",
+   "arm_right": "enemy_arm_police_free",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    49,
+    101
+   ]
+  },
+  "enemy_hunter": {
+   "name": "Thợ săn",
+   "head": "enemy_head_hunter",
+   "torso": "enemy_torso_hunter",
+   "arm_left": "enemy_arm_hunter",
+   "arm_right": "enemy_arm_hunter_free",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    43,
+    103
+   ]
+  },
+  "enemy_nurse": {
+   "name": "Y tá",
+   "head": "enemy_head_nurse",
+   "torso": "torso_medic",
+   "arm_left": "enemy_arm_nurse_syringe",
+   "arm_right": "enemy_arm_nurse_free",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    44,
+    99
+   ]
+  },
+  "enemy_flamer": {
+   "name": "Lính phun lửa",
+   "head": "enemy_head_flamer",
+   "torso": "enemy_torso_flamer",
+   "arm_left": "enemy_arm_flamer",
+   "arm_right": "enemy_arm_flamer_free",
+   "leg": "enemy_leg_soldier",
+   "baked_size": [
+    45,
+    97
+   ]
+  },
+  "enemy_soldier": {
+   "name": "Lính",
+   "head": "head_soldier",
+   "torso": "torso_soldier",
+   "arm_left": "enemy_arm_soldier",
+   "arm_right": "arm_gun",
+   "leg": "enemy_leg_soldier",
+   "baked_size": [
+    42,
+    88
+   ]
+  },
+  "mutant_sawyer": {
+   "name": "Lính cưa",
+   "head": "head_soldier",
+   "torso": "torso_soldier",
+   "arm_left": "arm_saw",
+   "arm_right": "arm_gun",
+   "leg": "enemy_leg_soldier",
+   "baked_size": [
+    50,
+    88
+   ]
+  },
+  "mutant_skull_chewer": {
+   "name": "Kẻ nhai sọ",
+   "head": "mutant_head_skull_chewer",
+   "torso": "mutant_torso_gown",
+   "arm_left": "arm_claw",
+   "arm_right": "arm_claw",
+   "leg": "leg_normal",
+   "baked_size": [
+    44,
+    97
+   ]
+  },
+  "mutant_brain_sucker": {
+   "name": "Kẻ hút não",
+   "head": "mutant_head_brain_sucker",
+   "torso": "mutant_torso_gown",
+   "arm_left": "arm_claw",
+   "arm_right": "arm_claw",
+   "leg": "leg_normal",
+   "baked_size": [
+    44,
+    97
+   ]
+  },
+  "mutant_injector": {
+   "name": "Lính tiêm",
+   "head": "head_soldier",
+   "torso": "torso_soldier",
+   "arm_left": "mutant_arm_injector",
+   "arm_right": "enemy_arm_soldier",
+   "leg": "enemy_leg_soldier",
+   "baked_size": [
+    42,
+    88
+   ]
+  },
+  "boss_police_chief": {
+   "name": "Cảnh sát trưởng",
+   "head": "boss_police_chief_head",
+   "torso": "boss_police_chief_torso",
+   "arm_left": "boss_police_chief_arm",
+   "arm_right": "boss_police_chief_arm_empty",
+   "leg": "boss_police_chief_leg",
+   "baked_size": [
+    89,
+    132
+   ]
+  },
+  "boss_morgue_director": {
+   "name": "Giám đốc nhà xác",
+   "head": "boss_morgue_director_head",
+   "torso": "boss_morgue_director_torso",
+   "arm_left": "boss_morgue_director_arm",
+   "arm_right": "boss_morgue_director_arm_right",
+   "leg": "boss_morgue_director_leg",
+   "baked_size": [
+    56,
+    132
+   ]
+  },
+  "boss_pack_leader": {
+   "name": "Con đầu đàn",
+   "head": "boss_pack_leader_head",
+   "torso": "boss_pack_leader_torso",
+   "arm_left": "boss_pack_leader_arm",
+   "arm_right": "boss_pack_leader_arm_right",
+   "leg": "boss_pack_leader_leg",
+   "baked_size": [
+    89,
+    132
+   ]
+  },
+  "boss_releaser": {
+   "name": "Kẻ thả mẫu",
+   "head": "boss_releaser_head",
+   "torso": "boss_releaser_torso",
+   "arm_left": "boss_releaser_arm",
+   "arm_right": "boss_releaser_arm_empty",
+   "leg": "boss_releaser_leg",
+   "baked_size": [
+    77,
+    132
+   ]
+  },
+  "boss_failed_superhuman": {
+   "name": "Siêu nhân lỗi",
+   "head": "boss_failed_superhuman_head",
+   "torso": "boss_failed_superhuman_torso",
+   "arm_left": "boss_failed_superhuman_arm",
+   "arm_right": "boss_failed_superhuman_arm_right",
+   "leg": "boss_failed_superhuman_leg",
+   "baked_size": [
+    95,
+    132
+   ]
+  },
+  "boss_scientist": {
+   "name": "Nhà khoa học",
+   "head": "boss_scientist_head",
+   "torso": "boss_scientist_torso",
+   "arm_left": "boss_scientist_arm_scalpel",
+   "arm_right": "boss_scientist_arm_empty",
+   "leg": "boss_scientist_leg",
+   "baked_size": [
+    62,
+    132
+   ]
+  },
+  "boss_scientist_final": {
+   "name": "Trận cuối",
+   "head": "boss_scientist_final_head",
+   "torso": "boss_scientist_final_torso",
+   "arm_left": "boss_scientist_final_arm",
+   "arm_right": "boss_scientist_final_arm_right",
+   "leg": "boss_scientist_final_leg",
+   "baked_size": [
+    63,
+    132
+   ]
+  },
+  "enemy_civilian_2": {
+   "name": "Dân thường",
+   "variant_of": "enemy_civilian",
+   "head": "enemy_head_civilian_2",
+   "torso": "enemy_torso_civilian",
+   "arm_left": "enemy_arm_civilian",
+   "arm_right": "enemy_arm_civilian",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    47,
+    100
+   ]
+  },
+  "enemy_civilian_3": {
+   "name": "Dân thường",
+   "variant_of": "enemy_civilian",
+   "head": "enemy_head_civilian_3",
+   "torso": "enemy_torso_civilian",
+   "arm_left": "enemy_arm_civilian",
+   "arm_right": "enemy_arm_civilian",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    47,
+    97
+   ]
+  },
+  "enemy_civilian_4": {
+   "name": "Dân thường",
+   "variant_of": "enemy_civilian",
+   "head": "enemy_head_civilian_4",
+   "torso": "enemy_torso_civilian",
+   "arm_left": "enemy_arm_civilian",
+   "arm_right": "enemy_arm_civilian",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    47,
+    102
+   ]
+  },
+  "enemy_nurse_2": {
+   "name": "Y tá",
+   "variant_of": "enemy_nurse",
+   "head": "enemy_head_nurse_2",
+   "torso": "torso_medic",
+   "arm_left": "enemy_arm_nurse_syringe",
+   "arm_right": "enemy_arm_nurse_free",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    44,
+    100
+   ]
+  },
+  "enemy_nurse_3": {
+   "name": "Y tá",
+   "variant_of": "enemy_nurse",
+   "head": "enemy_head_nurse_3",
+   "torso": "torso_medic",
+   "arm_left": "enemy_arm_nurse_syringe",
+   "arm_right": "enemy_arm_nurse_free",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    44,
+    99
+   ]
+  },
+  "enemy_nurse_4": {
+   "name": "Y tá",
+   "variant_of": "enemy_nurse",
+   "head": "enemy_head_nurse_4",
+   "torso": "torso_medic",
+   "arm_left": "enemy_arm_nurse_syringe",
+   "arm_right": "enemy_arm_nurse_free",
+   "leg": "enemy_leg_civilian",
+   "baked_size": [
+    44,
+    99
+   ]
+  },
+  "enemy_shield": {
+   "name": "Lính khiên",
+   "head": "enemy_head_shield",
+   "torso": "enemy_torso_shield",
+   "arm_left": "enemy_arm_shield",
+   "arm_right": "enemy_arm_shield_right",
+   "leg": "enemy_leg_shield",
+   "baked_size": [
+    48,
+    101
+   ]
+  },
+  "enemy_butcher": {
+   "name": "Đồ tể",
+   "head": "enemy_head_butcher",
+   "torso": "enemy_torso_butcher",
+   "arm_left": "enemy_arm_butcher",
+   "arm_right": "enemy_arm_butcher_right",
+   "leg": "enemy_leg_butcher",
+   "baked_size": [
+    50,
+    101
+   ]
+  },
+  "enemy_sniper": {
+   "name": "Lính bắn tỉa",
+   "head": "enemy_head_sniper",
+   "torso": "enemy_torso_sniper",
+   "arm_left": "enemy_arm_sniper",
+   "arm_right": "enemy_arm_sniper_right",
+   "leg": "enemy_leg_sniper",
+   "baked_size": [
+    48,
+    101
+   ]
+  },
+  "enemy_cleaner": {
+   "name": "Nhân viên khử trùng",
+   "head": "enemy_head_cleaner",
+   "torso": "enemy_torso_cleaner",
+   "arm_left": "enemy_arm_cleaner",
+   "arm_right": "enemy_arm_cleaner_right",
+   "leg": "enemy_leg_cleaner",
+   "baked_size": [
+    45,
+    101
+   ]
+  },
+  "mutant_bloater": {
+   "name": "Xác phình",
+   "head": "mutant_head_bloater",
+   "torso": "mutant_torso_bloater",
+   "arm_left": "mutant_arm_bloater",
+   "arm_right": "mutant_arm_bloater_right",
+   "leg": "mutant_leg_bloater",
+   "baked_size": [
+    52,
+    101
+   ]
+  },
+  "mutant_twins": {
+   "name": "Song sinh",
+   "head": "mutant_head_twins",
+   "torso": "mutant_torso_twins",
+   "arm_left": "mutant_arm_twins",
+   "arm_right": "mutant_arm_twins_right",
+   "leg": "mutant_leg_twins",
+   "baked_size": [
+    47,
+    101
+   ]
+  },
+  "mutant_brood": {
+   "name": "Mẹ ấu trùng",
+   "head": "mutant_head_brood",
+   "torso": "mutant_torso_brood",
+   "arm_left": "mutant_arm_brood",
+   "arm_right": "mutant_arm_brood_right",
+   "leg": "mutant_leg_brood",
+   "baked_size": [
+    54,
+    101
+   ]
+  },
+  "mutant_spitter": {
+   "name": "Kẻ phun axit",
+   "head": "mutant_head_spitter",
+   "torso": "mutant_torso_spitter",
+   "arm_left": "mutant_arm_spitter",
+   "arm_right": "mutant_arm_spitter_right",
+   "leg": "mutant_leg_spitter",
+   "baked_size": [
+    44,
+    101
+   ]
+  },
+  "enemy_officer": {
+   "name": "Sĩ quan",
+   "head": "enemy_head_officer",
+   "torso": "enemy_torso_officer",
+   "arm_left": "enemy_arm_officer",
+   "arm_right": "enemy_arm_officer_right",
+   "leg": "enemy_leg_officer",
+   "baked_size": [
+    44,
+    101
+   ]
+  },
+  "mutant_regrower": {
+   "name": "Kẻ mọc lại",
+   "head": "mutant_head_regrower",
+   "torso": "mutant_torso_regrower",
+   "arm_left": "mutant_arm_regrower",
+   "arm_right": "mutant_arm_regrower_right",
+   "leg": "mutant_leg_regrower",
+   "baked_size": [
+    44,
+    101
+   ]
+  },
+  "boss_scientist_vaccine": {
+   "name": "Nhà khoa học: vaccine",
+   "head": "boss_scientist_vaccine_head",
+   "torso": "boss_scientist_vaccine_torso",
+   "arm_left": "boss_scientist_vaccine_arm",
+   "arm_right": "boss_scientist_vaccine_arm_right",
+   "leg": "boss_scientist_vaccine_leg"
+  },
+  "boss_scientist_gas": {
+   "name": "Nhà khoa học: gas",
+   "head": "boss_scientist_gas_head",
+   "torso": "boss_scientist_gas_torso",
+   "arm_left": "boss_scientist_gas_arm",
+   "arm_right": "boss_scientist_gas_arm_right",
+   "leg": "boss_scientist_gas_leg"
+  }
+ }
+}

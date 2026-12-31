@@ -97,3 +97,7 @@ crashlytics-build.properties
 
 /UIElementsSchema/
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Bản lưu hình nét mực nháp cũ (44 MB), không dùng trong game
+/ArtSource/cu/
+
